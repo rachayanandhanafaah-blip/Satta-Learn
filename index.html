@@ -656,6 +656,70 @@
       labChain: ['d1', 'y3', 'y1']
     };
 
+    function loadI2State() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_I2);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    const savedI2 = loadI2State();
+    const stateI2 = {
+      activeTab: 1,
+      activeBeat: 1,
+      guessIndex: {},
+      guessPicked: savedI2.guessPicked || {},
+      mixerStar: savedI2.mixerStar || {},
+      mixerHouse: {},
+      mixerRevealed: savedI2.mixerRevealed || {},
+      abIndex: {},
+      abPicked: savedI2.abPicked || {},
+      beat1Seen: savedI2.beat1Seen || { 1: true },
+      completedGroups: new Set(Array.isArray(savedI2.completedGroups) ? savedI2.completedGroups : [])
+    };
+    function saveI2State() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_I2, JSON.stringify({
+          guessPicked: stateI2.guessPicked,
+          mixerStar: stateI2.mixerStar,
+          mixerRevealed: stateI2.mixerRevealed,
+          abPicked: stateI2.abPicked,
+          beat1Seen: stateI2.beat1Seen,
+          completedGroups: Array.from(stateI2.completedGroups)
+        }));
+      } catch (e) {}
+    }
+    function getGroupById(id) {
+      return ISLAND2_DATA.groups.find(function(g) { return g.id === id; }) || ISLAND2_DATA.groups[0];
+    }
+    function getGroupQuestStatus(grp) {
+      const totalG = grp.guesses.length;
+      const gDone = grp.guesses.filter(function(_, idx) {
+        return typeof stateI2.guessPicked[grp.id + '-' + idx] === 'number';
+      }).length;
+      const q1 = gDone >= totalG;
+      const hDone = grp.houseIds.filter(function(hid) {
+        return Boolean(stateI2.mixerRevealed[grp.id + '-' + hid]);
+      }).length;
+      const q2 = hDone >= grp.houseIds.length;
+      const totalAb = grp.story.abChallenges.length;
+      const abDone = grp.story.abChallenges.filter(function(_, idx) {
+        return typeof stateI2.abPicked[grp.id + '-' + idx] === 'number';
+      }).length;
+      const q3 = abDone >= totalAb;
+      const doneAll = q1 && q2 && q3;
+      if (doneAll && !stateI2.completedGroups.has(grp.id)) {
+        stateI2.completedGroups.add(grp.id);
+        saveI2State();
+      }
+      return {
+        q1: q1, q2: q2, q3: q3,
+        guessDoneCount: gDone, totalGuesses: totalG,
+        seenCount: hDone, totalHouses: grp.houseIds.length,
+        abDoneCount: abDone, totalAb: totalAb,
+        doneAll: doneAll || stateI2.completedGroups.has(grp.id)
+      };
+    }
+
     function getStarQuestStatus(star) {
       const totalGuesses = star.guesses.length;
       const guessDoneCount = star.guesses.filter(function(_, idx) {

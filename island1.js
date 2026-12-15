@@ -628,4 +628,8 @@
 
   global.SATTA7_HOUSES_35 = HOUSES_35;
   global.SATTA7_ISLAND1 = ISLAND1_DATA;
+  global.getPairRelation = getPairRelation;
+  global.getHouseById = getHouseById;
+  global.getStarById = getStarById;
+  global.synthesizeStarHouse = synthesizeStarHouse;
 })(window);
