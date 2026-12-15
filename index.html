@@ -501,6 +501,76 @@
       .house-compare-grid { grid-template-columns: 1fr; }
       .island-switcher { display: none; }
     }
+
+    /* === Island 3 & 6-Step Cascade UI === */
+    .cascade-builder { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+    .cascade-row {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .cascade-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .cascade-step-tag {
+      font-size: var(--fs1); font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); padding: 2px 10px; border-radius: 999px;
+    }
+    .cascade-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cascade-chip {
+      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+      font-size: var(--fs1); font-weight: 600; padding: 5px 10px; border-radius: var(--r-sm);
+      cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    .cascade-chip:hover { border-color: var(--accent); }
+    .cascade-chip.active { background: var(--accent); color: var(--bg-card); border-color: var(--accent); }
+    .cascade-chip.cat-bad.active { background: var(--bad-text); border-color: var(--bad-text); color: var(--bg-card); }
+    .cascade-chip.cat-good.active { background: var(--good-text); border-color: var(--good-text); color: var(--bg-card); }
+    .cascade-num-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+    .cascade-num-label { font-size: var(--fs0); color: var(--text-muted); font-weight: 600; }
+    .cascade-num-btn {
+      min-width: 30px; height: 30px; border-radius: var(--r-sm); border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text); font-family: var(--font-mono);
+      font-size: var(--fs1); font-weight: 700; cursor: pointer;
+    }
+    .cascade-num-btn.active { background: var(--accent); color: var(--bg-card); border-color: var(--accent); }
+    .cascade-sum-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--tip-bg); border: 1px solid var(--tip-border); border-radius: var(--r-md);
+      padding: 12px 16px;
+    }
+    .cascade-sum-eq { font-family: var(--font-mono); font-size: var(--fs3); font-weight: 700; color: var(--text); }
+    .cascade-flow { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .cascade-step-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: var(--r-md); padding: 12px 14px;
+    }
+    .cascade-step-card.cat-good { border-left-color: var(--good-text); }
+    .cascade-step-card.cat-bad { border-left-color: var(--bad-text); }
+    .cascade-step-card.cat-b89 { border-left-color: var(--tip-text); }
+    .cascade-arrow { text-align: center; font-size: var(--fs1); font-weight: 700; color: var(--text-muted); line-height: 1; }
+    .cascade-step-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    .cascade-step-num {
+      font-family: var(--font-mono); font-size: var(--fs0); font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); color: var(--text);
+    }
+    .cascade-step-title { font-size: var(--fs2); font-weight: 700; color: var(--text); }
+    .cascade-step-text { font-size: var(--fs2); color: var(--text-soft); margin: 0; line-height: 1.7; }
+    .cascade-rules-box {
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 12px 14px; margin-top: 12px;
+    }
+    .cascade-rules-box ul { margin: 6px 0 0 18px; padding: 0; font-size: var(--fs1); color: var(--text-soft); line-height: 1.65; }
+    .b4-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+    .b4-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .b4-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .b4-num-badge {
+      font-family: var(--font-mono); font-size: var(--fs3); font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: var(--r-sm);
+    }
+    .b4-tag { font-size: var(--fs0); font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); color: var(--text-muted); }
+    .b4-tag.power { background: var(--good-bg); color: var(--good-text); }
+
   </style>
 </head>
 <body>
@@ -514,6 +584,7 @@
         <div class="island-switcher" role="tablist" aria-label="เลือกเกาะ">
           <button type="button" class="island-sw-btn active" id="swIsland1" data-switch-island="1">☀️ เกาะ ๑ · ดาว ๑–๗</button>
           <button type="button" class="island-sw-btn" id="swIsland2" data-switch-island="2">🏠 เกาะ ๒ · ๓๕ ภพ</button>
+          <button type="button" class="island-sw-btn" id="swIsland3" data-switch-island="3">🔗 เกาะ ๓ · กลไกผัง</button>
         </div>
       </div>
       <div class="topbar-actions">
@@ -538,7 +609,7 @@
     <main class="learn-shell" id="learnShell">
       <div class="welcome-banner" id="welcomeBanner">
         <div>
-          <h2 class="welcome-title">เรียนเลข ๗ ตัว ๙ ฐาน แบบเข้าใจแก่น (เกาะ ๑ &amp; เกาะ ๒ เปิดแล้ว)</h2>
+          <h2 class="welcome-title">เรียนเลข ๗ ตัว ๙ ฐาน แบบเข้าใจแก่น (เกาะ ๑ · เกาะ ๒ · เกาะ ๓ เปิดครบแล้ว)</h2>
           <p class="welcome-text">เลือกเรียน <strong>☀️ เกาะ ๑ (ดาว ๑–๗ &amp; คู่ดาว)</strong> หรือ <strong>🏠 เกาะ ๒ (๓๕ ภพ &amp; ๘ กลุ่มภพคล้าย)</strong> ได้อย่างอิสระ · สงสัยว่าดาวไหนอยู่ภพไหน กด <strong>🧪 ทดลองผัง</strong> ได้ตลอดเวลา</p>
         </div>
         <button type="button" class="btn-dismiss" id="dismissWelcome" aria-label="ปิดแถบแนะนำ">✕</button>
@@ -598,10 +669,14 @@
 
   <script src="./island1.js"></script>
   <script src="./island2.js"></script>
+  <script src="./island3.js"></script>
   <script>
     const HOUSES_35 = window.SATTA7_HOUSES_35;
     const ISLAND1_DATA = window.SATTA7_ISLAND1;
     const ISLAND2_DATA = window.SATTA7_ISLAND2;
+    const ISLAND3_DATA = window.SATTA7_ISLAND3;
+    const BASE4_SUMS = window.SATTA7_BASE4_SUMS;
+    const STORAGE_KEY_I3 = 'satta7_learn_island3_v1';
     const STORAGE_KEY_I2 = 'satta7_learn_island2_v1';
 
     const STORAGE_KEY = 'satta7_learn_island1_v2';
@@ -653,7 +728,8 @@
       labStarA: 1,
       labStarB: 5,
       labHouse: 'd1',
-      labChain: ['d1', 'y3', 'y1']
+      labChain: ['d1', 'y3', 'y1'],
+      labCascade: { star: 4, h1: 'd3', n1: 4, h2: 'm3', n2: 4, h3: 'y3', n3: 4, h8: 'b8-3', h9: 'b9-4' }
     };
 
     function loadI2State() {
@@ -720,6 +796,75 @@
       };
     }
 
+    function loadI3State() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_I3);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    const savedI3 = loadI3State();
+    const stateI3 = {
+      activeTab: 1,
+      activeBeat: 1,
+      guessIndex: {},
+      guessPicked: savedI3.guessPicked || {},
+      cascades: savedI3.cascades || {},
+      cascadeRevealed: savedI3.cascadeRevealed || {},
+      abIndex: {},
+      abPicked: savedI3.abPicked || {},
+      beat1Seen: savedI3.beat1Seen || { 1: true },
+      completedLessons: new Set(Array.isArray(savedI3.completedLessons) ? savedI3.completedLessons : [])
+    };
+    function saveI3State() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_I3, JSON.stringify({
+          guessPicked: stateI3.guessPicked,
+          cascades: stateI3.cascades,
+          cascadeRevealed: stateI3.cascadeRevealed,
+          abPicked: stateI3.abPicked,
+          beat1Seen: stateI3.beat1Seen,
+          completedLessons: Array.from(stateI3.completedLessons)
+        }));
+      } catch (e) {}
+    }
+    function getI3LessonById(id) {
+      return ISLAND3_DATA.lessons.find(function(l) { return l.id === id; }) || ISLAND3_DATA.lessons[0];
+    }
+    function getI3CascadeCfg(lesson) {
+      if (!stateI3.cascades[lesson.id]) {
+        stateI3.cascades[lesson.id] = Object.assign({}, lesson.preset);
+      }
+      return stateI3.cascades[lesson.id];
+    }
+    function getI3QuestStatus(lesson) {
+      const totalG = lesson.guesses.length;
+      const gDone = lesson.guesses.filter(function(_, idx) {
+        return typeof stateI3.guessPicked[lesson.id + '-' + idx] === 'number';
+      }).length;
+      const q1 = gDone >= totalG;
+      const revList = Array.isArray(stateI3.cascadeRevealed[lesson.id]) ? stateI3.cascadeRevealed[lesson.id] : [];
+      const seenCount = revList.length;
+      const needCascades = 2;
+      const q2 = seenCount >= needCascades;
+      const totalAb = lesson.story.abChallenges.length;
+      const abDone = lesson.story.abChallenges.filter(function(_, idx) {
+        return typeof stateI3.abPicked[lesson.id + '-' + idx] === 'number';
+      }).length;
+      const q3 = abDone >= totalAb;
+      const doneAll = q1 && q2 && q3;
+      if (doneAll && !stateI3.completedLessons.has(lesson.id)) {
+        stateI3.completedLessons.add(lesson.id);
+        saveI3State();
+      }
+      return {
+        q1: q1, q2: q2, q3: q3,
+        guessDoneCount: gDone, totalGuesses: totalG,
+        seenCount: Math.min(seenCount, needCascades), needCascades: needCascades,
+        abDoneCount: abDone, totalAb: totalAb,
+        doneAll: doneAll || stateI3.completedLessons.has(lesson.id)
+      };
+    }
+
     function getStarQuestStatus(star) {
       const totalGuesses = star.guesses.length;
       const guessDoneCount = star.guesses.filter(function(_, idx) {
@@ -775,11 +920,14 @@
     function renderTopProgress() {
       const done1 = ISLAND1_DATA.stars.filter(function(s) { return getStarQuestStatus(s).doneAll; }).length;
       const done2 = ISLAND2_DATA.groups.filter(function(g) { return getGroupQuestStatus(g).doneAll; }).length;
-      document.getElementById('sheetCount').textContent = (done1 + done2) + '/15';
+      const done3 = ISLAND3_DATA.lessons.filter(function(l) { return getI3QuestStatus(l).doneAll; }).length;
+      document.getElementById('sheetCount').textContent = (done1 + done2 + done3) + '/20';
       const sw1 = document.getElementById('swIsland1');
       const sw2 = document.getElementById('swIsland2');
+      const sw3 = document.getElementById('swIsland3');
       if (sw1) sw1.classList.toggle('active', state.activeIsland === 1);
       if (sw2) sw2.classList.toggle('active', state.activeIsland === 2);
+      if (sw3) sw3.classList.toggle('active', state.activeIsland === 3);
       const banner = document.getElementById('welcomeBanner');
       if (banner) banner.classList.toggle('hidden', state.welcomeDismissed || state.activeIsland === 2);
     }
@@ -787,6 +935,17 @@
     function renderStarNav() {
       const nav = document.getElementById('starNav');
       let html = '';
+      if (state.activeIsland === 3) {
+        ISLAND3_DATA.lessons.forEach(function(l) {
+          const isActive = stateI3.activeTab === l.id;
+          const q = getI3QuestStatus(l);
+          html += '<button type="button" class="star-pill' + (isActive ? ' active' : '') + (q.doneAll ? ' done' : '') + '" data-i3-tab="' + l.id + '">' +
+            '<span class="pill-num">' + l.thaiNum + '</span><span>' + esc(l.shortName) + '</span></button>';
+        });
+        html += '<button type="button" class="star-pill' + (stateI3.activeTab === 'table' ? ' active' : '') + '" data-i3-tab="table"><span>📊 ผลรวม ๓–๒๑</span></button>';
+        nav.innerHTML = html;
+        return;
+      }
       if (state.activeIsland === 1) {
         ISLAND1_DATA.stars.forEach(function(s) {
           const isActive = state.activeTab === s.id;
@@ -1635,6 +1794,7 @@
       let html = '<div class="sheet-tabs">' +
         '<button type="button" class="sheet-tab-btn' + (tab === 1 ? ' active' : '') + '" data-sheet-tab="1">☀️ เกาะ ๑ · ๗ ดาว &amp; คู่ดาว</button>' +
         '<button type="button" class="sheet-tab-btn' + (tab === 2 ? ' active' : '') + '" data-sheet-tab="2">🏠 เกาะ ๒ · ๓๕ ภพ &amp; ๘ กลุ่ม</button>' +
+        '<button type="button" class="sheet-tab-btn' + (tab === 3 ? ' active' : '') + '" data-sheet-tab="3">🔗 เกาะ ๓ · ผลรวม ๓–๒๑ &amp; ๖ ขั้น</button>' +
       '</div>';
 
       if (tab === 1) {
@@ -1689,6 +1849,25 @@
           }).join('') + '</div>';
       }
 
+      if (tab === 3) {
+        html += '<div class="b4-grid">';
+        BASE4_SUMS.forEach(function(item) {
+          const unlocked = previewAll || (item.group === 'power' ? getI3QuestStatus(getI3LessonById(2)).doneAll : getI3QuestStatus(getI3LessonById(3)).doneAll);
+          const hay = (item.sum + ' ' + item.thaiNum + ' ' + item.name + ' ' + item.short + ' ' + item.light + ' ' + item.shadow).toLowerCase();
+          if (q && hay.indexOf(q) === -1) return;
+          if (!unlocked) {
+            html += '<div class="b4-card" style="opacity:.65;"><div class="b4-card-head"><span class="b4-num-badge">' + item.thaiNum + '</span><span class="b4-tag">🔒 ล็อก</span></div>' +
+              '<strong>' + esc(item.name) + '</strong><p style="font-size:var(--fs1);color:var(--text-muted);margin:0;">เรียนจบเกาะ ๓ บทที่ ' + (item.group === 'power' ? '๒' : '๓') + ' เพื่อปลดล็อก หรือกด “ดูทั้งหมดล่วงหน้า”</p></div>';
+          } else {
+            html += '<div class="b4-card"><div class="b4-card-head"><span class="b4-num-badge">' + item.thaiNum + '</span>' +
+              '<span class="b4-tag' + (item.group === 'power' ? ' power' : '') + '">' + (item.group === 'power' ? 'กำลังพระเคราะห์' : 'ผลรวมพิเศษ') + '</span></div>' +
+              '<strong>' + esc(item.name) + '</strong><p style="font-size:var(--fs1);color:var(--text-soft);margin:0;">' + esc(item.short) + '</p>' +
+              '<p style="font-size:var(--fs0);color:var(--good-text);margin:0;">☀️ ' + esc(item.light) + '</p>' +
+              '<p style="font-size:var(--fs0);color:var(--bad-text);margin:0;">🌑 ' + esc(item.shadow) + '</p></div>';
+          }
+        });
+        html += '</div>';
+      }
       document.getElementById('sheetBody').innerHTML = html;
     }
 
@@ -1705,7 +1884,13 @@
         '<button type="button" class="tone-btn' + (mode === 'single' ? ' active' : '') + '" data-lab-mode="single">⭐ ดาวเดี่ยว × ๓๕ ภพ</button>' +
         '<button type="button" class="tone-btn' + (mode === 'pair' ? ' active' : '') + '" data-lab-mode="pair">🔗 คู่ดาวสัมพันธ์ × ภพ</button>' +
         '<button type="button" class="tone-btn' + (mode === 'chain' ? ' active' : '') + '" data-lab-mode="chain">🧵 ร้อยเรื่องหลายภพ (๒–๓ ภพ)</button>' +
+        '<button type="button" class="tone-btn' + (mode === 'cascade' ? ' active' : '') + '" data-lab-mode="cascade">🌊 กระทบ ๓ ฐาน → ผลรวม → ๘–๙</button>' +
       '</div>';
+      if (mode === 'cascade') {
+        html += renderCascadeWidget(state.labCascade, 'labc', false, true, 0, 0);
+        document.getElementById('labBody').innerHTML = html;
+        return;
+      }
 
       // Star A picker
       html += '<div class="lab-picker-row"><span class="lab-picker-label">' + (mode === 'pair' ? 'ดาวหลัก (A):' : 'เลือกดาว:') + '</span>';
@@ -1813,6 +1998,33 @@
     }
 
     function renderProgressToc() {
+      if (state.activeIsland === 3) {
+        const done3 = ISLAND3_DATA.lessons.filter(function(l) { return getI3QuestStatus(l).doneAll; }).length;
+        let html = '<div class="toc-section-label">🔗 เกาะ ๓ · กลไกผัง ๙ ฐาน (' + done3 + '/5)</div>';
+        ISLAND3_DATA.lessons.forEach(function(l) {
+          const isActive = stateI3.activeTab === l.id;
+          const lq = getI3QuestStatus(l);
+          html += '<div class="toc-group"><button type="button" class="toc-item' + (isActive ? ' active' : '') + (lq.doneAll ? ' done' : '') + '" data-i3-toc-tab="' + l.id + '">' +
+            '<span class="toc-badge">' + (lq.doneAll ? '✓' : l.thaiNum) + '</span><span>' + esc(l.shortName) + '</span></button>';
+          if (isActive) {
+            const subs = [
+              { n: 1, label: '๑. แก่น & กติกา', stat: stateI3.beat1Seen[l.id] ? '✓' : 'อ่าน', done: Boolean(stateI3.beat1Seen[l.id]) },
+              { n: 2, label: '๒. ลองจับจุด', stat: lq.guessDoneCount + '/' + lq.totalGuesses, done: lq.q1 },
+              { n: 3, label: '๓. ไล่ ๖ ขั้น', stat: lq.seenCount + '/' + lq.needCascades, done: lq.q2 },
+              { n: 4, label: '๔. เล่าเรื่อง A/B', stat: lq.abDoneCount + '/' + lq.totalAb, done: lq.q3 }
+            ];
+            html += '<div class="toc-sublist">' + subs.map(function(sb) {
+              return '<button type="button" class="toc-subitem' + (stateI3.activeBeat === sb.n ? ' active' : '') + '" data-i3-toc-beat="' + sb.n + '"><span>' + sb.label + '</span><span class="toc-substat' + (sb.done ? ' done' : '') + '">' + sb.stat + '</span></button>';
+            }).join('') + '</div>';
+          }
+          html += '</div>';
+        });
+        html += '<div class="toc-group"><button type="button" class="toc-item' + (stateI3.activeTab === 'table' ? ' active' : '') + '" data-i3-toc-tab="table">' +
+          '<span class="toc-badge">📊</span><span>ตารางผลรวม ๓–๒๑</span></button></div>';
+        document.getElementById('tocSidebar').innerHTML = html;
+        document.getElementById('tocDrawerBody').innerHTML = html;
+        return;
+      }
       const done1 = ISLAND1_DATA.stars.filter(function(s) { return getStarQuestStatus(s).doneAll; }).length;
       const done2 = ISLAND2_DATA.groups.filter(function(g) { return getGroupQuestStatus(g).doneAll; }).length;
       const isI1 = state.activeIsland === 1;
@@ -1920,11 +2132,283 @@
       if (drawer) drawer.innerHTML = html;
     }
 
+
+    function renderCascadeWidget(cfg, prefix, showRevealBtn, isRevealed, revealedCount, needCount) {
+      const b1Houses = HOUSES_35.filter(function(h) { return h.base === 'ฐาน ๑'; });
+      const b2Houses = HOUSES_35.filter(function(h) { return h.base === 'ฐาน ๒'; });
+      const b3Houses = HOUSES_35.filter(function(h) { return h.base === 'ฐาน ๓'; });
+      const b8Houses = HOUSES_35.filter(function(h) { return h.base === 'ฐาน ๘'; });
+      const b9Houses = HOUSES_35.filter(function(h) { return h.base === 'ฐาน ๙'; });
+      const res = synthesizeCascade(cfg.star, cfg.h1, cfg.n1, cfg.h2, cfg.n2, cfg.h3, cfg.n3, cfg.h8, cfg.h9);
+
+      let html = '<div class="cascade-builder">';
+
+      // Step 0: Star picker + quick triple button
+      html += '<div class="cascade-row">' +
+        '<div class="cascade-row-head"><span class="cascade-step-tag">ขั้นที่ ๑ · เลือกดาวหลัก</span>' +
+        '<button type="button" class="cascade-chip" data-' + prefix + '-triple="1">⚡ ใช้เลขดาว ' + res.star.thaiNum + ' ทั้ง ๓ ฐาน (เลขตอง)</button></div>' +
+        '<div class="cascade-chips">';
+      ISLAND1_DATA.stars.forEach(function(s) {
+        html += '<button type="button" class="cascade-chip' + (s.id === cfg.star ? ' active' : '') + '" data-' + prefix + '-field="star" data-' + prefix + '-val="' + s.id + '">' + s.thaiNum + ' ' + esc(s.name.replace('ดาว', '')) + '</button>';
+      });
+      html += '</div></div>';
+
+      // Helper to render Base 1, 2, 3 rows (house + number 1-7)
+      function baseRow(stepLabel, hField, nField, houses, curH, curN) {
+        let r = '<div class="cascade-row">' +
+          '<div class="cascade-row-head"><span class="cascade-step-tag">' + stepLabel + '</span>' +
+          '<span class="cascade-num-label">เลือกภพและเลขดาวในฐานนี้ (๑–๗)</span></div>' +
+          '<div class="cascade-chips">';
+        houses.forEach(function(h) {
+          const catCls = h.cat === 'good' ? ' cat-good' : (h.cat === 'bad' ? ' cat-bad' : '');
+          r += '<button type="button" class="cascade-chip' + catCls + (h.id === curH ? ' active' : '') + '" data-' + prefix + '-field="' + hField + '" data-' + prefix + '-val="' + h.id + '">' + esc(h.name) + '</button>';
+        });
+        r += '</div><div class="cascade-num-row"><span class="cascade-num-label">เลขในฐานนี้:</span>';
+        for (let n = 1; n <= 7; n++) {
+          r += '<button type="button" class="cascade-num-btn' + (n === Number(curN) ? ' active' : '') + '" data-' + prefix + '-field="' + nField + '" data-' + prefix + '-val="' + n + '">' + n + '</button>';
+        }
+        r += '</div></div>';
+        return r;
+      }
+
+      html += baseRow('ขั้นที่ ๒ · ฐาน ๑ (วัน · พื้นใจ)', 'h1', 'n1', b1Houses, cfg.h1, cfg.n1);
+      html += baseRow('ขั้นที่ ๓ · ฐาน ๒ (เดือน · เดินเรื่อง)', 'h2', 'n2', b2Houses, cfg.h2, cfg.n2);
+      html += baseRow('ขั้นที่ ๔ · ฐาน ๓ (ปี · ผลลัพธ์)', 'h3', 'n3', b3Houses, cfg.h3, cfg.n3);
+
+      // Auto Base 4 Sum banner
+      html += '<div class="cascade-sum-banner">' +
+        '<div><div class="cascade-step-tag" style="display:inline-block;margin-bottom:4px;">ขั้นที่ ๕ · ผลรวมฐาน ๔ (คำนวณอัตโนมัติ)</div>' +
+        '<div class="cascade-sum-eq">' + res.v1 + ' + ' + res.v2 + ' + ' + res.v3 + ' = ' + res.sumVal + ' · ' + esc(res.sumInfo.name) + '</div>' +
+        '<div style="font-size:var(--fs1);color:var(--text-soft);margin-top:2px;">' + esc(res.sumInfo.short) + '</div></div>' +
+        '<span class="b4-tag' + (res.sumInfo.group === 'power' ? ' power' : '') + '">' + (res.sumInfo.group === 'power' ? '๙ กำลังพระเคราะห์' : '๑๐ ผลรวมพิเศษ') + '</span>' +
+      '</div>';
+
+      // Base 8 & Base 9 rows
+      function b89Row(stepLabel, hField, houses, curH) {
+        let r = '<div class="cascade-row">' +
+          '<div class="cascade-row-head"><span class="cascade-step-tag">' + stepLabel + '</span>' +
+          '<span class="cascade-num-label">ขยายบริบท / ย้ำปลายทาง (ไม่บวกหรือหักคะแนนหลัก)</span></div>' +
+          '<div class="cascade-chips">';
+        houses.forEach(function(h) {
+          r += '<button type="button" class="cascade-chip' + (h.id === curH ? ' active' : '') + '" data-' + prefix + '-field="' + hField + '" data-' + prefix + '-val="' + h.id + '">' + esc(h.name) + '</button>';
+        });
+        r += '</div></div>';
+        return r;
+      }
+
+      html += b89Row('ขั้นที่ ๖ · กระทบต่อฐาน ๘ (ขยายบริบท)', 'h8', b8Houses, cfg.h8);
+      html += b89Row('ขั้นที่ ๗ · กระทบต่อฐาน ๙ (ย้ำปลายทาง)', 'h9', b9Houses, cfg.h9);
+      html += '</div>';
+
+      if (showRevealBtn) {
+        html += '<div style="margin:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+          '<button type="button" class="btn-primary" data-i3-reveal="1">' + (isRevealed ? '✓ บันทึกชุดนี้แล้ว · ดูเส้นทาง ๖ ขั้นด้านล่าง' : '✨ เผยเส้นทางกระทบ ๖ ขั้นตามลำดับ') + '</button>' +
+          '<span style="font-size:var(--fs1);color:var(--text-muted);">ทดลองแล้ว ' + revealedCount + '/' + needCount + ' ชุด</span>' +
+        '</div>';
+      }
+
+      if (!showRevealBtn || isRevealed) {
+        html += '<div class="cascade-rules-box">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '<strong style="font-size:var(--fs2);">📐 กติกาโครงสร้างที่ตรวจพบ</strong>' +
+            '<span class="b4-tag">' + esc(res.patternBadge) + '</span>' +
+          '</div><ul>';
+        res.ruleLines.forEach(function(ln) { html += '<li>' + esc(ln) + '</li>'; });
+        html += '</ul></div>';
+
+        html += '<div class="cascade-flow">';
+        res.steps.forEach(function(st, idx) {
+          const catCls = st.cat === 'good' ? ' cat-good' : (st.cat === 'bad' ? ' cat-bad' : (st.cat === 'b89' ? ' cat-b89' : ''));
+          html += '<div class="cascade-step-card' + catCls + '">' +
+            '<div class="cascade-step-meta"><span class="cascade-step-num">' + esc(st.badge) + '</span><span class="cascade-step-title">' + esc(st.title) + '</span></div>' +
+            '<p class="cascade-step-text">' + esc(st.text) + '</p>' +
+          '</div>';
+          if (idx < res.steps.length - 1) html += '<div class="cascade-arrow">↓ ไหลกระทบต่อ</div>';
+        });
+        html += '</div>';
+
+        html += '<div class="field-tip" style="margin-top:14px;"><strong>🧭 สรุปเรื่องราวทั้งสาย:</strong> ' + esc(res.summary) + '</div>';
+        html += '<div class="remedy-grid" style="margin-top:12px;">' +
+          '<div class="remedy-card"><div class="remedy-title">🧠 ใจ</div><p>' + esc(res.remedy.mind) + '</p></div>' +
+          '<div class="remedy-card"><div class="remedy-title">🛠️ การกระทำ</div><p>' + esc(res.remedy.action) + '</p></div>' +
+          '<div class="remedy-card"><div class="remedy-title">🌿 สภาพแวดล้อม</div><p>' + esc(res.remedy.env) + '</p></div>' +
+        '</div>';
+      }
+      return html;
+    }
+
+    function renderI3Lesson(lesson) {
+      stateI3.beat1Seen[lesson.id] = true;
+      const beat = stateI3.activeBeat;
+      const q = getI3QuestStatus(lesson);
+
+      let html = '<article class="lesson-card">';
+      html += '<div class="lesson-head"><span class="star-badge">เกาะ ๓ · บทที่ ' + lesson.thaiNum + '</span>' +
+        '<h1 class="lesson-title">' + esc(lesson.title) + '</h1>' +
+        '<p class="lesson-tagline">' + esc(lesson.tagline) + '</p></div>';
+
+      html += '<div class="quest-bar">' +
+        '<button type="button" class="quest-chip' + (stateI3.beat1Seen[lesson.id] ? ' done' : '') + '" data-i3-beat="1">' + (stateI3.beat1Seen[lesson.id] ? '✓' : '○') + ' จังหวะ ๑ แก่น &amp; กติกา</button>' +
+        '<button type="button" class="quest-chip' + (q.q1 ? ' done' : ' missing') + '" data-i3-beat="2">' + (q.q1 ? '✓' : '○') + ' จังหวะ ๒ จับจุด ' + q.guessDoneCount + '/' + q.totalGuesses + '</button>' +
+        '<button type="button" class="quest-chip' + (q.q2 ? ' done' : ' missing') + '" data-i3-beat="3">' + (q.q2 ? '✓' : '○') + ' จังหวะ ๓ ไล่ ๖ ขั้น ' + q.seenCount + '/' + q.needCascades + '</button>' +
+        '<button type="button" class="quest-chip' + (q.q3 ? ' done' : ' missing') + '" data-i3-beat="4">' + (q.q3 ? '✓' : '○') + ' จังหวะ ๔ A/B ' + q.abDoneCount + '/' + q.totalAb + '</button>' +
+      '</div>';
+
+      const beats = [
+        { n: 1, label: '๑. แก่น & กติกา' },
+        { n: 2, label: '๒. ลองจับจุด' },
+        { n: 3, label: '๓. ไล่กระทบ ๖ ขั้น' },
+        { n: 4, label: '๔. เล่าเรื่อง & A/B' }
+      ];
+      html += '<div class="beat-tabs" role="tablist">';
+      beats.forEach(function(b) {
+        html += '<button type="button" role="tab" aria-selected="' + (beat === b.n) + '" class="beat-tab' + (beat === b.n ? ' active' : '') + '" data-i3-beat="' + b.n + '">' + b.label + '</button>';
+      });
+      html += '</div>';
+
+      if (beat === 1) {
+        html += '<div class="essence-card"><div class="essence-label">แก่นของบทนี้</div><p>' + esc(lesson.essence) + '</p></div>';
+        html += '<div class="compare-stack">';
+        lesson.compare.forEach(function(c) {
+          html += '<div class="compare-card"><div class="compare-card-title">' + esc(c.label) + '</div><p>' + esc(c.detail) + '</p></div>';
+        });
+        html += '</div>';
+        html += '<div class="field-tip"><strong>💡 เกร็ดภาคสนาม:</strong> ' + esc(lesson.fieldTip) + '</div>';
+        html += '<div class="textbook-note"><strong>📘 กติกาในระบบ Satta7:</strong> ' + esc(lesson.satta7Rule) + '</div>';
+        html += '<div class="stage-nav"><span></span><button type="button" class="btn-primary" data-i3-beat="2">ไปจังหวะ ๒ · ลองจับจุด →</button></div>';
+      } else if (beat === 2) {
+        const qIdx = stateI3.guessIndex[lesson.id] || 0;
+        const curQ = lesson.guesses[qIdx] || lesson.guesses[0];
+        const key = lesson.id + '-' + qIdx;
+        const picked = stateI3.guessPicked[key];
+        html += '<div class="q-pills">';
+        lesson.guesses.forEach(function(gq, i) {
+          const done = typeof stateI3.guessPicked[lesson.id + '-' + i] === 'number';
+          html += '<button type="button" class="q-pill' + (i === qIdx ? ' active' : '') + (done ? ' done' : '') + '" data-i3-qtab-les="' + lesson.id + '" data-i3-qtab-idx="' + i + '">' + (done ? '✓ ' : '') + esc(gq.tag) + '</button>';
+        });
+        html += '</div>';
+        html += '<div class="quiz-box"><p class="quiz-q">' + esc(curQ.q) + '</p><div class="quiz-choices">';
+        curQ.choices.forEach(function(c, idx) {
+          let cls = 'quiz-choice';
+          if (typeof picked === 'number') {
+            if (c.correct) cls += ' correct';
+            else if (picked === idx) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-i3-guess-key="' + key + '" data-i3-guess-idx="' + idx + '">' + esc(c.text) + '</button>';
+        });
+        html += '</div>';
+        if (typeof picked === 'number') {
+          const chosen = curQ.choices[picked];
+          html += '<div class="quiz-feedback ' + (chosen.correct ? 'ok' : 'no') + '">' + esc(chosen.why) + '</div>';
+        }
+        html += '</div>';
+        const nextUnanswered = lesson.guesses.findIndex(function(_, i) { return i > qIdx && typeof stateI3.guessPicked[lesson.id + '-' + i] !== 'number'; });
+        const firstMissing = lesson.guesses.findIndex(function(_, i) { return typeof stateI3.guessPicked[lesson.id + '-' + i] !== 'number'; });
+        let rightNav = '<button type="button" class="btn-primary" disabled>ตอบให้ครบ ' + q.totalGuesses + ' ข้อก่อนไปต่อ</button>';
+        if (q.q1) rightNav = '<button type="button" class="btn-primary" data-i3-beat="3">ไปจังหวะ ๓ · ไล่กระทบ ๖ ขั้น →</button>';
+        else if (nextUnanswered !== -1) rightNav = '<button type="button" class="btn-primary" data-i3-qtab-les="' + lesson.id + '" data-i3-qtab-idx="' + nextUnanswered + '">ข้อถัดไป (' + esc(lesson.guesses[nextUnanswered].tag) + ') →</button>';
+        else if (firstMissing !== -1 && firstMissing !== qIdx) rightNav = '<button type="button" class="btn-primary" data-i3-qtab-les="' + lesson.id + '" data-i3-qtab-idx="' + firstMissing + '">เก็บข้อที่ยังขาด →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i3-beat="1">← จังหวะ ๑</button>' + rightNav + '</div>';
+      } else if (beat === 3) {
+        const cfg = getI3CascadeCfg(lesson);
+        const sig = [cfg.star, cfg.h1, cfg.n1, cfg.h2, cfg.n2, cfg.h3, cfg.n3, cfg.h8, cfg.h9].join('|');
+        const revList = Array.isArray(stateI3.cascadeRevealed[lesson.id]) ? stateI3.cascadeRevealed[lesson.id] : [];
+        const isRev = revList.indexOf(sig) !== -1;
+        html += '<p style="font-size:var(--fs2);color:var(--text-soft);margin-bottom:8px;">เลือกดาว + ภพและเลขฐาน ๑–๓ → ดูผลรวมฐาน ๔ อัตโนมัติ → ไล่ต่อฐาน ๘ และฐาน ๙ แล้วกดเผยเส้นทางอย่างน้อย <strong>' + q.needCascades + ' ชุดที่ต่างกัน</strong> เพื่อผ่านจังหวะนี้</p>';
+        html += renderCascadeWidget(cfg, 'i3c', true, isRev, q.seenCount, q.needCascades);
+        let rightNav = '<button type="button" class="btn-primary" disabled>ทดลองให้ครบ ' + q.needCascades + ' ชุดก่อนไปต่อ (' + q.seenCount + '/' + q.needCascades + ')</button>';
+        if (q.q2) rightNav = '<button type="button" class="btn-primary" data-i3-beat="4">ไปจังหวะ ๔ · เล่าเรื่อง &amp; โจทย์ A/B →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i3-beat="2">← จังหวะ ๒</button>' + rightNav + '</div>';
+      } else {
+        html += '<div class="compare-stack">';
+        lesson.story.parts.forEach(function(p) {
+          html += '<div class="compare-card"><div class="compare-card-title">' + esc(p.label) + '</div><p>' + esc(p.text) + '</p></div>';
+        });
+        html += '</div>';
+
+        const abList = lesson.story.abChallenges;
+        const abIdx = stateI3.abIndex[lesson.id] || 0;
+        const ab = abList[abIdx] || abList[0];
+        const abKey = lesson.id + '-' + abIdx;
+        const abPick = stateI3.abPicked[abKey];
+        html += '<div class="q-pills" style="margin-top:14px;">';
+        abList.forEach(function(item, i) {
+          const done = typeof stateI3.abPicked[lesson.id + '-' + i] === 'number';
+          html += '<button type="button" class="q-pill' + (i === abIdx ? ' active' : '') + (done ? ' done' : '') + '" data-i3-abtab-les="' + lesson.id + '" data-i3-abtab-idx="' + i + '">' + (done ? '✓ ' : '') + esc(item.tag) + '</button>';
+        });
+        html += '</div>';
+        html += '<div class="quiz-box"><p class="quiz-q">' + esc(ab.prompt) + '</p><div class="quiz-choices">';
+        ab.options.forEach(function(opt, idx) {
+          let cls = 'quiz-choice';
+          if (typeof abPick === 'number') {
+            if (opt.best) cls += ' correct';
+            else if (abPick === idx) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-i3-ab-key="' + abKey + '" data-i3-ab-idx="' + idx + '">' + esc(opt.text) + '</button>';
+        });
+        html += '</div>';
+        if (typeof abPick === 'number') {
+          const chosen = ab.options[abPick];
+          html += '<div class="quiz-feedback ' + (chosen.best ? 'ok' : 'no') + '">' + esc(chosen.why) + '</div>';
+        }
+        html += '</div>';
+
+        html += '<div class="remedy-grid" style="margin-top:14px;">' +
+          '<div class="remedy-card"><div class="remedy-title">🧠 ใจ</div><p>' + esc(lesson.story.remedy.mind) + '</p></div>' +
+          '<div class="remedy-card"><div class="remedy-title">🛠️ การกระทำ</div><p>' + esc(lesson.story.remedy.action) + '</p></div>' +
+          '<div class="remedy-card"><div class="remedy-title">🌿 สภาพแวดล้อม</div><p>' + esc(lesson.story.remedy.env) + '</p></div>' +
+        '</div>';
+
+        let rightNav = '<button type="button" class="btn-primary" disabled>เก็บภารกิจให้ครบทั้ง ๔ จังหวะเพื่อปลดล็อกบทถัดไป</button>';
+        if (q.doneAll) {
+          if (lesson.id < ISLAND3_DATA.lessons.length) {
+            const nxt = ISLAND3_DATA.lessons[lesson.id];
+            rightNav = '<button type="button" class="btn-primary" data-i3-tab="' + nxt.id + '">ไปบทที่ ' + nxt.thaiNum + ' (' + esc(nxt.shortName) + ') →</button>';
+          } else {
+            rightNav = '<button type="button" class="btn-primary" data-i3-tab="table">ไปหน้า 📊 ตารางผลรวม ๓–๒๑ &amp; เช็กลิสต์ →</button>';
+          }
+        } else if (!q.q1) rightNav = '<button type="button" class="btn-primary" data-i3-beat="2">ไปเก็บจังหวะ ๒ (ขาด ' + (q.totalGuesses - q.guessDoneCount) + ' ข้อ) →</button>';
+        else if (!q.q2) rightNav = '<button type="button" class="btn-primary" data-i3-beat="3">ไปเก็บจังหวะ ๓ (ขาด ' + (q.needCascades - q.seenCount) + ' ชุด) →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i3-beat="3">← จังหวะ ๓</button>' + rightNav + '</div>';
+      }
+
+      html += '</article>';
+      document.getElementById('lessonRoot').innerHTML = html;
+    }
+
+    function renderI3Table() {
+      let html = '<article class="lesson-card">';
+      html += '<div class="lesson-head"><span class="star-badge">เกาะ ๓ · บทสรุปอ้างอิง</span>' +
+        '<h1 class="lesson-title">📊 ตารางผลรวมฐาน ๔ (๓–๒๑) &amp; เช็กลิสต์ไล่ ๖ ขั้น</h1>' +
+        '<p class="lesson-tagline">ครบทั้ง ๙ เลขกำลังพระเคราะห์ และ ๑๐ ผลรวมพิเศษ — แตะ “ทดลองในผัง” เพื่อเปิดโหมดไล่ ๖ ขั้นทันที</p></div>';
+
+      html += '<div class="essence-card"><div class="essence-label">เช็กลิสต์ไล่ลำดับ ๖ ขั้น</div>' +
+        '<p><strong>๑) ฐาน ๑ (วัน)</strong> จุดตั้งต้นในใจ → <strong>๒) ฐาน ๒ (เดือน)</strong> การเดินเรื่อง → <strong>๓) ฐาน ๓ (ปี)</strong> ผลลัพธ์ → <strong>๔) ผลรวมฐาน ๔ (๓–๒๑)</strong> กำลังรองรับ → <strong>๕) ฐาน ๘</strong> ขยายบริบท (ไม่บวก/หักคะแนนหลัก) → <strong>๖) ฐาน ๙</strong> ล็อกปลายทางให้หนักแน่น</p></div>';
+
+      html += '<div class="b4-grid">';
+      BASE4_SUMS.forEach(function(item) {
+        html += '<div class="b4-card">' +
+          '<div class="b4-card-head"><span class="b4-num-badge">' + item.thaiNum + '</span>' +
+          '<span class="b4-tag' + (item.group === 'power' ? ' power' : '') + '">' + (item.group === 'power' ? 'กำลังพระเคราะห์' : 'ผลรวมพิเศษ') + '</span></div>' +
+          '<strong style="font-size:var(--fs2);">' + esc(item.name) + '</strong>' +
+          '<p style="font-size:var(--fs1);color:var(--text-soft);margin:0;">' + esc(item.short) + '</p>' +
+          '<p style="font-size:var(--fs0);color:var(--good-text);margin:0;">☀️ ' + esc(item.light) + '</p>' +
+          '<p style="font-size:var(--fs0);color:var(--bad-text);margin:0;">🌑 ' + esc(item.shadow) + '</p>' +
+          '<button type="button" class="btn-secondary" style="margin-top:4px;font-size:var(--fs0);padding:6px 10px;" data-open-cascade-sum="' + item.sum + '">🌊 ทดลองผลรวม ' + item.thaiNum + ' ในผัง</button>' +
+        '</div>';
+      });
+      html += '</div></article>';
+      document.getElementById('lessonRoot').innerHTML = html;
+    }
+
     function renderAll() {
       renderTopProgress();
       renderStarNav();
       renderProgressToc();
-      if (state.activeIsland === 1) {
+      if (state.activeIsland === 3) {
+        if (stateI3.activeTab === 'table') renderI3Table();
+        else renderI3Lesson(getI3LessonById(stateI3.activeTab));
+      } else if (state.activeIsland === 1) {
         if (state.activeTab === 'pairs') renderPairsView();
         else renderStarLesson(getStarById(state.activeTab));
       } else {
