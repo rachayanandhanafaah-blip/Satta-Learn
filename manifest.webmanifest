@@ -1,0 +1,19 @@
+{
+  "name": "Satta7 Learn — เรียนพยากรณ์เลข ๗ ตัว ๙ ฐาน",
+  "short_name": "Satta7 Learn",
+  "description": "เว็บแอปเรียนรู้พยากรณ์เลข ๗ ตัว ๙ ฐาน ทักษา และยามอัฐกาล แบบเข้าใจแก่น",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#8c4a27",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

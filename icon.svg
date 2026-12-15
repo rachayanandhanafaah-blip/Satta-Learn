@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#faf7f2"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#e5dccf" stroke-width="10"/>
+  <circle cx="256" cy="256" r="168" fill="#8c4a27" opacity="0.10"/>
+  <circle cx="256" cy="256" r="136" fill="none" stroke="#8c4a27" stroke-width="8" stroke-dasharray="10 10" opacity="0.45"/>
+  <text x="256" y="305" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="210" font-weight="700" fill="#8c4a27">๗</text>
+  <text x="256" y="424" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="700" letter-spacing="4" fill="#6b5e50">LEARN</text>
+</svg>
