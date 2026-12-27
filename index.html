@@ -571,6 +571,60 @@
     .b4-tag { font-size: var(--fs0); font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); color: var(--text-muted); }
     .b4-tag.power { background: var(--good-bg); color: var(--good-text); }
 
+
+    /* === Mode Switcher & Handbook Reference Shell (1080px) === */
+    .mode-switcher {
+      display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px;
+    }
+    .mode-sw-btn {
+      border: 0; background: transparent; color: var(--text-muted); font-family: inherit;
+      font-size: var(--fs1); font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .mode-sw-btn.active { background: var(--accent); color: var(--bg-card); font-weight: 700; }
+    .handbook-shell { max-width: 1080px; margin: 0 auto; padding: 20px 16px 64px; }
+    .hidden { display: none !important; }
+    .hb-hero {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .hb-hero-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .hb-title { font-size: var(--fs5); font-weight: 700; margin: 0; line-height: 1.35; color: var(--text); }
+    .hb-sub { font-size: var(--fs2); color: var(--text-soft); margin: 4px 0 0; }
+    .hb-search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .hb-search {
+      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: var(--r-md);
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text);
+      font-family: inherit; font-size: var(--fs2);
+    }
+    .hb-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .hb-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hb-tab-btn {
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-soft);
+      font-family: inherit; font-size: var(--fs1); font-weight: 600; padding: 6px 12px;
+      border-radius: 999px; cursor: pointer;
+    }
+    .hb-tab-btn.active { background: var(--accent); color: var(--bg-card); border-color: var(--accent); font-weight: 700; }
+    .hb-sec-title {
+      font-size: var(--fs4); font-weight: 700; color: var(--text); margin: 24px 0 12px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--border); line-height: 1.35;
+    }
+    .hb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .hb-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .hb-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .hb-card-title { font-size: var(--fs3); font-weight: 700; color: var(--text); margin: 0; line-height: 1.35; }
+    .hb-kv-list { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs1); color: var(--text-soft); line-height: 1.65; }
+    .hb-kv-box { padding: 8px 10px; border-radius: var(--r-sm); background: var(--bg-subtle); border: 1px solid var(--border); }
+    .hb-kv-box.good { background: var(--good-bg); border-color: var(--good-border); color: var(--text); }
+    .hb-kv-box.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--text); }
+    .hb-kv-box.tip { background: var(--tip-bg); border-color: var(--tip-border); color: var(--text); }
+    .hb-matrix-group { margin-top: 16px; }
+    .hb-matrix-group-title { font-size: var(--fs3); font-weight: 700; color: var(--accent); margin: 0 0 8px; }
+    .hb-empty { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: var(--fs2); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md); }
+
   </style>
 </head>
 <body>
@@ -581,10 +635,16 @@
           <span>🗺️</span><span class="toc-btn-text">สารบัญ</span>
         </button>
         <span class="brand-mark">Satta7 Learn</span>
-        <div class="island-switcher" role="tablist" aria-label="เลือกเกาะ">
+        <div class="mode-switcher" role="tablist" aria-label="สลับโหมดเรียนรู้และโหมดตำรา">
+          <button type="button" class="mode-sw-btn active" id="modeLearnBtn" data-app-mode="learn">🎓 เรียนรู้</button>
+          <button type="button" class="mode-sw-btn" id="modeHandbookBtn" data-app-mode="handbook">📚 ตำรา</button>
+        </div>
+        <div class="island-switcher" id="islandSwitcher" role="tablist" aria-label="เลือกเกาะ">
           <button type="button" class="island-sw-btn active" id="swIsland1" data-switch-island="1">☀️ เกาะ ๑ · ดาว ๑–๗</button>
           <button type="button" class="island-sw-btn" id="swIsland2" data-switch-island="2">🏠 เกาะ ๒ · ๓๕ ภพ</button>
           <button type="button" class="island-sw-btn" id="swIsland3" data-switch-island="3">🔗 เกาะ ๓ · กลไกผัง</button>
+          <button type="button" class="island-sw-btn" id="swIsland4" data-switch-island="4">🎙️ เกาะ ๔ · เล่าเรื่อง &amp; เคส</button>
+          <button type="button" class="island-sw-btn" id="swIsland5" data-switch-island="5">⏳ เกาะ ๕ · ทักษา &amp; จร</button>
         </div>
       </div>
       <div class="topbar-actions">
@@ -600,16 +660,16 @@
     </div>
   </header>
 
-  <nav class="star-nav-wrap" aria-label="เลือกบทเรียน">
+  <nav class="star-nav-wrap" id="starNavWrap" aria-label="เลือกบทเรียน">
     <div class="star-nav" id="starNav"></div>
   </nav>
 
-  <div class="app-layout">
+  <div class="app-layout" id="learnLayout">
     <aside class="toc-sidebar" id="tocSidebar" aria-label="สารบัญและความคืบหน้า"></aside>
     <main class="learn-shell" id="learnShell">
       <div class="welcome-banner" id="welcomeBanner">
         <div>
-          <h2 class="welcome-title">เรียนเลข ๗ ตัว ๙ ฐาน แบบเข้าใจแก่น (เกาะ ๑ · เกาะ ๒ · เกาะ ๓ เปิดครบแล้ว)</h2>
+          <h2 class="welcome-title">เรียนเลข ๗ ตัว ๙ ฐาน แบบเข้าใจแก่น (ครบทั้ง ๕ เกาะหลัก + โหมดตำราแล้ว)</h2>
           <p class="welcome-text">เลือกเรียน <strong>☀️ เกาะ ๑ (ดาว ๑–๗ &amp; คู่ดาว)</strong> หรือ <strong>🏠 เกาะ ๒ (๓๕ ภพ &amp; ๘ กลุ่มภพคล้าย)</strong> ได้อย่างอิสระ · สงสัยว่าดาวไหนอยู่ภพไหน กด <strong>🧪 ทดลองผัง</strong> ได้ตลอดเวลา</p>
         </div>
         <button type="button" class="btn-dismiss" id="dismissWelcome" aria-label="ปิดแถบแนะนำ">✕</button>
@@ -617,6 +677,8 @@
       <div id="lessonRoot"></div>
     </main>
   </div>
+
+  <section class="handbook-shell hidden" id="handbookRoot" aria-label="โหมดตำราอ้างอิงฉบับละเอียด"></section>
 
   <div class="toc-drawer-backdrop" id="tocDrawerBackdrop" role="dialog" aria-modal="true" aria-label="สารบัญและความคืบหน้า">
     <div class="toc-drawer-panel">
@@ -670,6 +732,9 @@
   <script src="./island1.js"></script>
   <script src="./island2.js"></script>
   <script src="./island3.js"></script>
+  <script src="./island4.js"></script>
+  <script src="./island5.js"></script>
+  <script src="./handbook.js"></script>
   <script>
     const HOUSES_35 = window.SATTA7_HOUSES_35;
     const ISLAND1_DATA = window.SATTA7_ISLAND1;
@@ -677,6 +742,12 @@
     const ISLAND3_DATA = window.SATTA7_ISLAND3;
     const BASE4_SUMS = window.SATTA7_BASE4_SUMS;
     const STORAGE_KEY_I3 = 'satta7_learn_island3_v1';
+    const ISLAND4_DATA = window.SATTA7_ISLAND4;
+    const STORAGE_KEY_I4 = 'satta7_learn_island4_v1';
+    const ISLAND5_DATA = window.SATTA7_ISLAND5;
+    const STORAGE_KEY_I5 = 'satta7_learn_island5_v1';
+    const HANDBOOK_DATA = window.SATTA7_HANDBOOK || { starDeep: {}, pairDeep: [], houseDeep: { coreRules: [] }, b4Deep: {}, fieldPlaybook: [] };
+    const STORAGE_KEY_MODE = 'satta7_learn_mode_v1';
     const STORAGE_KEY_I2 = 'satta7_learn_island2_v1';
 
     const STORAGE_KEY = 'satta7_learn_island1_v2';
@@ -723,13 +794,18 @@
       sheetIsland: 1,
       sheetPreviewAll: false,
       sheetQuery: '',
+      appMode: (function() { try { return window.localStorage.getItem(STORAGE_KEY_MODE) === 'handbook' ? 'handbook' : 'learn'; } catch(e) { return 'learn'; } })(),
+      hbSection: 'all',
+      hbQuery: '',
+      hbMatrixStar: 1,
       // Chart Lab State
       labMode: 'single', // 'single' | 'pair' | 'chain'
       labStarA: 1,
       labStarB: 5,
       labHouse: 'd1',
       labChain: ['d1', 'y3', 'y1'],
-      labCascade: { star: 4, h1: 'd3', n1: 4, h2: 'm3', n2: 4, h3: 'y3', n3: 4, h8: 'b8-3', h9: 'b9-4' }
+      labCascade: { star: 4, h1: 'd3', n1: 4, h2: 'm3', n2: 4, h3: 'y3', n3: 4, h8: 'b8-3', h9: 'b9-4' },
+      labTaksa: { birthDay: 1, age: 30, yamDay: 1 }
     };
 
     function loadI2State() {
@@ -865,6 +941,139 @@
       };
     }
 
+    function loadI4State() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_I4);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    const savedI4 = loadI4State();
+    const stateI4 = {
+      activeTab: 1,
+      activeBeat: 1,
+      guessIndex: {},
+      guessPicked: savedI4.guessPicked || {},
+      labCase: {},
+      labTone: 'friendly',
+      labSeen: savedI4.labSeen || {},
+      abIndex: {},
+      abPicked: savedI4.abPicked || {},
+      beat1Seen: savedI4.beat1Seen || { 1: true },
+      rpCase: 0,
+      rpPicked: savedI4.rpPicked || {},
+      completedLessons: new Set(Array.isArray(savedI4.completedLessons) ? savedI4.completedLessons : [])
+    };
+    function saveI4State() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_I4, JSON.stringify({
+          guessPicked: stateI4.guessPicked,
+          labSeen: stateI4.labSeen,
+          abPicked: stateI4.abPicked,
+          beat1Seen: stateI4.beat1Seen,
+          rpPicked: stateI4.rpPicked,
+          completedLessons: Array.from(stateI4.completedLessons)
+        }));
+      } catch (e) {}
+    }
+    function getI4LessonById(id) {
+      return ISLAND4_DATA.lessons.find(function(l) { return l.id === id; }) || ISLAND4_DATA.lessons[0];
+    }
+    function getI4QuestStatus(lesson) {
+      const totalG = lesson.guesses.length;
+      const gDone = lesson.guesses.filter(function(_, idx) {
+        return typeof stateI4.guessPicked[lesson.id + '-' + idx] === 'number';
+      }).length;
+      const q1 = gDone >= totalG;
+      const seenArr = Array.isArray(stateI4.labSeen[lesson.id]) ? stateI4.labSeen[lesson.id] : [];
+      const needLab = lesson.id === 1 ? 3 : 2;
+      const q2 = seenArr.length >= needLab;
+      const totalAb = lesson.story.abChallenges.length;
+      const abDone = lesson.story.abChallenges.filter(function(_, idx) {
+        return typeof stateI4.abPicked[lesson.id + '-' + idx] === 'number';
+      }).length;
+      const q3 = abDone >= totalAb;
+      const doneAll = q1 && q2 && q3;
+      if (doneAll && !stateI4.completedLessons.has(lesson.id)) {
+        stateI4.completedLessons.add(lesson.id);
+        saveI4State();
+      }
+      return {
+        q1: q1, q2: q2, q3: q3,
+        guessDoneCount: gDone, totalGuesses: totalG,
+        seenCount: Math.min(seenArr.length, needLab), needLab: needLab,
+        abDoneCount: abDone, totalAb: totalAb,
+        doneAll: doneAll || stateI4.completedLessons.has(lesson.id)
+      };
+    }
+
+    function loadI5State() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY_I5);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+    const savedI5 = loadI5State();
+    const stateI5 = {
+      activeTab: 1,
+      activeBeat: 1,
+      guessIndex: {},
+      guessPicked: savedI5.guessPicked || {},
+      birthDay: savedI5.birthDay || 1,
+      age: savedI5.age || 30,
+      yamDay: savedI5.yamDay || 1,
+      simNatal: 'good',
+      simTransit: 'good',
+      labSeen: savedI5.labSeen || {},
+      abIndex: {},
+      abPicked: savedI5.abPicked || {},
+      beat1Seen: savedI5.beat1Seen || { 1: true },
+      completedLessons: new Set(Array.isArray(savedI5.completedLessons) ? savedI5.completedLessons : [])
+    };
+    function saveI5State() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY_I5, JSON.stringify({
+          guessPicked: stateI5.guessPicked,
+          birthDay: stateI5.birthDay,
+          age: stateI5.age,
+          yamDay: stateI5.yamDay,
+          labSeen: stateI5.labSeen,
+          abPicked: stateI5.abPicked,
+          beat1Seen: stateI5.beat1Seen,
+          completedLessons: Array.from(stateI5.completedLessons)
+        }));
+      } catch (e) {}
+    }
+    function getI5LessonById(id) {
+      return ISLAND5_DATA.lessons.find(function(l) { return l.id === id; }) || ISLAND5_DATA.lessons[0];
+    }
+    function getI5QuestStatus(lesson) {
+      const totalG = lesson.guesses.length;
+      const gDone = lesson.guesses.filter(function(_, idx) {
+        return typeof stateI5.guessPicked[lesson.id + '-' + idx] === 'number';
+      }).length;
+      const q1 = gDone >= totalG;
+      const seenArr = Array.isArray(stateI5.labSeen[lesson.id]) ? stateI5.labSeen[lesson.id] : [];
+      const needLab = 2;
+      const q2 = seenArr.length >= needLab;
+      const totalAb = lesson.story.abChallenges.length;
+      const abDone = lesson.story.abChallenges.filter(function(_, idx) {
+        return typeof stateI5.abPicked[lesson.id + '-' + idx] === 'number';
+      }).length;
+      const q3 = abDone >= totalAb;
+      const doneAll = q1 && q2 && q3;
+      if (doneAll && !stateI5.completedLessons.has(lesson.id)) {
+        stateI5.completedLessons.add(lesson.id);
+        saveI5State();
+      }
+      return {
+        q1: q1, q2: q2, q3: q3,
+        guessDoneCount: gDone, totalGuesses: totalG,
+        seenCount: Math.min(seenArr.length, needLab), needLab: needLab,
+        abDoneCount: abDone, totalAb: totalAb,
+        doneAll: doneAll || stateI5.completedLessons.has(lesson.id)
+      };
+    }
+
     function getStarQuestStatus(star) {
       const totalGuesses = star.guesses.length;
       const guessDoneCount = star.guesses.filter(function(_, idx) {
@@ -921,13 +1130,19 @@
       const done1 = ISLAND1_DATA.stars.filter(function(s) { return getStarQuestStatus(s).doneAll; }).length;
       const done2 = ISLAND2_DATA.groups.filter(function(g) { return getGroupQuestStatus(g).doneAll; }).length;
       const done3 = ISLAND3_DATA.lessons.filter(function(l) { return getI3QuestStatus(l).doneAll; }).length;
-      document.getElementById('sheetCount').textContent = (done1 + done2 + done3) + '/20';
+      const done4 = ISLAND4_DATA.lessons.filter(function(l) { return getI4QuestStatus(l).doneAll; }).length;
+      const done5 = ISLAND5_DATA.lessons.filter(function(l) { return getI5QuestStatus(l).doneAll; }).length;
+      document.getElementById('sheetCount').textContent = (done1 + done2 + done3 + done4 + done5) + '/28';
       const sw1 = document.getElementById('swIsland1');
       const sw2 = document.getElementById('swIsland2');
       const sw3 = document.getElementById('swIsland3');
+      const sw4 = document.getElementById('swIsland4');
+      const sw5 = document.getElementById('swIsland5');
       if (sw1) sw1.classList.toggle('active', state.activeIsland === 1);
       if (sw2) sw2.classList.toggle('active', state.activeIsland === 2);
       if (sw3) sw3.classList.toggle('active', state.activeIsland === 3);
+      if (sw4) sw4.classList.toggle('active', state.activeIsland === 4);
+      if (sw5) sw5.classList.toggle('active', state.activeIsland === 5);
       const banner = document.getElementById('welcomeBanner');
       if (banner) banner.classList.toggle('hidden', state.welcomeDismissed || state.activeIsland === 2);
     }
@@ -935,6 +1150,28 @@
     function renderStarNav() {
       const nav = document.getElementById('starNav');
       let html = '';
+      if (state.activeIsland === 5) {
+        ISLAND5_DATA.lessons.forEach(function(l) {
+          const isActive = stateI5.activeTab === l.id;
+          const q = getI5QuestStatus(l);
+          html += '<button type="button" class="star-pill' + (isActive ? ' active' : '') + (q.doneAll ? ' done' : '') + '" data-i5-tab="' + l.id + '">' +
+            '<span class="pill-num">' + l.thaiNum + '</span><span>' + esc(l.shortName) + '</span></button>';
+        });
+        html += '<button type="button" class="star-pill' + (stateI5.activeTab === 'table' ? ' active' : '') + '" data-i5-tab="table"><span>🧭 ตาราง ๘ วัน</span></button>';
+        nav.innerHTML = html;
+        return;
+      }
+      if (state.activeIsland === 4) {
+        ISLAND4_DATA.lessons.forEach(function(l) {
+          const isActive = stateI4.activeTab === l.id;
+          const q = getI4QuestStatus(l);
+          html += '<button type="button" class="star-pill' + (isActive ? ' active' : '') + (q.doneAll ? ' done' : '') + '" data-i4-tab="' + l.id + '">' +
+            '<span class="pill-num">' + l.thaiNum + '</span><span>' + esc(l.shortName) + '</span></button>';
+        });
+        html += '<button type="button" class="star-pill' + (stateI4.activeTab === 'roleplay' ? ' active' : '') + '" data-i4-tab="roleplay"><span>🎭 จำลองลูกค้า</span></button>';
+        nav.innerHTML = html;
+        return;
+      }
       if (state.activeIsland === 3) {
         ISLAND3_DATA.lessons.forEach(function(l) {
           const isActive = stateI3.activeTab === l.id;
@@ -1795,6 +2032,8 @@
         '<button type="button" class="sheet-tab-btn' + (tab === 1 ? ' active' : '') + '" data-sheet-tab="1">☀️ เกาะ ๑ · ๗ ดาว &amp; คู่ดาว</button>' +
         '<button type="button" class="sheet-tab-btn' + (tab === 2 ? ' active' : '') + '" data-sheet-tab="2">🏠 เกาะ ๒ · ๓๕ ภพ &amp; ๘ กลุ่ม</button>' +
         '<button type="button" class="sheet-tab-btn' + (tab === 3 ? ' active' : '') + '" data-sheet-tab="3">🔗 เกาะ ๓ · ผลรวม ๓–๒๑ &amp; ๖ ขั้น</button>' +
+        '<button type="button" class="sheet-tab-btn' + (tab === 4 ? ' active' : '') + '" data-sheet-tab="4">🎙️ เกาะ ๔ · เล่าเรื่อง &amp; จรรยาบรรณ</button>' +
+        '<button type="button" class="sheet-tab-btn' + (tab === 5 ? ' active' : '') + '" data-sheet-tab="5">⏳ เกาะ ๕ · ทักษา–ยาม–จร</button>' +
       '</div>';
 
       if (tab === 1) {
@@ -1868,6 +2107,36 @@
         });
         html += '</div>';
       }
+      if (tab === 4) {
+        const sd = HANDBOOK_DATA.storytellingDeep;
+        const unlocked = previewAll || ISLAND4_DATA.lessons.some(function(l) { return getI4QuestStatus(l).doneAll; });
+        if (!unlocked) {
+          html += '<div class="hb-empty">🔒 เรียนจบอย่างน้อย ๑ บทใน 🎙️ เกาะ ๔ เพื่อปลดล็อกชีทสรุปเล่าเรื่อง &amp; จรรยาบรรณ หรือกด “ดูทั้งหมดล่วงหน้า” ด้านบน</div>';
+        } else if (sd) {
+          html += '<div class="hb-grid">' +
+            '<div class="hb-card"><h3 class="hb-card-title">🎙️ สูตรเล่าเรื่อง ๔ ท่อน</h3><div class="hb-kv-list">' +
+              sd.fourParts.map(function(x){return '<div class="hb-kv-box">'+esc(x)+'</div>';}).join('') + '</div></div>' +
+            '<div class="hb-card"><h3 class="hb-card-title">🛠️ แก้ ๔ ภพเสียไว</h3><div class="hb-kv-list">' +
+              sd.remedyMap.map(function(x){return '<div class="hb-kv-box tip"><strong>'+esc(x.house)+':</strong> '+esc(x.fix)+'</div>';}).join('') + '</div></div>' +
+            '<div class="hb-card"><h3 class="hb-card-title">⚖️ จรรยาบรรณ ๔ ข้อ</h3><div class="hb-kv-list">' +
+              sd.ethics.map(function(x){return '<div class="hb-kv-box good">'+esc(x)+'</div>';}).join('') + '</div></div>' +
+          '</div>';
+        }
+      }
+      if (tab === 5) {
+        const td = HANDBOOK_DATA.taksaDeep;
+        const unlocked = previewAll || ISLAND5_DATA.lessons.some(function(l) { return getI5QuestStatus(l).doneAll; });
+        if (!unlocked) {
+          html += '<div class="hb-empty">🔒 เรียนจบอย่างน้อย ๑ บทใน ⏳ เกาะ ๕ เพื่อปลดล็อกชีทสรุปทักษา–ยาม–ดวงจร หรือกด “ดูทั้งหมดล่วงหน้า” ด้านบน</div>';
+        } else if (td) {
+          html += '<div class="hb-grid">' +
+            '<div class="hb-card"><h3 class="hb-card-title">🧭 กฎวงทักษา ๘ ภูมิ</h3><p style="font-size:var(--fs1);color:var(--text-soft);margin:0;">' + esc(td.ringRule) + '</p></div>' +
+            '<div class="hb-card"><h3 class="hb-card-title">⏰ ยามอัฐกาล</h3><p style="font-size:var(--fs1);color:var(--text-soft);margin:0;">' + esc(td.yamRule) + '</p></div>' +
+            '<div class="hb-card"><h3 class="hb-card-title">🔄 สูตรประกบดวงจร ๔ กรณี</h3><div class="hb-kv-list">' +
+              td.fourCases.map(function(c){return '<div class="hb-kv-box"><strong>'+esc(c.pair)+':</strong> '+esc(c.read)+'</div>';}).join('') + '</div></div>' +
+          '</div>';
+        }
+      }
       document.getElementById('sheetBody').innerHTML = html;
     }
 
@@ -1885,7 +2154,13 @@
         '<button type="button" class="tone-btn' + (mode === 'pair' ? ' active' : '') + '" data-lab-mode="pair">🔗 คู่ดาวสัมพันธ์ × ภพ</button>' +
         '<button type="button" class="tone-btn' + (mode === 'chain' ? ' active' : '') + '" data-lab-mode="chain">🧵 ร้อยเรื่องหลายภพ (๒–๓ ภพ)</button>' +
         '<button type="button" class="tone-btn' + (mode === 'cascade' ? ' active' : '') + '" data-lab-mode="cascade">🌊 กระทบ ๓ ฐาน → ผลรวม → ๘–๙</button>' +
+        '<button type="button" class="tone-btn' + (mode === 'taksa' ? ' active' : '') + '" data-lab-mode="taksa">🧭 ทักษาเดิม–จร &amp; ยาม</button>' +
       '</div>';
+      if (mode === 'taksa') {
+        html += renderTaksaLabWidget(state.labTaksa.birthDay, state.labTaksa.age, state.labTaksa.yamDay, 'labtk');
+        document.getElementById('labBody').innerHTML = html;
+        return;
+      }
       if (mode === 'cascade') {
         html += renderCascadeWidget(state.labCascade, 'labc', false, true, 0, 0);
         document.getElementById('labBody').innerHTML = html;
@@ -1998,6 +2273,60 @@
     }
 
     function renderProgressToc() {
+      if (state.activeIsland === 5) {
+        const done5 = ISLAND5_DATA.lessons.filter(function(l) { return getI5QuestStatus(l).doneAll; }).length;
+        let html = '<div class="toc-section-label">⏳ เกาะ ๕ · ทักษา–ยาม–จร (' + done5 + '/4)</div>';
+        ISLAND5_DATA.lessons.forEach(function(l) {
+          const isActive = stateI5.activeTab === l.id;
+          const lq = getI5QuestStatus(l);
+          html += '<div class="toc-group"><button type="button" class="toc-item' + (isActive ? ' active' : '') + (lq.doneAll ? ' done' : '') + '" data-i5-toc-tab="' + l.id + '">' +
+            '<span class="toc-badge">' + (lq.doneAll ? '✓' : l.thaiNum) + '</span><span>' + esc(l.shortName) + '</span></button>';
+          if (isActive) {
+            const subs = [
+              { n: 1, label: '๑. แก่น & กติกา', stat: stateI5.beat1Seen[l.id] ? '✓' : 'อ่าน', done: Boolean(stateI5.beat1Seen[l.id]) },
+              { n: 2, label: '๒. ลองจับจุด', stat: lq.guessDoneCount + '/' + lq.totalGuesses, done: lq.q1 },
+              { n: 3, label: '๓. เครื่องมือทดลอง', stat: lq.seenCount + '/' + lq.needLab, done: lq.q2 },
+              { n: 4, label: '๔. โจทย์ A/B', stat: lq.abDoneCount + '/' + lq.totalAb, done: lq.q3 }
+            ];
+            html += '<div class="toc-sublist">' + subs.map(function(sb) {
+              return '<button type="button" class="toc-subitem' + (stateI5.activeBeat === sb.n ? ' active' : '') + '" data-i5-toc-beat="' + sb.n + '"><span>' + sb.label + '</span><span class="toc-substat' + (sb.done ? ' done' : '') + '">' + sb.stat + '</span></button>';
+            }).join('') + '</div>';
+          }
+          html += '</div>';
+        });
+        html += '<div class="toc-group"><button type="button" class="toc-item' + (stateI5.activeTab === 'table' ? ' active' : '') + '" data-i5-toc-tab="table">' +
+          '<span class="toc-badge">🧭</span><span>ตารางทักษา ๘ วันเกิด</span></button></div>';
+        document.getElementById('tocSidebar').innerHTML = html;
+        document.getElementById('tocDrawerBody').innerHTML = html;
+        return;
+      }
+      if (state.activeIsland === 4) {
+        const done4 = ISLAND4_DATA.lessons.filter(function(l) { return getI4QuestStatus(l).doneAll; }).length;
+        let html = '<div class="toc-section-label">🎙️ เกาะ ๔ · เล่าเรื่อง &amp; เคสจริง (' + done4 + '/4)</div>';
+        ISLAND4_DATA.lessons.forEach(function(l) {
+          const isActive = stateI4.activeTab === l.id;
+          const lq = getI4QuestStatus(l);
+          html += '<div class="toc-group"><button type="button" class="toc-item' + (isActive ? ' active' : '') + (lq.doneAll ? ' done' : '') + '" data-i4-toc-tab="' + l.id + '">' +
+            '<span class="toc-badge">' + (lq.doneAll ? '✓' : l.thaiNum) + '</span><span>' + esc(l.shortName) + '</span></button>';
+          if (isActive) {
+            const subs = [
+              { n: 1, label: '๑. แก่น & สูตร', stat: stateI4.beat1Seen[l.id] ? '✓' : 'อ่าน', done: Boolean(stateI4.beat1Seen[l.id]) },
+              { n: 2, label: '๒. ลองจับจุด', stat: lq.guessDoneCount + '/' + lq.totalGuesses, done: lq.q1 },
+              { n: 3, label: '๓. ฝึกภาคสนาม', stat: lq.seenCount + '/' + lq.needLab, done: lq.q2 },
+              { n: 4, label: '๔. โจทย์ A/B', stat: lq.abDoneCount + '/' + lq.totalAb, done: lq.q3 }
+            ];
+            html += '<div class="toc-sublist">' + subs.map(function(sb) {
+              return '<button type="button" class="toc-subitem' + (stateI4.activeBeat === sb.n ? ' active' : '') + '" data-i4-toc-beat="' + sb.n + '"><span>' + sb.label + '</span><span class="toc-substat' + (sb.done ? ' done' : '') + '">' + sb.stat + '</span></button>';
+            }).join('') + '</div>';
+          }
+          html += '</div>';
+        });
+        html += '<div class="toc-group"><button type="button" class="toc-item' + (stateI4.activeTab === 'roleplay' ? ' active' : '') + '" data-i4-toc-tab="roleplay">' +
+          '<span class="toc-badge">🎭</span><span>ห้องจำลองลูกค้า (๓ เคส)</span></button></div>';
+        document.getElementById('tocSidebar').innerHTML = html;
+        document.getElementById('tocDrawerBody').innerHTML = html;
+        return;
+      }
       if (state.activeIsland === 3) {
         const done3 = ISLAND3_DATA.lessons.filter(function(l) { return getI3QuestStatus(l).doneAll; }).length;
         let html = '<div class="toc-section-label">🔗 เกาะ ๓ · กลไกผัง ๙ ฐาน (' + done3 + '/5)</div>';
@@ -2401,11 +2730,742 @@
       document.getElementById('lessonRoot').innerHTML = html;
     }
 
+
+
+    function renderI4Lesson(lesson) {
+      stateI4.beat1Seen[lesson.id] = true;
+      const beat = stateI4.activeBeat;
+      const q = getI4QuestStatus(lesson);
+      let html = '<article class="lesson-card">';
+      html += '<div class="lesson-head"><span class="star-badge">เกาะ ๔ · บทที่ ' + lesson.thaiNum + '</span>' +
+        '<h1 class="lesson-title">' + esc(lesson.title) + '</h1>' +
+        '<p class="lesson-tagline">' + esc(lesson.tagline) + '</p></div>';
+
+      html += '<div class="quest-bar">' +
+        '<button type="button" class="quest-chip' + (stateI4.beat1Seen[lesson.id] ? ' done' : '') + '" data-i4-beat="1">' + (stateI4.beat1Seen[lesson.id] ? '✓' : '○') + ' จังหวะ ๑ แก่น</button>' +
+        '<button type="button" class="quest-chip' + (q.q1 ? ' done' : ' missing') + '" data-i4-beat="2">' + (q.q1 ? '✓' : '○') + ' จังหวะ ๒ จับจุด ' + q.guessDoneCount + '/' + q.totalGuesses + '</button>' +
+        '<button type="button" class="quest-chip' + (q.q2 ? ' done' : ' missing') + '" data-i4-beat="3">' + (q.q2 ? '✓' : '○') + ' จังหวะ ๓ ฝึกภาคสนาม ' + q.seenCount + '/' + q.needLab + '</button>' +
+        '<button type="button" class="quest-chip' + (q.q3 ? ' done' : ' missing') + '" data-i4-beat="4">' + (q.q3 ? '✓' : '○') + ' จังหวะ ๔ A/B ' + q.abDoneCount + '/' + q.totalAb + '</button>' +
+      '</div>';
+
+      const beats = [
+        { n: 1, label: '๑. แก่น & สูตร' },
+        { n: 2, label: '๒. ลองจับจุด' },
+        { n: 3, label: '๓. ห้องฝึกภาคสนาม' },
+        { n: 4, label: '๔. โจทย์ A/B & สรุป' }
+      ];
+      html += '<div class="beat-tabs" role="tablist">';
+      beats.forEach(function(b) {
+        html += '<button type="button" role="tab" aria-selected="' + (beat === b.n) + '" class="beat-tab' + (beat === b.n ? ' active' : '') + '" data-i4-beat="' + b.n + '">' + b.label + '</button>';
+      });
+      html += '</div>';
+
+      if (beat === 1) {
+        html += '<div class="essence-card"><div class="essence-label">แก่นของบทนี้</div><p>' + esc(lesson.essence) + '</p></div>';
+        html += '<div class="compare-stack">';
+        lesson.compare.forEach(function(c) {
+          html += '<div class="compare-card"><div class="compare-card-title">' + esc(c.label) + '</div><p>' + esc(c.detail) + '</p></div>';
+        });
+        html += '</div>';
+        html += '<div class="field-tip"><strong>💡 เกร็ดภาคสนาม:</strong> ' + esc(lesson.fieldTip) + '</div>';
+        html += '<div class="textbook-note"><strong>📘 มาตรฐาน Satta7:</strong> ' + esc(lesson.satta7Rule) + '</div>';
+        html += '<div class="stage-nav"><span></span><button type="button" class="btn-primary" data-i4-beat="2">ไปจังหวะ ๒ · ลองจับจุด →</button></div>';
+      } else if (beat === 2) {
+        const qIdx = stateI4.guessIndex[lesson.id] || 0;
+        const curQ = lesson.guesses[qIdx] || lesson.guesses[0];
+        const key = lesson.id + '-' + qIdx;
+        const picked = stateI4.guessPicked[key];
+        html += '<div class="q-pills">';
+        lesson.guesses.forEach(function(gq, i) {
+          const done = typeof stateI4.guessPicked[lesson.id + '-' + i] === 'number';
+          html += '<button type="button" class="q-pill' + (i === qIdx ? ' active' : '') + (done ? ' done' : '') + '" data-i4-qtab-les="' + lesson.id + '" data-i4-qtab-idx="' + i + '">' + (done ? '✓ ' : '') + esc(gq.tag) + '</button>';
+        });
+        html += '</div>';
+        html += '<div class="quiz-box"><p class="quiz-q">' + esc(curQ.q) + '</p><div class="quiz-choices">';
+        curQ.choices.forEach(function(c, idx) {
+          let cls = 'quiz-choice';
+          if (typeof picked === 'number') {
+            if (c.correct) cls += ' correct';
+            else if (picked === idx) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-i4-guess-key="' + key + '" data-i4-guess-idx="' + idx + '">' + esc(c.text) + '</button>';
+        });
+        html += '</div>';
+        if (typeof picked === 'number') {
+          const chosen = curQ.choices[picked];
+          html += '<div class="quiz-feedback ' + (chosen.correct ? 'ok' : 'no') + '">' + esc(chosen.why) + '</div>';
+        }
+        html += '</div>';
+        const nextUn = lesson.guesses.findIndex(function(_, i) { return i > qIdx && typeof stateI4.guessPicked[lesson.id + '-' + i] !== 'number'; });
+        const firstMis = lesson.guesses.findIndex(function(_, i) { return typeof stateI4.guessPicked[lesson.id + '-' + i] !== 'number'; });
+        let rightNav = '<button type="button" class="btn-primary" disabled>ตอบให้ครบ ' + q.totalGuesses + ' ข้อก่อนไปต่อ</button>';
+        if (q.q1) rightNav = '<button type="button" class="btn-primary" data-i4-beat="3">ไปจังหวะ ๓ · ห้องฝึกภาคสนาม →</button>';
+        else if (nextUn !== -1) rightNav = '<button type="button" class="btn-primary" data-i4-qtab-les="' + lesson.id + '" data-i4-qtab-idx="' + nextUn + '">ข้อถัดไป →</button>';
+        else if (firstMis !== -1 && firstMis !== qIdx) rightNav = '<button type="button" class="btn-primary" data-i4-qtab-les="' + lesson.id + '" data-i4-qtab-idx="' + firstMis + '">เก็บข้อที่ยังขาด →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i4-beat="1">← จังหวะ ๑</button>' + rightNav + '</div>';
+      } else if (beat === 3) {
+        const seenArr = Array.isArray(stateI4.labSeen[lesson.id]) ? stateI4.labSeen[lesson.id] : [];
+        if (lesson.id === 1 && lesson.studioCases) {
+          const cIdx = stateI4.labCase[1] || 0;
+          const sc = lesson.studioCases[cIdx] || lesson.studioCases[0];
+          const tone = stateI4.labTone || 'friendly';
+          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">เลือกเคสแล้วลองสลับดูครบทั้ง <strong>๓ น้ำเสียง</strong> เพื่อสังเกตว่าผังเดียวกันปรับภาษาให้เข้ากับลูกดวงได้อย่างไร (สำรวจแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<div class="cascade-chips" style="margin:8px 0;">';
+          lesson.studioCases.forEach(function(item, i) {
+            html += '<button type="button" class="cascade-chip' + (i === cIdx ? ' active' : '') + '" data-i4-lcase="' + i + '">' + esc(item.title) + '</button>';
+          });
+          html += '</div>';
+          html += '<div class="textbook-note" style="margin:8px 0;"><strong>ผังตัวอย่าง:</strong> ' + esc(sc.chart) + '</div>';
+          html += '<div class="cascade-chips" style="margin:10px 0;">' +
+            '<button type="button" class="cascade-chip' + (tone === 'friendly' ? ' active' : '') + '" data-i4-tone="friendly">🤝 เป็นกันเอง–เข้าใจง่าย</button>' +
+            '<button type="button" class="cascade-chip' + (tone === 'pro' ? ' active' : '') + '" data-i4-tone="pro">🎯 มืออาชีพ–ตรงประเด็น</button>' +
+            '<button type="button" class="cascade-chip' + (tone === 'warm' ? ' active' : '') + '" data-i4-tone="warm">🌿 อ่อนโยน–ให้กำลังใจ</button>' +
+          '</div>';
+          html += '<div class="essence-card"><div class="essence-label">ตัวอย่างคำพยากรณ์ ๔ ท่อน</div><p>' + esc(sc.tones[tone]) + '</p></div>';
+        } else if (lesson.id === 2 && lesson.remedyCases) {
+          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">แตะเปิดอย่างน้อย <strong>๒ เคส</strong> เพื่อเทียบคำพูดแบบขู่ (ห้ามใช้) กับแนวทางแก้ ๓ มิติแบบมืออาชีพ (เปิดแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          lesson.remedyCases.forEach(function(rc) {
+            const isOpen = seenArr.indexOf(rc.id) !== -1;
+            html += '<div class="hb-card" style="margin-top:10px;">' +
+              '<div class="hb-card-head"><h3 class="hb-card-title">' + esc(rc.title) + '</h3>' +
+              '<button type="button" class="btn-secondary" data-i4-mark="' + rc.id + '">' + (isOpen ? '✓ เปิดเทียบแล้ว' : '✨ กดเปิดเทียบคำพูด') + '</button></div>';
+            if (isOpen) {
+              html += '<div class="hb-kv-box bad"><strong>❌ คำพูดแบบขู่ (ห้ามใช้):</strong> ' + esc(rc.badTalk) + '</div>' +
+                '<div class="remedy-grid" style="margin-top:6px;">' +
+                  '<div class="remedy-card"><div class="remedy-title">🧠 ใจ</div><p>' + esc(rc.good3.mind) + '</p></div>' +
+                  '<div class="remedy-card"><div class="remedy-title">🛠️ การกระทำ</div><p>' + esc(rc.good3.action) + '</p></div>' +
+                  '<div class="remedy-card"><div class="remedy-title">🌿 สภาพแวดล้อม</div><p>' + esc(rc.good3.env) + '</p></div>' +
+                '</div>';
+            }
+            html += '</div>';
+          });
+        } else if (lesson.id === 3 && lesson.reframePairs) {
+          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">แตะอย่างน้อย <strong>๒ ประโยค</strong> เพื่อฝึกเกลาภาษาอันตรายให้เป็นภาษาปลอดภัยและสร้างพลัง (ฝึกแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          lesson.reframePairs.forEach(function(rp, idx) {
+            const key = 'rf' + idx;
+            const isOpen = seenArr.indexOf(key) !== -1;
+            html += '<div class="hb-card" style="margin-top:10px;">' +
+              '<div class="hb-kv-box bad"><strong>❌ ประโยคอันตราย:</strong> ' + esc(rp.danger) + '</div>' +
+              '<button type="button" class="btn-secondary" style="align-self:flex-start;" data-i4-mark="' + key + '">' + (isOpen ? '✓ ดูวิธีเกลาแล้ว' : '✨ กดดูวิธีเกลาให้ปลอดภัย') + '</button>';
+            if (isOpen) {
+              html += '<div class="hb-kv-box good"><strong>✅ เกลาแบบมืออาชีพ:</strong> ' + esc(rp.safe) + '</div>';
+            }
+            html += '</div>';
+          });
+        } else if (lesson.id === 4 && lesson.blindCases) {
+          html += '<p style="font-size:var(--fs2);color:var(--text-soft);"><strong>โหมดผังเปล่า (Blind Mode):</strong> อ่านโครงผังแล้วเรียบเรียงคำพยากรณ์ ๔ ท่อนในใจก่อน แล้วค่อยกดเปิดเฉลยครบทั้ง <strong>๒ ผัง</strong> เพื่อตรวจแววตัวเอง! (ตรวจแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          lesson.blindCases.forEach(function(bc) {
+            const isOpen = seenArr.indexOf(bc.id) !== -1;
+            html += '<div class="hb-card" style="margin-top:12px;">' +
+              '<h3 class="hb-card-title">' + esc(bc.title) + '</h3>' +
+              '<div class="cascade-sum-banner" style="margin:4px 0;"><div style="font-size:var(--fs2);font-weight:700;">' + esc(bc.rawChart) + '</div></div>' +
+              '<div class="hb-kv-box tip"><strong>💭 ชวนคิดก่อนเฉลย:</strong> ' + esc(bc.hint) + '</div>' +
+              '<button type="button" class="btn-primary" style="align-self:flex-start;" data-i4-mark="' + bc.id + '">' + (isOpen ? '✓ เปิดเฉลย ๔ ท่อนแล้ว' : '👁️ คิดในใจเสร็จแล้ว · เปิดเฉลย ๔ ท่อน') + '</button>';
+            if (isOpen) {
+              html += '<div class="hb-kv-list" style="margin-top:6px;">' +
+                '<div class="hb-kv-box good">' + esc(bc.answer.p1) + '</div>' +
+                '<div class="hb-kv-box">' + esc(bc.answer.p2) + '</div>' +
+                '<div class="hb-kv-box tip">' + esc(bc.answer.p3) + '</div>' +
+                '<div class="hb-kv-box good">' + esc(bc.answer.p4) + '</div>' +
+              '</div>';
+            }
+            html += '</div>';
+          });
+        }
+
+        let rightNav = '<button type="button" class="btn-primary" disabled>ฝึกให้ครบ ' + q.needLab + ' รายการก่อนไปต่อ (' + q.seenCount + '/' + q.needLab + ')</button>';
+        if (q.q2) rightNav = '<button type="button" class="btn-primary" data-i4-beat="4">ไปจังหวะ ๔ · โจทย์ A/B &amp; สรุป →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i4-beat="2">← จังหวะ ๒</button>' + rightNav + '</div>';
+      } else {
+        html += '<div class="compare-stack">';
+        lesson.story.parts.forEach(function(p) {
+          html += '<div class="compare-card"><div class="compare-card-title">' + esc(p.label) + '</div><p>' + esc(p.text) + '</p></div>';
+        });
+        html += '</div>';
+        const abList = lesson.story.abChallenges;
+        const abIdx = stateI4.abIndex[lesson.id] || 0;
+        const ab = abList[abIdx] || abList[0];
+        const abKey = lesson.id + '-' + abIdx;
+        const abPick = stateI4.abPicked[abKey];
+        html += '<div class="q-pills" style="margin-top:14px;">';
+        abList.forEach(function(item, i) {
+          const done = typeof stateI4.abPicked[lesson.id + '-' + i] === 'number';
+          html += '<button type="button" class="q-pill' + (i === abIdx ? ' active' : '') + (done ? ' done' : '') + '" data-i4-abtab-les="' + lesson.id + '" data-i4-abtab-idx="' + i + '">' + (done ? '✓ ' : '') + esc(item.tag) + '</button>';
+        });
+        html += '</div>';
+        html += '<div class="quiz-box"><p class="quiz-q">' + esc(ab.prompt) + '</p><div class="quiz-choices">';
+        ab.options.forEach(function(opt, idx) {
+          let cls = 'quiz-choice';
+          if (typeof abPick === 'number') {
+            if (opt.best) cls += ' correct';
+            else if (abPick === idx) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-i4-ab-key="' + abKey + '" data-i4-ab-idx="' + idx + '">' + esc(opt.text) + '</button>';
+        });
+        html += '</div>';
+        if (typeof abPick === 'number') {
+          const chosen = ab.options[abPick];
+          html += '<div class="quiz-feedback ' + (chosen.best ? 'ok' : 'no') + '">' + esc(chosen.why) + '</div>';
+        }
+        html += '</div>';
+        html += '<div class="remedy-grid" style="margin-top:14px;">' +
+          '<div class="remedy-card"><div class="remedy-title">🧠 ใจ</div><p>' + esc(lesson.story.remedy.mind) + '</p></div>' +
+          '<div class="remedy-card"><div class="remedy-title">🛠️ การกระทำ</div><p>' + esc(lesson.story.remedy.action) + '</p></div>' +
+          '<div class="remedy-card"><div class="remedy-title">🌿 สภาพแวดล้อม</div><p>' + esc(lesson.story.remedy.env) + '</p></div>' +
+        '</div>';
+        let rightNav = '<button type="button" class="btn-primary" disabled>เก็บภารกิจให้ครบทั้ง ๔ จังหวะเพื่อปลดล็อกบทถัดไป</button>';
+        if (q.doneAll) {
+          if (lesson.id < ISLAND4_DATA.lessons.length) {
+            const nxt = ISLAND4_DATA.lessons[lesson.id];
+            rightNav = '<button type="button" class="btn-primary" data-i4-tab="' + nxt.id + '">ไปบทที่ ' + nxt.thaiNum + ' (' + esc(nxt.shortName) + ') →</button>';
+          } else {
+            rightNav = '<button type="button" class="btn-primary" data-i4-tab="roleplay">ลงสนามจริง: 🎭 ห้องจำลองลูกค้า →</button>';
+          }
+        } else if (!q.q1) rightNav = '<button type="button" class="btn-primary" data-i4-beat="2">ไปเก็บจังหวะ ๒ →</button>';
+        else if (!q.q2) rightNav = '<button type="button" class="btn-primary" data-i4-beat="3">ไปเก็บจังหวะ ๓ →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i4-beat="3">← จังหวะ ๓</button>' + rightNav + '</div>';
+      }
+      html += '</article>';
+      document.getElementById('lessonRoot').innerHTML = html;
+    }
+
+    function renderI4Roleplay() {
+      const cases = ISLAND4_DATA.roleplayCases;
+      const curIdx = stateI4.rpCase || 0;
+      const rp = cases[curIdx] || cases[0];
+
+      // Calculate overall Roleplay score across all cases
+      let totalR = 0, correctR = 0, answeredR = 0;
+      cases.forEach(function(c) {
+        c.rounds.forEach(function(rd, ri) {
+          totalR++;
+          const pk = stateI4.rpPicked[c.id + '-' + ri];
+          if (typeof pk === 'number') {
+            answeredR++;
+            if (rd.choices[pk] && rd.choices[pk].best) correctR++;
+          }
+        });
+      });
+
+      let html = '<article class="lesson-card">';
+      html += '<div class="lesson-head"><span class="star-badge">เกาะ ๔ · สนามจริง</span>' +
+        '<h1 class="lesson-title">🎭 ห้องจำลองลูกค้า (Client Roleplay)</h1>' +
+        '<p class="lesson-tagline">ฝึกโต้ตอบกับลูกดวงจริง ๓ เคส × ๓ รอบ — วัดแววนักพยากรณ์ของคุณก่อนต่อยอดด้วยทักษา!</p></div>';
+
+      html += '<div class="cascade-sum-banner" style="margin-bottom:14px;">' +
+        '<div><strong>🏆 คะแนนแววนักพยากรณ์:</strong> ตอบแล้ว ' + answeredR + '/' + totalR + ' รอบ · ตอบแบบมืออาชีพ ' + correctR + '/' + totalR + ' รอบ</div>' +
+        '<span class="b4-tag' + (correctR >= 7 ? ' power' : '') + '">' + (correctR >= 7 ? '🌟 พร้อมรับลูกดวงจริงแล้ว!' : 'กำลังสะสมชั่วโมงบิน') + '</span>' +
+      '</div>';
+
+      html += '<div class="cascade-chips" style="margin-bottom:14px;">';
+      cases.forEach(function(c, idx) {
+        html += '<button type="button" class="cascade-chip' + (idx === curIdx ? ' active' : '') + '" data-i4-rpcase="' + idx + '">เคส ' + (idx + 1) + ' · ' + esc(c.client.split(' ')[0]) + '</button>';
+      });
+      html += '</div>';
+
+      html += '<div class="essence-card"><div class="essence-label">👤 ' + esc(rp.client) + '</div>' +
+        '<p style="font-weight:600;margin-bottom:8px;">' + esc(rp.question) + '</p>' +
+        '<div style="font-size:var(--fs1);color:var(--text-soft);"><strong>ผังที่เห็นตรงหน้า:</strong> ' + esc(rp.chart) + '</div></div>';
+
+      rp.rounds.forEach(function(rd, ri) {
+        const key = rp.id + '-' + ri;
+        const pk = stateI4.rpPicked[key];
+        html += '<div class="quiz-box" style="margin-top:12px;"><p class="quiz-q">' + esc(rd.step) + '</p><div class="quiz-choices">';
+        rd.choices.forEach(function(ch, ci) {
+          let cls = 'quiz-choice';
+          if (typeof pk === 'number') {
+            if (ch.best) cls += ' correct';
+            else if (pk === ci) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-i4-rp-key="' + key + '" data-i4-rp-idx="' + ci + '">' + esc(ch.text) + '</button>';
+        });
+        html += '</div>';
+        if (typeof pk === 'number') {
+          const chosen = rd.choices[pk];
+          html += '<div class="quiz-feedback ' + (chosen.best ? 'ok' : 'no') + '">' + esc(chosen.why) + '</div>';
+        }
+        html += '</div>';
+      });
+
+      html += '</article>';
+      document.getElementById('lessonRoot').innerHTML = html;
+    }
+
+
+    function renderTaksaGridHtml(list, title) {
+      let html = '<div style="margin-top:10px;"><strong style="font-size:var(--fs2);">' + esc(title) + '</strong><div class="b4-grid" style="margin-top:8px;">';
+      list.forEach(function(item) {
+        const isKey = item.role === 'ศรี' || item.role === 'เดช' || item.role === 'มนตรี' || item.role === 'กาลกิณี';
+        const cls = item.role === 'กาลกิณี' ? ' bad' : (isKey ? ' good' : '');
+        html += '<div class="hb-kv-box' + cls + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong>' + esc(item.role) + '</strong><span class="b4-tag">' + esc(item.starLabel) + '</span></div>' +
+          '<div style="font-size:var(--fs0);margin-top:3px;">' + esc(item.short) + '</div>' +
+        '</div>';
+      });
+      html += '</div></div>';
+      return html;
+    }
+
+    function renderTaksaLabWidget(bdId, ageVal, yamDayId, prefix) {
+      const tk = calcTaksa(bdId, ageVal);
+      const yams = calcDayYams(yamDayId, bdId);
+      const sriN = tk.natal.find(function(x){return x.role==='ศรี';});
+      const kalN = tk.natal.find(function(x){return x.role==='กาลกิณี';});
+      const sriT = tk.transit.find(function(x){return x.role==='ศรี';});
+      const kalT = tk.transit.find(function(x){return x.role==='กาลกิณี';});
+
+      let html = '<div class="cascade-builder">';
+      html += '<div class="cascade-row"><div class="cascade-row-head"><span class="cascade-step-tag">๑. เลือกวันเกิด</span></div><div class="cascade-chips">';
+      ISLAND5_DATA.birthDays.forEach(function(d) {
+        html += '<button type="button" class="cascade-chip' + (d.id === Number(bdId) ? ' active' : '') + '" data-' + prefix + '-bd="' + d.id + '">' + esc(d.label) + '</button>';
+      });
+      html += '</div></div>';
+
+      html += '<div class="cascade-row"><div class="cascade-row-head"><span class="cascade-step-tag">๒. เลือกอายุสำหรับทักษาจร (ปัจจุบัน: ' + tk.age + ' ปี)</span></div>' +
+        '<div class="cascade-chips">' +
+        [18, 25, 30, 35, 40, 45, 50, 60].map(function(a) {
+          return '<button type="button" class="cascade-chip' + (a === tk.age ? ' active' : '') + '" data-' + prefix + '-age="' + a + '">' + a + ' ปี</button>';
+        }).join('') +
+        '<button type="button" class="cascade-chip" data-' + prefix + '-age="' + Math.max(1, tk.age - 1) + '">− ๑ ปี</button>' +
+        '<button type="button" class="cascade-chip" data-' + prefix + '-age="' + Math.min(99, tk.age + 1) + '">+ ๑ ปี</button>' +
+      '</div></div>';
+
+      html += '<div class="cascade-sum-banner">' +
+        '<div><strong>🌟 สรุปเร็ว (อายุ ' + tk.age + ' ปี · ' + esc(tk.birthDay.label) + '):</strong><br>' +
+        'ทักษาเดิม → ศรี: <strong>' + esc(sriN.starLabel) + '</strong> · กาลกิณี: <strong>' + esc(kalN.starLabel) + '</strong><br>' +
+        'ทักษาจรปีนี้ → ศรีจร: <strong>' + esc(sriT.starLabel) + '</strong> (เร่งใช้) · กาลกิณีจร: <strong>' + esc(kalT.starLabel) + '</strong> (รอบคอบเพิ่ม)</div>' +
+      '</div>';
+
+      html += renderTaksaGridHtml(tk.natal, 'ทักษาเดิม (ติดตัวจากวันเกิด)');
+      html += renderTaksaGridHtml(tk.transit, 'ทักษาจร (อายุ ' + tk.age + ' ปี)');
+
+      html += '<div class="cascade-row" style="margin-top:10px;"><div class="cascade-row-head"><span class="cascade-step-tag">๓. ยามอัฐกาลกลางวัน (เทียบทักษาวันเกิด)</span></div>' +
+        '<div class="cascade-chips">' +
+        ISLAND5_DATA.birthDays.filter(function(d){return d.id !== 8;}).map(function(d) {
+          return '<button type="button" class="cascade-chip' + (d.id === Number(yamDayId) ? ' active' : '') + '" data-' + prefix + '-yday="' + d.id + '">' + esc(d.label) + '</button>';
+        }).join('') +
+        '</div><div class="b4-grid" style="margin-top:8px;">' +
+        yams.map(function(y) {
+          const cls = y.taksaRole === 'กาลกิณี' ? ' bad' : ((y.taksaRole === 'ศรี' || y.taksaRole === 'เดช' || y.taksaRole === 'มนตรี') ? ' good' : '');
+          return '<div class="hb-kv-box' + cls + '"><strong>ยาม ' + y.index + ' (' + esc(y.slot) + ')</strong><br>ดาว ' + esc(y.starLabel) + ' · <strong>' + esc(y.taksaRole) + '</strong></div>';
+        }).join('') +
+      '</div></div></div>';
+      return html;
+    }
+
+    function renderI5Lesson(lesson) {
+      stateI5.beat1Seen[lesson.id] = true;
+      const beat = stateI5.activeBeat;
+      const q = getI5QuestStatus(lesson);
+
+      let html = '<article class="lesson-card">';
+      html += '<div class="lesson-head"><span class="star-badge">เกาะ ๕ · บทที่ ' + lesson.thaiNum + '</span>' +
+        '<h1 class="lesson-title">' + esc(lesson.title) + '</h1>' +
+        '<p class="lesson-tagline">' + esc(lesson.tagline) + '</p></div>';
+
+      html += '<div class="quest-bar">' +
+        '<button type="button" class="quest-chip' + (stateI5.beat1Seen[lesson.id] ? ' done' : '') + '" data-i5-beat="1">' + (stateI5.beat1Seen[lesson.id] ? '✓' : '○') + ' จังหวะ ๑ แก่น</button>' +
+        '<button type="button" class="quest-chip' + (q.q1 ? ' done' : ' missing') + '" data-i5-beat="2">' + (q.q1 ? '✓' : '○') + ' จังหวะ ๒ จับจุด ' + q.guessDoneCount + '/' + q.totalGuesses + '</button>' +
+        '<button type="button" class="quest-chip' + (q.q2 ? ' done' : ' missing') + '" data-i5-beat="3">' + (q.q2 ? '✓' : '○') + ' จังหวะ ๓ ทดลอง ' + q.seenCount + '/' + q.needLab + '</button>' +
+        '<button type="button" class="quest-chip' + (q.q3 ? ' done' : ' missing') + '" data-i5-beat="4">' + (q.q3 ? '✓' : '○') + ' จังหวะ ๔ A/B ' + q.abDoneCount + '/' + q.totalAb + '</button>' +
+      '</div>';
+
+      const beats = [
+        { n: 1, label: '๑. แก่น & กติกา' },
+        { n: 2, label: '๒. ลองจับจุด' },
+        { n: 3, label: '๓. เครื่องมือทดลอง' },
+        { n: 4, label: '๔. โจทย์ A/B & สรุป' }
+      ];
+      html += '<div class="beat-tabs" role="tablist">';
+      beats.forEach(function(b) {
+        html += '<button type="button" role="tab" aria-selected="' + (beat === b.n) + '" class="beat-tab' + (beat === b.n ? ' active' : '') + '" data-i5-beat="' + b.n + '">' + b.label + '</button>';
+      });
+      html += '</div>';
+
+      if (beat === 1) {
+        html += '<div class="essence-card"><div class="essence-label">แก่นของบทนี้</div><p>' + esc(lesson.essence) + '</p></div>';
+        html += '<div class="compare-stack">';
+        lesson.compare.forEach(function(c) {
+          html += '<div class="compare-card"><div class="compare-card-title">' + esc(c.label) + '</div><p>' + esc(c.detail) + '</p></div>';
+        });
+        html += '</div>';
+        html += '<div class="field-tip"><strong>💡 เกร็ดภาคสนาม:</strong> ' + esc(lesson.fieldTip) + '</div>';
+        html += '<div class="textbook-note"><strong>📘 กติกาในระบบ Satta7:</strong> ' + esc(lesson.satta7Rule) + '</div>';
+        html += '<div class="stage-nav"><span></span><button type="button" class="btn-primary" data-i5-beat="2">ไปจังหวะ ๒ · ลองจับจุด →</button></div>';
+      } else if (beat === 2) {
+        const qIdx = stateI5.guessIndex[lesson.id] || 0;
+        const curQ = lesson.guesses[qIdx] || lesson.guesses[0];
+        const key = lesson.id + '-' + qIdx;
+        const picked = stateI5.guessPicked[key];
+        html += '<div class="q-pills">';
+        lesson.guesses.forEach(function(gq, i) {
+          const done = typeof stateI5.guessPicked[lesson.id + '-' + i] === 'number';
+          html += '<button type="button" class="q-pill' + (i === qIdx ? ' active' : '') + (done ? ' done' : '') + '" data-i5-qtab-les="' + lesson.id + '" data-i5-qtab-idx="' + i + '">' + (done ? '✓ ' : '') + esc(gq.tag) + '</button>';
+        });
+        html += '</div>';
+        html += '<div class="quiz-box"><p class="quiz-q">' + esc(curQ.q) + '</p><div class="quiz-choices">';
+        curQ.choices.forEach(function(c, idx) {
+          let cls = 'quiz-choice';
+          if (typeof picked === 'number') {
+            if (c.correct) cls += ' correct';
+            else if (picked === idx) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-i5-guess-key="' + key + '" data-i5-guess-idx="' + idx + '">' + esc(c.text) + '</button>';
+        });
+        html += '</div>';
+        if (typeof picked === 'number') {
+          const chosen = curQ.choices[picked];
+          html += '<div class="quiz-feedback ' + (chosen.correct ? 'ok' : 'no') + '">' + esc(chosen.why) + '</div>';
+        }
+        html += '</div>';
+        const nextUn = lesson.guesses.findIndex(function(_, i) { return i > qIdx && typeof stateI5.guessPicked[lesson.id + '-' + i] !== 'number'; });
+        const firstMis = lesson.guesses.findIndex(function(_, i) { return typeof stateI5.guessPicked[lesson.id + '-' + i] !== 'number'; });
+        let rightNav = '<button type="button" class="btn-primary" disabled>ตอบให้ครบ ' + q.totalGuesses + ' ข้อก่อนไปต่อ</button>';
+        if (q.q1) rightNav = '<button type="button" class="btn-primary" data-i5-beat="3">ไปจังหวะ ๓ · เครื่องมือทดลอง →</button>';
+        else if (nextUn !== -1) rightNav = '<button type="button" class="btn-primary" data-i5-qtab-les="' + lesson.id + '" data-i5-qtab-idx="' + nextUn + '">ข้อถัดไป →</button>';
+        else if (firstMis !== -1 && firstMis !== qIdx) rightNav = '<button type="button" class="btn-primary" data-i5-qtab-les="' + lesson.id + '" data-i5-qtab-idx="' + firstMis + '">เก็บข้อที่ยังขาด →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i5-beat="1">← จังหวะ ๑</button>' + rightNav + '</div>';
+      } else if (beat === 3) {
+        if (lesson.id <= 3) {
+          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">ลองกดสลับเลือกวันเกิด อายุ หรือวันยามอย่างน้อย <strong>๒ ค่า</strong> เพื่อสังเกตการเปลี่ยนของ ศรี · เดช · มนตรี · กาลกิณี (ทดลองแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += renderTaksaLabWidget(stateI5.birthDay, stateI5.age, stateI5.yamDay, 'i5t');
+        } else {
+          const combos = {
+            'good-good': { title: 'พื้นดวงดี + จรดี (ศรี/เดช/มนตรีจร)', text: 'จังหวะพุ่งสุดขีด! เรื่องที่มีฐานดีอยู่แล้วได้ไฟเขียวเต็มที่ เหมาะกับการเปิดโปรเจกต์ใหญ่ ยื่นข้อเสนอ หรือขยายงานทันที' },
+            'good-bad': { title: 'พื้นดวงดี + จรเตือน (กาลกิณีจร/ชนเสีย)', text: 'สะดุดชั่วคราวเดี๋ยวฟื้น — อย่าตกใจทิ้งฐานดีเดิม ใช้ปีนี้ทบทวนระบบและตั้งรับอย่างใจเย็น พ้นรอบปีจะกลับมาพุ่งต่อ' },
+            'bad-good': { title: 'พื้นดวงมีจุดเสีย + จรดี (ศรี/มนตรีจร)', text: 'จังหวะทองในการพลิกเกม! ใช้แรงหนุนของปีนี้แก้จุดอ่อนเดิม เช่น จัดระบบบัญชี เปลี่ยนวิธีทำงาน หรือขอแรงผู้ใหญ่ช่วย' },
+            'bad-bad': { title: 'พื้นดวงมีจุดเสีย + จรเตือน', text: 'จังหวะคุมความเสี่ยงเต็มที่ — ชะลอการลงทุนเกินตัว ตรวจเอกสาร ๒ ชั้น ดูแลสุขภาพ และเตรียมแผนสำรองล่วงหน้า' }
+          };
+          const cur = combos[stateI5.simNatal + '-' + stateI5.simTransit] || combos['good-good'];
+          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">ลองสลับเทียบ <strong>พื้นดวง × ดวงจร</strong> อย่างน้อย ๒ คู่ เพื่อฝึกจับสูตร ๔ กรณี (ทดลองแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<div class="cascade-row"><div class="cascade-row-head"><span class="cascade-step-tag">๑. สภาพพื้นดวงเดิม (ฐาน ๑–๙)</span></div><div class="cascade-chips">' +
+            '<button type="button" class="cascade-chip' + (stateI5.simNatal === 'good' ? ' active' : '') + '" data-i5-simn="good">☀️ พื้นดวงดี/แข็งแรง</button>' +
+            '<button type="button" class="cascade-chip' + (stateI5.simNatal === 'bad' ? ' active' : '') + '" data-i5-simn="bad">🌑 พื้นดวงมีจุดเสีย/เปราะบาง</button>' +
+          '</div></div>';
+          html += '<div class="cascade-row" style="margin-top:10px;"><div class="cascade-row-head"><span class="cascade-step-tag">๒. จังหวะจรปีนี้ (ปีจร + ทักษาจร)</span></div><div class="cascade-chips">' +
+            '<button type="button" class="cascade-chip' + (stateI5.simTransit === 'good' ? ' active' : '') + '" data-i5-simt="good">🌟 จรดี (ศรี·เดช·มนตรีจร)</button>' +
+            '<button type="button" class="cascade-chip' + (stateI5.simTransit === 'bad' ? ' active' : '') + '" data-i5-simt="bad">⚠️ จรเตือน (กาลกิณีจร/ชนเสีย)</button>' +
+          '</div></div>';
+          html += '<div class="essence-card" style="margin-top:12px;"><div class="essence-label">' + esc(cur.title) + '</div><p>' + esc(cur.text) + '</p></div>';
+        }
+        let rightNav = '<button type="button" class="btn-primary" disabled>ทดลองอย่างน้อย ' + q.needLab + ' ค่าก่อนไปต่อ (' + q.seenCount + '/' + q.needLab + ')</button>';
+        if (q.q2) rightNav = '<button type="button" class="btn-primary" data-i5-beat="4">ไปจังหวะ ๔ · โจทย์ A/B &amp; สรุป →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i5-beat="2">← จังหวะ ๒</button>' + rightNav + '</div>';
+      } else {
+        html += '<div class="compare-stack">';
+        lesson.story.parts.forEach(function(p) {
+          html += '<div class="compare-card"><div class="compare-card-title">' + esc(p.label) + '</div><p>' + esc(p.text) + '</p></div>';
+        });
+        html += '</div>';
+        const abList = lesson.story.abChallenges;
+        const abIdx = stateI5.abIndex[lesson.id] || 0;
+        const ab = abList[abIdx] || abList[0];
+        const abKey = lesson.id + '-' + abIdx;
+        const abPick = stateI5.abPicked[abKey];
+        html += '<div class="q-pills" style="margin-top:14px;">';
+        abList.forEach(function(item, i) {
+          const done = typeof stateI5.abPicked[lesson.id + '-' + i] === 'number';
+          html += '<button type="button" class="q-pill' + (i === abIdx ? ' active' : '') + (done ? ' done' : '') + '" data-i5-abtab-les="' + lesson.id + '" data-i5-abtab-idx="' + i + '">' + (done ? '✓ ' : '') + esc(item.tag) + '</button>';
+        });
+        html += '</div>';
+        html += '<div class="quiz-box"><p class="quiz-q">' + esc(ab.prompt) + '</p><div class="quiz-choices">';
+        ab.options.forEach(function(opt, idx) {
+          let cls = 'quiz-choice';
+          if (typeof abPick === 'number') {
+            if (opt.best) cls += ' correct';
+            else if (abPick === idx) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '" data-i5-ab-key="' + abKey + '" data-i5-ab-idx="' + idx + '">' + esc(opt.text) + '</button>';
+        });
+        html += '</div>';
+        if (typeof abPick === 'number') {
+          const chosen = ab.options[abPick];
+          html += '<div class="quiz-feedback ' + (chosen.best ? 'ok' : 'no') + '">' + esc(chosen.why) + '</div>';
+        }
+        html += '</div>';
+        html += '<div class="remedy-grid" style="margin-top:14px;">' +
+          '<div class="remedy-card"><div class="remedy-title">🧠 ใจ</div><p>' + esc(lesson.story.remedy.mind) + '</p></div>' +
+          '<div class="remedy-card"><div class="remedy-title">🛠️ การกระทำ</div><p>' + esc(lesson.story.remedy.action) + '</p></div>' +
+          '<div class="remedy-card"><div class="remedy-title">🌿 สภาพแวดล้อม</div><p>' + esc(lesson.story.remedy.env) + '</p></div>' +
+        '</div>';
+        let rightNav = '<button type="button" class="btn-primary" disabled>เก็บภารกิจให้ครบทั้ง ๔ จังหวะเพื่อปลดล็อกบทถัดไป</button>';
+        if (q.doneAll) {
+          if (lesson.id < ISLAND5_DATA.lessons.length) {
+            const nxt = ISLAND5_DATA.lessons[lesson.id];
+            rightNav = '<button type="button" class="btn-primary" data-i5-tab="' + nxt.id + '">ไปบทที่ ' + nxt.thaiNum + ' (' + esc(nxt.shortName) + ') →</button>';
+          } else {
+            rightNav = '<button type="button" class="btn-primary" data-i5-tab="table">ดูบทสรุป 🧭 ตารางทักษาครบ ๘ วันเกิด →</button>';
+          }
+        } else if (!q.q1) rightNav = '<button type="button" class="btn-primary" data-i5-beat="2">ไปเก็บจังหวะ ๒ →</button>';
+        else if (!q.q2) rightNav = '<button type="button" class="btn-primary" data-i5-beat="3">ไปเก็บจังหวะ ๓ →</button>';
+        html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i5-beat="3">← จังหวะ ๓</button>' + rightNav + '</div>';
+      }
+      html += '</article>';
+      document.getElementById('lessonRoot').innerHTML = html;
+    }
+
+    function renderI5Table() {
+      let html = '<article class="lesson-card">';
+      html += '<div class="lesson-head"><span class="star-badge">เกาะ ๕ · ตารางอ้างอิง</span>' +
+        '<h1 class="lesson-title">🧭 ตารางทักษา ๘ ภูมิครบทุกวันเกิด</h1>' +
+        '<p class="lesson-tagline">เปิดเทียบ ศรี · เดช · มนตรี · กาลกิณี ของทั้ง ๘ วัน (อาทิตย์–เสาร์ + พุธกลางคืน) ในหน้าเดียว</p></div>';
+      html += '<div class="hb-grid">';
+      ISLAND5_DATA.birthDays.forEach(function(bd) {
+        const tk = calcTaksa(bd.id, 1).natal;
+        const pick = function(r) { return tk.find(function(x){return x.role===r;}).starLabel; };
+        html += '<div class="hb-card"><h3 class="hb-card-title">' + esc(bd.label) + '</h3>' +
+          '<div class="hb-kv-list">' +
+            '<div class="hb-kv-box good"><strong>🌟 ศรี:</strong> ' + esc(pick('ศรี')) + ' · <strong>👑 เดช:</strong> ' + esc(pick('เดช')) + ' · <strong>🤝 มนตรี:</strong> ' + esc(pick('มนตรี')) + '</div>' +
+            '<div class="hb-kv-box bad"><strong>⚠️ กาลกิณี:</strong> ' + esc(pick('กาลกิณี')) + '</div>' +
+            '<div class="hb-kv-box">บริวาร: ' + esc(pick('บริวาร')) + ' · อายุ: ' + esc(pick('อายุ')) + ' · มูละ: ' + esc(pick('มูละ')) + ' · อุตสาหะ: ' + esc(pick('อุตสาหะ')) + '</div>' +
+          '</div></div>';
+      });
+      html += '</div></article>';
+      document.getElementById('lessonRoot').innerHTML = html;
+    }
+
+    function renderHandbook() {
+      const root = document.getElementById('handbookRoot');
+      if (!root) return;
+      const q = (state.hbQuery || '').trim().toLowerCase();
+      const sec = state.hbSection || 'all';
+      const match = function(text) { return !q || String(text || '').toLowerCase().indexOf(q) !== -1; };
+
+      let html = '<div class="hb-hero">' +
+        '<div class="hb-hero-head">' +
+          '<div><h1 class="hb-title">📚 โหมดตำรา Satta7 (คู่มืออ้างอิงฉบับละเอียด &amp; เกร็ดภาคสนาม)</h1>' +
+          '<p class="hb-sub">รวมครบทุกมิติของดาว ๑–๙ · คู่ดาว · เลขตอง · ๓๕ ภพ · ผลรวมฐาน ๔ (๓–๒๑) · เกร็ดภาคสนามและตารางผสม ดาว × ๓๕ ภพ เปิดอ่านและค้นหาได้ทันทีโดยไม่ต้องปลดล็อก</p></div>' +
+          '<button type="button" class="btn-secondary" data-app-mode="learn">← กลับโหมดเรียนรู้ (ทีละจังหวะ)</button>' +
+        '</div>' +
+        '<div class="hb-search-row">' +
+          '<input type="search" id="hbSearchInput" class="hb-search" placeholder="ค้นหาทั้งตำรา เช่น มหาโจร, ฐาน ๑๓, คู่ศัตรู, เคหัง, ดาว ๔, เลขตอง, การเงิน..." value="' + esc(state.hbQuery) + '" />' +
+          (q ? '<button type="button" class="btn-secondary" id="hbClearSearch">ล้างคำค้น</button>' : '') +
+        '</div>' +
+        '<div class="hb-tabs" role="tablist">' +
+          '<button type="button" class="hb-tab-btn' + (sec === 'all' ? ' active' : '') + '" data-hb-sec="all">📖 ทั้งหมด</button>' +
+          '<button type="button" class="hb-tab-btn' + (sec === 'stars' ? ' active' : '') + '" data-hb-sec="stars">☀️ ดาว ๑–๙ &amp; คู่ดาว (เชิงลึก)</button>' +
+          '<button type="button" class="hb-tab-btn' + (sec === 'houses' ? ' active' : '') + '" data-hb-sec="houses">🏠 ๓๕ ภพ &amp; กฎ ๓ ชั้น</button>' +
+          '<button type="button" class="hb-tab-btn' + (sec === 'base4' ? ' active' : '') + '" data-hb-sec="base4">🔗 ผลรวม ๓–๒๑ &amp; เช็กลิสต์ ๖ ขั้น</button>' +
+          '<button type="button" class="hb-tab-btn' + (sec === 'matrix' ? ' active' : '') + '" data-hb-sec="matrix">🔎 ตาราง ดาว × ๓๕ ภพ</button>' +
+          '<button type="button" class="hb-tab-btn' + (sec === 'story' ? ' active' : '') + '" data-hb-sec="story">🎙️ เล่าเรื่อง ๔ ท่อน &amp; จรรยาบรรณ</button>' +
+          '<button type="button" class="hb-tab-btn' + (sec === 'taksa' ? ' active' : '') + '" data-hb-sec="taksa">⏳ ทักษา · ยามอัฐกาล &amp; ดวงจร</button>' +
+        '</div>' +
+      '</div>';
+
+      let totalMatches = 0;
+
+      // SECTION 1: STARS & PAIRS (DEEP)
+      if (sec === 'all' || sec === 'stars') {
+        let secHtml = '';
+        ISLAND1_DATA.stars.forEach(function(s) {
+          const deep = HANDBOOK_DATA.starDeep[s.id] || {};
+          const dimStr = s.dimensions.map(function(d) { return d.label + ': ' + d.val; }).join(' · ');
+          const hay = [s.name, s.thaiNum, s.tagline, s.essenceTitle, s.light.join(' '), s.shadow.join(' '), dimStr, s.direction, s.verse, deep.whenGood, deep.whenBad, deep.watchPairs, deep.mistake, deep.fieldRemedy].join(' ');
+          if (!match(hay)) return;
+          totalMatches++;
+          secHtml += '<div class="hb-card">' +
+            '<div class="hb-card-head"><h3 class="hb-card-title">' + s.thaiNum + ' · ' + esc(s.name) + '</h3>' +
+            '<span class="b4-tag">กำลัง ' + s.power + ' · ' + esc(s.direction) + '</span></div>' +
+            '<div style="font-size:var(--fs1);color:var(--accent);font-weight:600;">' + esc(s.tagline) + '</div>' +
+            '<div class="hb-kv-list">' +
+              '<div class="hb-kv-box good"><strong>☀️ ตอนได้ภพดี/ฐานหนุน:</strong> ' + esc(deep.whenGood || s.light.join(' · ')) + '</div>' +
+              '<div class="hb-kv-box bad"><strong>🌑 ตอนชน ๔ ภพเสีย:</strong> ' + esc(deep.whenBad || s.shadow.join(' · ')) + '</div>' +
+              '<div class="hb-kv-box"><strong>🔗 คู่ดาวที่ต้องจับตา:</strong> ' + esc(deep.watchPairs || '') + '</div>' +
+              '<div class="hb-kv-box tip"><strong>💡 จุดที่มือใหม่มักพลาด:</strong> ' + esc(deep.mistake || '') + '</div>' +
+              '<div class="hb-kv-box"><strong>🧭 เกร็ดแก้เคล็ดภาคสนาม:</strong> ' + esc(deep.fieldRemedy || '') + '</div>' +
+              '<div class="hb-kv-box"><strong>📋 มิติครบ:</strong> ' + esc(dimStr) + '</div>' +
+              '<div class="hb-kv-box"><strong>📜 กลอนหัวใจดาว:</strong> ' + esc(s.verse) + '</div>' +
+            '</div>' +
+          '</div>';
+        });
+
+        let pairHtml = '';
+        (HANDBOOK_DATA.pairDeep || []).forEach(function(pd) {
+          const hay = pd.title + ' ' + pd.points.join(' ');
+          if (!match(hay)) return;
+          totalMatches++;
+          pairHtml += '<div class="hb-card"><h3 class="hb-card-title">🔗 ' + esc(pd.title) + '</h3><div class="hb-kv-list">' +
+            pd.points.map(function(pt) { return '<div class="hb-kv-box">' + esc(pt) + '</div>'; }).join('') +
+          '</div></div>';
+        });
+
+        if (secHtml || pairHtml) {
+          html += '<h2 class="hb-sec-title">☀️ หมวด ๑ · ดาว ๑–๗, คู่ดาว &amp; เกร็ดภาคสนามเชิงลึก</h2>';
+          if (secHtml) html += '<div class="hb-grid">' + secHtml + '</div>';
+          if (pairHtml) html += '<div class="hb-grid" style="margin-top:14px;">' + pairHtml + '</div>';
+        }
+      }
+
+      // SECTION 2: 35 HOUSES & 8 GROUPS (DEEP)
+      if (sec === 'all' || sec === 'houses') {
+        let rulesHtml = '';
+        ((HANDBOOK_DATA.houseDeep && HANDBOOK_DATA.houseDeep.coreRules) || []).forEach(function(r) {
+          if (!match(r.title + ' ' + r.text)) return;
+          totalMatches++;
+          rulesHtml += '<div class="hb-card"><h3 class="hb-card-title">⚖️ ' + esc(r.title) + '</h3><p style="font-size:var(--fs1);color:var(--text-soft);margin:0;line-height:1.7;">' + esc(r.text) + '</p></div>';
+        });
+
+        let grpHtml = '';
+        ISLAND2_DATA.groups.forEach(function(g) {
+          const houseLines = g.houseIds.map(function(hid) {
+            const h = getHouseById(hid);
+            return h.name + ' (' + h.base + '): ' + h.core;
+          });
+          const hay = [g.title, g.shortName, g.essence, g.fieldTip, g.satta7Rule, houseLines.join(' ')].join(' ');
+          if (!match(hay)) return;
+          totalMatches++;
+          grpHtml += '<div class="hb-card">' +
+            '<div class="hb-card-head"><h3 class="hb-card-title">กลุ่ม ' + g.thaiNum + ' · ' + esc(g.shortName) + '</h3><span class="b4-tag">' + g.houseIds.length + ' ภพ</span></div>' +
+            '<p style="font-size:var(--fs1);color:var(--text-soft);margin:0;line-height:1.65;">' + esc(g.essence) + '</p>' +
+            '<div class="hb-kv-list">' +
+              g.houseIds.map(function(hid) {
+                const h = getHouseById(hid);
+                const cls = h.cat === 'good' ? ' good' : (h.cat === 'bad' ? ' bad' : '');
+                return '<div class="hb-kv-box' + cls + '"><strong>' + esc(h.name) + '</strong> (' + esc(h.base) + ') — ' + esc(h.core) + '</div>';
+              }).join('') +
+              '<div class="hb-kv-box tip"><strong>💡 เกร็ดภาคสนาม:</strong> ' + esc(g.fieldTip) + '</div>' +
+              '<div class="hb-kv-box"><strong>📘 กติกา Satta7:</strong> ' + esc(g.satta7Rule) + '</div>' +
+            '</div>' +
+          '</div>';
+        });
+
+        if (rulesHtml || grpHtml) {
+          html += '<h2 class="hb-sec-title">🏠 หมวด ๒ · คู่มือ ๓๕ ภพ &amp; ๘ กลุ่มเทียบความต่าง</h2>';
+          if (rulesHtml) html += '<div class="hb-grid">' + rulesHtml + '</div>';
+          if (grpHtml) html += '<div class="hb-grid" style="margin-top:14px;">' + grpHtml + '</div>';
+        }
+      }
+
+      // SECTION 3: BASE 4 SUMS (3-21) & 6-STEP PLAYBOOK
+      if (sec === 'all' || sec === 'base4') {
+        let pbHtml = '';
+        (HANDBOOK_DATA.fieldPlaybook || []).forEach(function(p) {
+          if (!match(p.step + ' ' + p.title + ' ' + p.detail)) return;
+          totalMatches++;
+          pbHtml += '<div class="hb-card"><div class="hb-card-head"><span class="b4-num-badge">ขั้น ' + esc(p.step) + '</span><h3 class="hb-card-title">' + esc(p.title) + '</h3></div>' +
+            '<p style="font-size:var(--fs1);color:var(--text-soft);margin:0;line-height:1.65;">' + esc(p.detail) + '</p></div>';
+        });
+
+        let sumHtml = '';
+        BASE4_SUMS.forEach(function(item) {
+          const d = (HANDBOOK_DATA.b4Deep && HANDBOOK_DATA.b4Deep[item.sum]) || {};
+          const hay = [item.sum, item.thaiNum, item.name, item.short, item.light, item.shadow, item.tip, d.goodCase, d.badCase, d.secret].join(' ');
+          if (!match(hay)) return;
+          totalMatches++;
+          sumHtml += '<div class="hb-card">' +
+            '<div class="hb-card-head"><span class="b4-num-badge">' + item.thaiNum + '</span>' +
+            '<span class="b4-tag' + (item.group === 'power' ? ' power' : '') + '">' + (item.group === 'power' ? '๙ กำลังพระเคราะห์' : '๑๐ ผลรวมพิเศษ') + '</span></div>' +
+            '<h3 class="hb-card-title">' + esc(item.name) + '</h3>' +
+            '<div class="hb-kv-list">' +
+              '<div class="hb-kv-box good"><strong>☀️ รองรับภพดี:</strong> ' + esc(d.goodCase || item.light) + '</div>' +
+              '<div class="hb-kv-box bad"><strong>🌑 ชน ๔ ภพเสีย:</strong> ' + esc(d.badCase || item.shadow) + '</div>' +
+              '<div class="hb-kv-box tip"><strong>💡 เคล็ดลับภาคสนาม:</strong> ' + esc(d.secret || item.tip) + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn-secondary" style="margin-top:4px;font-size:var(--fs0);padding:6px 10px;" data-open-cascade-sum="' + item.sum + '">🌊 ทดลองฐาน ' + item.thaiNum + ' ในห้องทดลองผัง</button>' +
+          '</div>';
+        });
+
+        if (pbHtml || sumHtml) {
+          html += '<h2 class="hb-sec-title">🔗 หมวด ๓ · ผลรวมฐาน ๔ ครบ ๑๙ ค่า (๓–๒๑) &amp; เช็กลิสต์อ่านผัง ๖ ขั้น</h2>';
+          if (pbHtml) html += '<div class="hb-grid">' + pbHtml + '</div>';
+          if (sumHtml) html += '<div class="hb-grid" style="margin-top:14px;">' + sumHtml + '</div>';
+        }
+      }
+
+      // SECTION 4: STAR x 35 HOUSES QUICK COMPARISON MATRIX
+      if (sec === 'matrix' || (sec === 'all' && !q)) {
+        const star = getStarById(state.hbMatrixStar || 1);
+        html += '<h2 class="hb-sec-title">🔎 หมวด ๔ · ตารางเทียบ ' + esc(star.name) + ' ครบทั้ง ๓๕ ภพ (ฐาน ๑–๓ · ฐาน ๘ ผู้รับผล · ฐาน ๙ ปลายทาง)</h2>';
+        html += '<div class="cascade-chips" style="margin-bottom:12px;">';
+        ISLAND1_DATA.stars.forEach(function(s) {
+          html += '<button type="button" class="cascade-chip' + (s.id === star.id ? ' active' : '') + '" data-hb-mstar="' + s.id + '">' + s.thaiNum + ' ' + esc(s.name) + '</button>';
+        });
+        html += '</div>';
+
+        const baseGroups = [
+          { base: 'ฐาน ๑', label: 'ฐาน ๑ (วัน) — คุณลักษณะตั้งต้นและพื้นใจ' },
+          { base: 'ฐาน ๒', label: 'ฐาน ๒ (เดือน) — การแสดงออกและเหตุการณ์หลัก' },
+          { base: 'ฐาน ๓', label: 'ฐาน ๓ (ปี) — ผลลัพธ์ อาชีพ และสภาพแวดล้อม' },
+          { base: 'ฐาน ๘', label: 'ฐาน ๘ — ผู้รับผล & บริบทที่ผลกระทบย้อนมาแสดงออก (ไม่บวก/หักคะแนนหลัก)' },
+          { base: 'ฐาน ๙', label: 'ฐาน ๙ — ปลายทางที่ล็อกน้ำหนัก / จุดลงท้ายของเรื่อง (ไม่บวก/หักคะแนนหลัก)' }
+        ];
+        baseGroups.forEach(function(bg) {
+          const hs = HOUSES_35.filter(function(h) { return h.base === bg.base; });
+          let cards = '';
+          hs.forEach(function(h) {
+            const angles = synthesizeStarHouse(star, h);
+            const hay = h.name + ' ' + h.base + ' ' + angles.map(function(a) { return a.tag + ' ' + a.text; }).join(' ');
+            if (!match(hay)) return;
+            totalMatches++;
+            cards += '<div class="hb-card">' +
+              '<div class="hb-card-head"><h3 class="hb-card-title">' + esc(h.name) + '</h3><span class="b4-tag">' + esc(h.base) + '</span></div>' +
+              '<div class="hb-kv-list">' +
+                angles.map(function(a) {
+                  const cls = a.cls === 'pos' ? ' good' : (a.cls === 'neg' ? ' bad' : '');
+                  return '<div class="hb-kv-box' + cls + '"><strong>' + esc(a.tag) + ':</strong> ' + esc(a.text) + '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>';
+          });
+          if (cards) {
+            html += '<div class="hb-matrix-group"><h3 class="hb-matrix-group-title">' + esc(bg.label) + '</h3><div class="hb-grid">' + cards + '</div></div>';
+          }
+        });
+      }
+
+      if (q && totalMatches === 0) {
+        html += '<div class="hb-empty">ไม่พบคำว่า “' + esc(state.hbQuery) + '” ในหมวดที่เลือก — ลองสลับไปแท็บ “📖 ทั้งหมด” หรือค้นด้วยคำสั้นกว่านี้ครับ</div>';
+      }
+
+      root.innerHTML = html;
+      const inp = document.getElementById('hbSearchInput');
+      if (inp) {
+        inp.addEventListener('input', function(ev) {
+          state.hbQuery = ev.target.value;
+          const pos = ev.target.selectionStart;
+          renderHandbook();
+          const newInp = document.getElementById('hbSearchInput');
+          if (newInp) { newInp.focus(); try { newInp.setSelectionRange(pos, pos); } catch(e) {} }
+        });
+      }
+      const clr = document.getElementById('hbClearSearch');
+      if (clr) {
+        clr.addEventListener('click', function() { state.hbQuery = ''; renderHandbook(); });
+      }
+    }
+
     function renderAll() {
+      const isHb = state.appMode === 'handbook';
+      const mLearn = document.getElementById('modeLearnBtn');
+      const mHb = document.getElementById('modeHandbookBtn');
+      if (mLearn) mLearn.classList.toggle('active', !isHb);
+      if (mHb) mHb.classList.toggle('active', isHb);
+      const isw = document.getElementById('islandSwitcher');
+      const snw = document.getElementById('starNavWrap');
+      const llay = document.getElementById('learnLayout');
+      const tocBtn = document.getElementById('openTocBtn');
+      const hbRoot = document.getElementById('handbookRoot');
+      if (isw) isw.classList.toggle('hidden', isHb);
+      if (snw) snw.classList.toggle('hidden', isHb);
+      if (llay) llay.classList.toggle('hidden', isHb);
+      if (tocBtn) tocBtn.classList.toggle('hidden', isHb);
+      if (hbRoot) hbRoot.classList.toggle('hidden', !isHb);
       renderTopProgress();
+      if (isHb) {
+        renderHandbook();
+        if (document.getElementById('sheetBackdrop').classList.contains('open')) renderCheatSheet();
+        if (document.getElementById('labBackdrop').classList.contains('open')) renderChartLab();
+        return;
+      }
       renderStarNav();
       renderProgressToc();
-      if (state.activeIsland === 3) {
+      if (state.activeIsland === 5) {
+        if (stateI5.activeTab === 'table') renderI5Table();
+        else renderI5Lesson(getI5LessonById(stateI5.activeTab));
+      } else if (state.activeIsland === 4) {
+        if (stateI4.activeTab === 'roleplay') renderI4Roleplay();
+        else renderI4Lesson(getI4LessonById(stateI4.activeTab));
+      } else if (state.activeIsland === 3) {
         if (stateI3.activeTab === 'table') renderI3Table();
         else renderI3Lesson(getI3LessonById(stateI3.activeTab));
       } else if (state.activeIsland === 1) {
@@ -2714,6 +3774,300 @@
         state.labMode = openLabMode.getAttribute('data-open-lab-mode');
         document.getElementById('labBackdrop').classList.add('open');
         renderChartLab();
+        return;
+      }
+
+      const i3TabBtn = e.target.closest('[data-i3-tab], [data-i3-toc-tab]');
+      if (i3TabBtn) {
+        const val = i3TabBtn.getAttribute('data-i3-tab') || i3TabBtn.getAttribute('data-i3-toc-tab');
+        stateI3.activeTab = val === 'table' ? 'table' : Number(val);
+        stateI3.activeBeat = 1;
+        document.getElementById('tocDrawerBackdrop').classList.remove('open');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const i3BeatBtn = e.target.closest('[data-i3-beat], [data-i3-toc-beat]');
+      if (i3BeatBtn) {
+        stateI3.activeBeat = Number(i3BeatBtn.getAttribute('data-i3-beat') || i3BeatBtn.getAttribute('data-i3-toc-beat'));
+        document.getElementById('tocDrawerBackdrop').classList.remove('open');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const i3Qtab = e.target.closest('[data-i3-qtab-les]');
+      if (i3Qtab) {
+        stateI3.guessIndex[Number(i3Qtab.getAttribute('data-i3-qtab-les'))] = Number(i3Qtab.getAttribute('data-i3-qtab-idx'));
+        renderAll();
+        return;
+      }
+      const i3Guess = e.target.closest('[data-i3-guess-key]');
+      if (i3Guess) {
+        stateI3.guessPicked[i3Guess.getAttribute('data-i3-guess-key')] = Number(i3Guess.getAttribute('data-i3-guess-idx'));
+        saveI3State();
+        renderAll();
+        return;
+      }
+      const i3cBtn = e.target.closest('[data-i3c-field]');
+      if (i3cBtn) {
+        const lesson = getI3LessonById(stateI3.activeTab);
+        const cfg = getI3CascadeCfg(lesson);
+        const field = i3cBtn.getAttribute('data-i3c-field');
+        const val = i3cBtn.getAttribute('data-i3c-val');
+        cfg[field] = (field === 'star' || field === 'n1' || field === 'n2' || field === 'n3') ? Number(val) : val;
+        saveI3State();
+        renderAll();
+        return;
+      }
+      const i3cTriple = e.target.closest('[data-i3c-triple]');
+      if (i3cTriple) {
+        const lesson = getI3LessonById(stateI3.activeTab);
+        const cfg = getI3CascadeCfg(lesson);
+        cfg.n1 = cfg.star; cfg.n2 = cfg.star; cfg.n3 = cfg.star;
+        saveI3State();
+        renderAll();
+        return;
+      }
+      const i3Reveal = e.target.closest('[data-i3-reveal]');
+      if (i3Reveal) {
+        const lesson = getI3LessonById(stateI3.activeTab);
+        const cfg = getI3CascadeCfg(lesson);
+        const sig = [cfg.star, cfg.h1, cfg.n1, cfg.h2, cfg.n2, cfg.h3, cfg.n3, cfg.h8, cfg.h9].join('|');
+        if (!Array.isArray(stateI3.cascadeRevealed[lesson.id])) stateI3.cascadeRevealed[lesson.id] = [];
+        if (stateI3.cascadeRevealed[lesson.id].indexOf(sig) === -1) stateI3.cascadeRevealed[lesson.id].push(sig);
+        saveI3State();
+        renderAll();
+        return;
+      }
+      const i3AbTab = e.target.closest('[data-i3-abtab-les]');
+      if (i3AbTab) {
+        stateI3.abIndex[Number(i3AbTab.getAttribute('data-i3-abtab-les'))] = Number(i3AbTab.getAttribute('data-i3-abtab-idx'));
+        renderAll();
+        return;
+      }
+      const i3Ab = e.target.closest('[data-i3-ab-key]');
+      if (i3Ab) {
+        stateI3.abPicked[i3Ab.getAttribute('data-i3-ab-key')] = Number(i3Ab.getAttribute('data-i3-ab-idx'));
+        saveI3State();
+        renderAll();
+        return;
+      }
+      const openSumBtn = e.target.closest('[data-open-cascade-sum]');
+      if (openSumBtn) {
+        const targetSum = Number(openSumBtn.getAttribute('data-open-cascade-sum')) || 12;
+        const a = Math.min(7, Math.max(1, Math.floor(targetSum / 3)));
+        const rem = targetSum - a;
+        const b = Math.min(7, Math.max(1, Math.floor(rem / 2)));
+        const c = Math.min(7, Math.max(1, rem - b));
+        state.labCascade.star = a;
+        state.labCascade.n1 = a; state.labCascade.n2 = b; state.labCascade.n3 = c;
+        state.labMode = 'cascade';
+        renderChartLab();
+        document.getElementById('labBackdrop').classList.add('open');
+        return;
+      }
+      const labcBtn = e.target.closest('[data-labc-field]');
+      if (labcBtn) {
+        const field = labcBtn.getAttribute('data-labc-field');
+        const val = labcBtn.getAttribute('data-labc-val');
+        state.labCascade[field] = (field === 'star' || field === 'n1' || field === 'n2' || field === 'n3') ? Number(val) : val;
+        renderChartLab();
+        return;
+      }
+      const labcTriple = e.target.closest('[data-labc-triple]');
+      if (labcTriple) {
+        state.labCascade.n1 = state.labCascade.star;
+        state.labCascade.n2 = state.labCascade.star;
+        state.labCascade.n3 = state.labCascade.star;
+        renderChartLab();
+        return;
+      }
+
+      const i5TabBtn = e.target.closest('[data-i5-tab], [data-i5-toc-tab]');
+      if (i5TabBtn) {
+        const val = i5TabBtn.getAttribute('data-i5-tab') || i5TabBtn.getAttribute('data-i5-toc-tab');
+        stateI5.activeTab = val === 'table' ? 'table' : Number(val);
+        stateI5.activeBeat = 1;
+        document.getElementById('tocDrawerBackdrop').classList.remove('open');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const i5BeatBtn = e.target.closest('[data-i5-beat], [data-i5-toc-beat]');
+      if (i5BeatBtn) {
+        stateI5.activeBeat = Number(i5BeatBtn.getAttribute('data-i5-beat') || i5BeatBtn.getAttribute('data-i5-toc-beat'));
+        document.getElementById('tocDrawerBackdrop').classList.remove('open');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const i5Qtab = e.target.closest('[data-i5-qtab-les]');
+      if (i5Qtab) {
+        stateI5.guessIndex[Number(i5Qtab.getAttribute('data-i5-qtab-les'))] = Number(i5Qtab.getAttribute('data-i5-qtab-idx'));
+        renderAll();
+        return;
+      }
+      const i5Guess = e.target.closest('[data-i5-guess-key]');
+      if (i5Guess) {
+        stateI5.guessPicked[i5Guess.getAttribute('data-i5-guess-key')] = Number(i5Guess.getAttribute('data-i5-guess-idx'));
+        saveI5State();
+        renderAll();
+        return;
+      }
+      const i5tBd = e.target.closest('[data-i5t-bd]');
+      if (i5tBd) {
+        stateI5.birthDay = Number(i5tBd.getAttribute('data-i5t-bd'));
+        const lid = Number(stateI5.activeTab) || 1;
+        if (!Array.isArray(stateI5.labSeen[lid])) stateI5.labSeen[lid] = [];
+        const sig = 'bd-' + stateI5.birthDay;
+        if (stateI5.labSeen[lid].indexOf(sig) === -1) stateI5.labSeen[lid].push(sig);
+        saveI5State();
+        renderAll();
+        return;
+      }
+      const i5tAge = e.target.closest('[data-i5t-age]');
+      if (i5tAge) {
+        stateI5.age = Number(i5tAge.getAttribute('data-i5t-age'));
+        const lid = Number(stateI5.activeTab) || 2;
+        if (!Array.isArray(stateI5.labSeen[lid])) stateI5.labSeen[lid] = [];
+        const sig = 'age-' + stateI5.age;
+        if (stateI5.labSeen[lid].indexOf(sig) === -1) stateI5.labSeen[lid].push(sig);
+        saveI5State();
+        renderAll();
+        return;
+      }
+      const i5tYday = e.target.closest('[data-i5t-yday]');
+      if (i5tYday) {
+        stateI5.yamDay = Number(i5tYday.getAttribute('data-i5t-yday'));
+        const lid = Number(stateI5.activeTab) || 3;
+        if (!Array.isArray(stateI5.labSeen[lid])) stateI5.labSeen[lid] = [];
+        const sig = 'yd-' + stateI5.yamDay;
+        if (stateI5.labSeen[lid].indexOf(sig) === -1) stateI5.labSeen[lid].push(sig);
+        saveI5State();
+        renderAll();
+        return;
+      }
+      const i5SimN = e.target.closest('[data-i5-simn]');
+      if (i5SimN) {
+        stateI5.simNatal = i5SimN.getAttribute('data-i5-simn');
+        if (!Array.isArray(stateI5.labSeen[4])) stateI5.labSeen[4] = [];
+        const sig = stateI5.simNatal + '-' + stateI5.simTransit;
+        if (stateI5.labSeen[4].indexOf(sig) === -1) stateI5.labSeen[4].push(sig);
+        saveI5State();
+        renderAll();
+        return;
+      }
+      const i5SimT = e.target.closest('[data-i5-simt]');
+      if (i5SimT) {
+        stateI5.simTransit = i5SimT.getAttribute('data-i5-simt');
+        if (!Array.isArray(stateI5.labSeen[4])) stateI5.labSeen[4] = [];
+        const sig = stateI5.simNatal + '-' + stateI5.simTransit;
+        if (stateI5.labSeen[4].indexOf(sig) === -1) stateI5.labSeen[4].push(sig);
+        saveI5State();
+        renderAll();
+        return;
+      }
+      const i5AbTab = e.target.closest('[data-i5-abtab-les]');
+      if (i5AbTab) {
+        stateI5.abIndex[Number(i5AbTab.getAttribute('data-i5-abtab-les'))] = Number(i5AbTab.getAttribute('data-i5-abtab-idx'));
+        renderAll();
+        return;
+      }
+      const i5Ab = e.target.closest('[data-i5-ab-key]');
+      if (i5Ab) {
+        stateI5.abPicked[i5Ab.getAttribute('data-i5-ab-key')] = Number(i5Ab.getAttribute('data-i5-ab-idx'));
+        saveI5State();
+        renderAll();
+        return;
+      }
+      const labtkBd = e.target.closest('[data-labtk-bd]');
+      if (labtkBd) { state.labTaksa.birthDay = Number(labtkBd.getAttribute('data-labtk-bd')); renderChartLab(); return; }
+      const labtkAge = e.target.closest('[data-labtk-age]');
+      if (labtkAge) { state.labTaksa.age = Number(labtkAge.getAttribute('data-labtk-age')); renderChartLab(); return; }
+      const labtkYd = e.target.closest('[data-labtk-yday]');
+      if (labtkYd) { state.labTaksa.yamDay = Number(labtkYd.getAttribute('data-labtk-yday')); renderChartLab(); return; }
+
+      const i4TabBtn = e.target.closest('[data-i4-tab], [data-i4-toc-tab]');
+      if (i4TabBtn) {
+        const val = i4TabBtn.getAttribute('data-i4-tab') || i4TabBtn.getAttribute('data-i4-toc-tab');
+        stateI4.activeTab = val === 'roleplay' ? 'roleplay' : Number(val);
+        stateI4.activeBeat = 1;
+        document.getElementById('tocDrawerBackdrop').classList.remove('open');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const i4BeatBtn = e.target.closest('[data-i4-beat], [data-i4-toc-beat]');
+      if (i4BeatBtn) {
+        stateI4.activeBeat = Number(i4BeatBtn.getAttribute('data-i4-beat') || i4BeatBtn.getAttribute('data-i4-toc-beat'));
+        document.getElementById('tocDrawerBackdrop').classList.remove('open');
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const i4Qtab = e.target.closest('[data-i4-qtab-les]');
+      if (i4Qtab) {
+        stateI4.guessIndex[Number(i4Qtab.getAttribute('data-i4-qtab-les'))] = Number(i4Qtab.getAttribute('data-i4-qtab-idx'));
+        renderAll();
+        return;
+      }
+      const i4Guess = e.target.closest('[data-i4-guess-key]');
+      if (i4Guess) {
+        stateI4.guessPicked[i4Guess.getAttribute('data-i4-guess-key')] = Number(i4Guess.getAttribute('data-i4-guess-idx'));
+        saveI4State();
+        renderAll();
+        return;
+      }
+      const i4Lcase = e.target.closest('[data-i4-lcase]');
+      if (i4Lcase) {
+        stateI4.labCase[1] = Number(i4Lcase.getAttribute('data-i4-lcase'));
+        renderAll();
+        return;
+      }
+      const i4Tone = e.target.closest('[data-i4-tone]');
+      if (i4Tone) {
+        const tn = i4Tone.getAttribute('data-i4-tone');
+        stateI4.labTone = tn;
+        if (!Array.isArray(stateI4.labSeen[1])) stateI4.labSeen[1] = [];
+        if (stateI4.labSeen[1].indexOf(tn) === -1) stateI4.labSeen[1].push(tn);
+        saveI4State();
+        renderAll();
+        return;
+      }
+      const i4Mark = e.target.closest('[data-i4-mark]');
+      if (i4Mark) {
+        const les = getI4LessonById(stateI4.activeTab);
+        const mk = i4Mark.getAttribute('data-i4-mark');
+        if (!Array.isArray(stateI4.labSeen[les.id])) stateI4.labSeen[les.id] = [];
+        if (stateI4.labSeen[les.id].indexOf(mk) === -1) stateI4.labSeen[les.id].push(mk);
+        saveI4State();
+        renderAll();
+        return;
+      }
+      const i4AbTab = e.target.closest('[data-i4-abtab-les]');
+      if (i4AbTab) {
+        stateI4.abIndex[Number(i4AbTab.getAttribute('data-i4-abtab-les'))] = Number(i4AbTab.getAttribute('data-i4-abtab-idx'));
+        renderAll();
+        return;
+      }
+      const i4Ab = e.target.closest('[data-i4-ab-key]');
+      if (i4Ab) {
+        stateI4.abPicked[i4Ab.getAttribute('data-i4-ab-key')] = Number(i4Ab.getAttribute('data-i4-ab-idx'));
+        saveI4State();
+        renderAll();
+        return;
+      }
+      const i4RpCase = e.target.closest('[data-i4-rpcase]');
+      if (i4RpCase) {
+        stateI4.rpCase = Number(i4RpCase.getAttribute('data-i4-rpcase'));
+        renderAll();
+        return;
+      }
+      const i4RpPick = e.target.closest('[data-i4-rp-key]');
+      if (i4RpPick) {
+        stateI4.rpPicked[i4RpPick.getAttribute('data-i4-rp-key')] = Number(i4RpPick.getAttribute('data-i4-rp-idx'));
+        saveI4State();
+        renderAll();
         return;
       }
 
