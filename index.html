@@ -682,6 +682,104 @@
       border: 1px solid var(--artifact-border); border-radius: var(--radius-pill);
       padding: 2px 8px;
     }
+
+    /* === v5.3.0 UI Upgrades: Clean Topbar, Vertical 5-Island TOC, Storytelling Studio, Visual Column Cascade === */
+    .mode-sw-btn { white-space: nowrap; }
+    .toc-island-nav { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--artifact-border); }
+    .toc-isl-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; padding: 8px 10px; border-radius: var(--radius-md);
+      border: 1px solid transparent; background: transparent; color: var(--artifact-text);
+      font-size: var(--fs1); font-weight: var(--fw-semi); text-align: left; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .toc-isl-row:hover { background: var(--artifact-bg-soft); border-color: var(--artifact-border); }
+    .toc-isl-row.active { background: var(--artifact-brand); color: var(--artifact-on-brand); border-color: var(--artifact-brand); }
+    .toc-isl-stat {
+      font-family: var(--font-mono); font-size: var(--fs0); font-weight: var(--fw-bold);
+      padding: 2px 7px; border-radius: var(--radius-pill);
+      background: var(--artifact-bg-soft); color: var(--artifact-text-muted);
+    }
+    .toc-isl-row.active .toc-isl-stat { background: rgba(255,255,255,0.2); color: var(--artifact-on-brand); }
+
+    /* Island 4 Beat 3 Storytelling Studio */
+    .studio-case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+    @media (max-width: 600px) { .studio-case-grid { grid-template-columns: 1fr; } }
+    .studio-case-card {
+      display: flex; flex-direction: column; gap: 6px; padding: 12px 14px;
+      border-radius: var(--radius-md); border: 1px solid var(--artifact-border);
+      background: var(--artifact-surface); color: var(--artifact-text);
+      text-align: left; cursor: pointer; transition: all 0.15s ease;
+    }
+    .studio-case-card:hover { border-color: var(--artifact-border-strong); background: var(--artifact-bg-soft); }
+    .studio-case-card.active { border-color: var(--artifact-brand); background: var(--artifact-selected); box-shadow: 0 0 0 1px var(--artifact-brand); }
+    .studio-case-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .studio-domain-pill {
+      font-size: var(--fs0); font-weight: var(--fw-bold); padding: 2px 8px;
+      border-radius: var(--radius-pill); background: var(--artifact-accent-bg); color: var(--artifact-accent);
+    }
+    .studio-case-title { font-size: var(--fs1); font-weight: var(--fw-semi); line-height: var(--lh-tight); color: var(--artifact-text); }
+    .studio-chain {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border); margin: 10px 0 12px;
+    }
+    .studio-chain-pill {
+      font-size: var(--fs0); font-weight: var(--fw-semi); padding: 3px 9px;
+      border-radius: var(--radius-pill); background: var(--artifact-surface);
+      border: 1px solid var(--artifact-border); color: var(--artifact-text);
+    }
+    .studio-chain-arrow { color: var(--artifact-text-muted); font-size: var(--fs0); }
+    .studio-parts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    @media (max-width: 600px) { .studio-parts-grid { grid-template-columns: 1fr; } }
+    .studio-part-card {
+      padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--artifact-surface); border: 1px solid var(--artifact-border);
+      border-left: 4px solid var(--artifact-brand);
+    }
+    .studio-part-card.p2 { border-left-color: var(--artifact-accent); }
+    .studio-part-card.p3 { border-left-color: var(--artifact-note); }
+    .studio-part-card.p4 { border-left-color: var(--artifact-pos); background: var(--artifact-pos-bg); border-color: var(--artifact-pos-border); border-left-width: 4px; }
+    .studio-part-tag { font-size: var(--fs0); font-weight: var(--fw-bold); color: var(--artifact-text-muted); margin-bottom: 4px; }
+    .studio-part-card.p4 .studio-part-tag { color: var(--artifact-pos); }
+    .studio-part-text { font-size: var(--fs1); color: var(--artifact-text); line-height: var(--lh-body); margin: 0; }
+
+    /* Beginner-Friendly Visual Column Cascade Lab */
+    .cas-preset-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .cas-preset-btn {
+      font-size: var(--fs0); font-weight: var(--fw-semi); padding: 6px 11px;
+      border-radius: var(--radius-pill); border: 1px solid var(--artifact-border);
+      background: var(--artifact-surface); color: var(--artifact-text); cursor: pointer;
+    }
+    .cas-preset-btn:hover { border-color: var(--artifact-brand); background: var(--artifact-bg-soft); }
+    .cas-col-wrap {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 14px; border-radius: var(--radius-lg);
+      background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border); margin-bottom: 12px;
+    }
+    .cas-tier {
+      display: grid; grid-template-columns: 140px 1fr; gap: 10px; align-items: center;
+      padding: 10px 12px; border-radius: var(--radius-md);
+      background: var(--artifact-surface); border: 1px solid var(--artifact-border);
+    }
+    @media (max-width: 600px) { .cas-tier { grid-template-columns: 1fr; gap: 6px; } }
+    .cas-tier-sum { background: var(--artifact-note-bg); border-color: var(--artifact-note-border); }
+    .cas-tier-lbl { display: flex; flex-direction: column; gap: 2px; }
+    .cas-tier-name { font-size: var(--fs1); font-weight: var(--fw-bold); color: var(--artifact-text); }
+    .cas-tier-sub { font-size: var(--fs0); color: var(--artifact-text-muted); }
+    .cas-tier-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .cas-select {
+      font-family: inherit; font-size: var(--fs1); font-weight: var(--fw-semi);
+      padding: 7px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--artifact-border-strong); background: var(--artifact-surface);
+      color: var(--artifact-text); min-height: 36px; flex: 1 1 140px;
+    }
+    .cas-plain-summary {
+      padding: 14px 16px; border-radius: var(--radius-md);
+      background: var(--artifact-pos-bg); border: 1px solid var(--artifact-pos-border);
+      color: var(--artifact-text); margin-bottom: 12px; font-size: var(--fs1); line-height: var(--lh-body);
+    }
+    .cas-plain-summary strong { color: var(--artifact-pos); }
   </style>
 </head>
 <body>
@@ -691,23 +789,17 @@
         <button type="button" class="btn-toc-mobile" id="openTocBtn" aria-label="เปิดสารบัญและความคืบหน้า" title="สารบัญ &amp; ความคืบหน้า">
           <span>🗺️</span><span class="toc-btn-text">สารบัญ</span>
         </button>
-        <span class="brand-mark">Satta7 Learn</span>
+        <span class="brand-mark">Satta7 Learn</span><span class="ver-pill" title="เวอร์ชันปัจจุบัน">v5.3.0</span>
         <div class="mode-switcher" role="tablist" aria-label="สลับโหมดเรียนรู้และโหมดตำรา">
           <button type="button" class="mode-sw-btn active" id="modeLearnBtn" data-app-mode="learn">🎓 เรียนรู้</button>
           <button type="button" class="mode-sw-btn" id="modeHandbookBtn" data-app-mode="handbook">📚 ตำรา</button>
-        </div>
-        <div class="island-switcher" id="islandSwitcher" role="tablist" aria-label="เลือกเกาะ">
-          <button type="button" class="island-sw-btn active" id="swIsland1" data-switch-island="1">☀️ เกาะ ๑ · ดาว ๑–๗</button>
-          <button type="button" class="island-sw-btn" id="swIsland2" data-switch-island="2">🏠 เกาะ ๒ · ๓๕ ภพ</button>
-          <button type="button" class="island-sw-btn" id="swIsland3" data-switch-island="3">🔗 เกาะ ๓ · กลไกผัง</button>
-          <button type="button" class="island-sw-btn" id="swIsland4" data-switch-island="4">🎙️ เกาะ ๔ · เล่าเรื่อง &amp; เคส</button>
-          <button type="button" class="island-sw-btn" id="swIsland5" data-switch-island="5">⏳ เกาะ ๕ · ทักษา &amp; จร</button>
         </div>
       </div>
       <div class="topbar-actions">
         <button type="button" class="btn-lab" id="openLabBtn" title="ห้องทดลองผัง ๓๕ ภพ">
           <span>🧪</span><span class="lab-text">ทดลองผัง</span>
         </button>
+        <button type="button" class="btn-icon" id="updateAppBtn" aria-label="อัปเดตแอปเป็นเวอร์ชันล่าสุด (ไม่ลบประวัติการเรียน)" title="อัปเดตเวอร์ชันใหม่ล่าสุด (เก็บประวัติการเรียนไว้ครบ)">🔄</button>
         <button type="button" class="btn-icon" id="themeToggle" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">🌙</button>
         <button type="button" class="btn-sheet" id="openSheetBtn">
           <span>📋 ชีท</span>
@@ -793,6 +885,7 @@
   <script src="./island4.js"></script>
   <script src="./island5.js"></script>
   <script src="./handbook.js"></script>
+  <script src="./playbook_lab.js"></script>
   <script>
     const HOUSES_35 = window.SATTA7_HOUSES_35;
     const ISLAND1_DATA = window.SATTA7_ISLAND1;
@@ -854,6 +947,11 @@
       sheetQuery: '',
       appMode: (function() { try { return window.localStorage.getItem(STORAGE_KEY_MODE) === 'handbook' ? 'handbook' : 'learn'; } catch(e) { return 'learn'; } })(),
       hbSection: 'all',
+      pbDrill: 'twopass',
+      pbCaseIdx: 0,
+      pbPick: {},
+      pbPass2Open: {},
+      pbIceAge: 'before',
       hbQuery: '',
       hbMatrixStar: 1,
       // Chart Lab State
@@ -2213,9 +2311,118 @@
         '<button type="button" class="tone-btn' + (mode === 'chain' ? ' active' : '') + '" data-lab-mode="chain">🧵 ร้อยเรื่องหลายภพ (๒–๓ ภพ)</button>' +
         '<button type="button" class="tone-btn' + (mode === 'cascade' ? ' active' : '') + '" data-lab-mode="cascade">🌊 กระทบ ๓ ฐาน → ผลรวม → ๘–๙</button>' +
         '<button type="button" class="tone-btn' + (mode === 'taksa' ? ' active' : '') + '" data-lab-mode="taksa">🧭 ทักษาเดิม–จร &amp; ยาม</button>' +
+        '<button type="button" class="tone-btn' + (mode === 'playbook' ? ' active' : '') + '" data-lab-mode="playbook">🎯 ฝึก Playbook (KB_04)</button>' +
       '</div>';
       if (mode === 'taksa') {
         html += renderTaksaLabWidget(state.labTaksa.birthDay, state.labTaksa.age, state.labTaksa.yamDay, 'labtk');
+        document.getElementById('labBody').innerHTML = html;
+        return;
+      }
+      if (mode === 'playbook' && window.SATTA7_PLAYBOOK_LAB) {
+        const PB = window.SATTA7_PLAYBOOK_LAB;
+        const drill = state.pbDrill || 'twopass';
+        html += '<div class="cascade-chips" style="margin-bottom:12px;">' +
+          '<button type="button" class="cascade-chip' + (drill === 'twopass' ? ' active' : '') + '" data-pb-drill="twopass">🍳 ๑. เตรียมเนื้อแล้วปรุงรส (2-Pass)</button>' +
+          '<button type="button" class="cascade-chip' + (drill === 'conflict' ? ' active' : '') + '" data-pb-drill="conflict">⚖️ ๒. ชั่งน้ำหนักสัญญาณขัดกัน (Conflict Lab)</button>' +
+          '<button type="button" class="cascade-chip' + (drill === 'iceberg' ? ' active' : '') + '" data-pb-drill="iceberg">🧊 ๓. สอบดวง ๓ จุด &amp; ภูเขาน้ำแข็ง (วัย ๓๕+)</button>' +
+        '</div>';
+
+        if (drill === 'twopass') {
+          const idx = Math.min(state.pbCaseIdx || 0, PB.twoPassCases.length - 1);
+          const c = PB.twoPassCases[idx];
+          html += '<div class="cascade-chips" style="margin-bottom:12px;">' +
+            PB.twoPassCases.map(function(item, i) {
+              return '<button type="button" class="cascade-chip' + (i === idx ? ' active' : '') + '" data-pb-case="' + i + '">เคส ' + (i + 1) + '</button>';
+            }).join('') + '</div>';
+          html += '<div class="essence-card"><div class="essence-label">' + esc(c.title) + '</div><p><strong>ผังโจทย์:</strong> ' + esc(c.chart) + '</p></div>';
+          const evKey = c.id + '-ev';
+          const evPick = state.pbPick[evKey];
+          html += '<div class="quiz-box"><p class="quiz-q">' + esc(c.eventQ) + '</p><div class="quiz-choices">';
+          c.eventChoices.forEach(function(ch, ci) {
+            const cls = evPick === ci ? (ch.ok ? 'choice-btn correct' : 'choice-btn wrong') : 'choice-btn';
+            html += '<button type="button" class="' + cls + '" data-pb-pick="' + evKey + '" data-pb-idx="' + ci + '">' + esc(ch.text) + '</button>';
+          });
+          html += '</div>';
+          if (evPick !== undefined && c.eventChoices[evPick]) {
+            const ch = c.eventChoices[evPick];
+            html += '<div class="quiz-feedback ' + (ch.ok ? 'pos' : 'neg') + '">' + esc(ch.fb) + '</div>';
+          }
+          html += '</div>';
+
+          const p2Open = Boolean(state.pbPass2Open[c.id]);
+          if (!p2Open) {
+            html += '<button type="button" class="btn-primary" data-pb-open2="' + c.id + '">🧂 เปิดรอบที่ ๒ · ใส่ทักษาจรปรุงรส (Valence pass) →</button>';
+          } else {
+            const valKey = c.id + '-val';
+            const valPick = state.pbPick[valKey];
+            html += '<div class="field-tip"><strong>🧂 ' + esc(c.seasoning) + '</strong></div>';
+            html += '<div class="quiz-box"><p class="quiz-q">' + esc(c.valenceQ) + '</p><div class="quiz-choices">';
+            c.valenceChoices.forEach(function(ch, ci) {
+              const cls = valPick === ci ? (ch.ok ? 'choice-btn correct' : 'choice-btn wrong') : 'choice-btn';
+              html += '<button type="button" class="' + cls + '" data-pb-pick="' + valKey + '" data-pb-idx="' + ci + '">' + esc(ch.text) + '</button>';
+            });
+            html += '</div>';
+            if (valPick !== undefined && c.valenceChoices[valPick]) {
+              const ch = c.valenceChoices[valPick];
+              html += '<div class="quiz-feedback ' + (ch.ok ? 'pos' : 'neg') + '">' + esc(ch.fb) + '</div>';
+            }
+            html += '</div>';
+          }
+        } else if (drill === 'conflict') {
+          const idx = Math.min(state.pbCaseIdx || 0, PB.conflictCases.length - 1);
+          const c = PB.conflictCases[idx];
+          html += '<div class="cascade-chips" style="margin-bottom:12px;">' +
+            PB.conflictCases.map(function(item, i) {
+              return '<button type="button" class="cascade-chip' + (i === idx ? ' active' : '') + '" data-pb-case="' + i + '">เคส ' + (i + 1) + '</button>';
+            }).join('') + '</div>';
+          html += '<div class="essence-card"><div class="essence-label">' + esc(c.title) + '</div><p>' + esc(c.setup) + '</p></div>';
+          const cfKey = c.id;
+          const cfPick = state.pbPick[cfKey];
+          html += '<div class="quiz-box"><p class="quiz-q">เลือกคำพยากรณ์แบบ “หมอภาคสนาม” ที่ชั่งน้ำหนักถูกต้อง:</p><div class="quiz-choices">';
+          c.choices.forEach(function(ch, ci) {
+            const cls = cfPick === ci ? (ch.ok ? 'choice-btn correct' : 'choice-btn wrong') : 'choice-btn';
+            html += '<button type="button" class="' + cls + '" data-pb-pick="' + cfKey + '" data-pb-idx="' + ci + '">' + esc(ch.text) + '</button>';
+          });
+          html += '</div>';
+          if (cfPick !== undefined && c.choices[cfPick]) {
+            const ch = c.choices[cfPick];
+            html += '<div class="quiz-feedback ' + (ch.ok ? 'pos' : 'neg') + '"><strong>หลักตัดสิน (' + esc(c.rule) + '):</strong> ' + esc(ch.fb) + '</div>';
+          }
+          html += '</div>';
+        } else {
+          const idx = Math.min(state.pbCaseIdx || 0, PB.icebergCases.length - 1);
+          const c = PB.icebergCases[idx];
+          const ageMode = state.pbIceAge || 'before';
+          const view = ageMode === 'after' ? c.ageAfter : c.ageBefore;
+          html += '<div class="cascade-chips" style="margin-bottom:12px;">' +
+            PB.icebergCases.map(function(item, i) {
+              return '<button type="button" class="cascade-chip' + (i === idx ? ' active' : '') + '" data-pb-case="' + i + '">เคส ' + (i + 1) + '</button>';
+            }).join('') + '</div>';
+          html += '<div class="essence-card"><div class="essence-label">' + esc(c.title) + '</div>' +
+            '<div class="cascade-chips" style="margin:8px 0;">' +
+              '<button type="button" class="cascade-chip' + (ageMode === 'before' ? ' active' : '') + '" data-pb-ice="before">🔵 ' + esc(c.ageBefore.label) + '</button>' +
+              '<button type="button" class="cascade-chip' + (ageMode === 'after' ? ' active' : '') + '" data-pb-ice="after">🟠 ' + esc(c.ageAfter.label) + '</button>' +
+            '</div>' +
+            '<div class="compare-stack" style="margin-top:10px;">' +
+              '<div class="compare-card"><div class="compare-card-title">๑. ปาก (ปิตา)</div><p>' + esc(view.mouth) + '</p></div>' +
+              '<div class="compare-card"><div class="compare-card-title">๒. ใจ (พันธุ)</div><p>' + esc(view.heart) + '</p></div>' +
+              '<div class="compare-card"><div class="compare-card-title">๓. ที่นั่ง / ฐานประสบการณ์</div><p>' + esc(view.seat) + '</p></div>' +
+            '</div>' +
+            '<div class="field-tip" style="margin-bottom:0;"><strong>💡 เกร็ดสอบดวง:</strong> ' + esc(view.insight) + '</div></div>';
+          const ibKey = c.id;
+          const ibPick = state.pbPick[ibKey];
+          html += '<div class="quiz-box"><p class="quiz-q">' + esc(c.quizQ) + '</p><div class="quiz-choices">';
+          c.choices.forEach(function(ch, ci) {
+            const cls = ibPick === ci ? (ch.ok ? 'choice-btn correct' : 'choice-btn wrong') : 'choice-btn';
+            html += '<button type="button" class="' + cls + '" data-pb-pick="' + ibKey + '" data-pb-idx="' + ci + '">' + esc(ch.text) + '</button>';
+          });
+          html += '</div>';
+          if (ibPick !== undefined && c.choices[ibPick]) {
+            const ch = c.choices[ibPick];
+            html += '<div class="quiz-feedback ' + (ch.ok ? 'pos' : 'neg') + '">' + esc(ch.fb) + '</div>';
+          }
+          html += '</div>';
+        }
         document.getElementById('labBody').innerHTML = html;
         return;
       }
@@ -2330,7 +2537,27 @@
       document.getElementById('jitBackdrop').classList.add('open');
     }
 
+    function buildVerticalIslandNav() {
+      const d1 = ISLAND1_DATA.stars.filter(function(s) { return getStarQuestStatus(s).doneAll; }).length;
+      const d2 = ISLAND2_DATA.groups.filter(function(g) { return getGroupQuestStatus(g).doneAll; }).length;
+      const d3 = ISLAND3_DATA.lessons.filter(function(l) { return getI3QuestStatus(l).doneAll; }).length;
+      const d4 = ISLAND4_DATA.lessons.filter(function(l) { return getI4QuestStatus(l).doneAll; }).length;
+      const d5 = ISLAND5_DATA.lessons.filter(function(l) { return getI5QuestStatus(l).doneAll; }).length;
+      const items = [
+        { id: 1, label: '☀️ เกาะ ๑ · ดาว ๑–๗', stat: d1 + '/7' },
+        { id: 2, label: '🏠 เกาะ ๒ · ๓๕ ภพ', stat: d2 + '/8' },
+        { id: 3, label: '🔗 เกาะ ๓ · กลไกผัง', stat: d3 + '/5' },
+        { id: 4, label: '🎙️ เกาะ ๔ · เล่าเรื่อง & เคส', stat: d4 + '/4' },
+        { id: 5, label: '⏳ เกาะ ๕ · ทักษา & จร', stat: d5 + '/4' }
+      ];
+      return '<div class="toc-section-label">🧭 หลักสูตร ๕ เกาะ</div><div class="toc-island-nav">' +
+        items.map(function(it) {
+          return '<button type="button" class="toc-isl-row' + (state.activeIsland === it.id ? ' active' : '') + '" data-switch-island="' + it.id + '"><span>' + it.label + '</span><span class="toc-isl-stat">' + it.stat + '</span></button>';
+        }).join('') + '</div>';
+    }
+
     function renderProgressToc() {
+      const vNav = buildVerticalIslandNav();
       if (state.activeIsland === 5) {
         const done5 = ISLAND5_DATA.lessons.filter(function(l) { return getI5QuestStatus(l).doneAll; }).length;
         let html = '<div class="toc-section-label">⏳ เกาะ ๕ · ทักษา–ยาม–จร (' + done5 + '/4)</div>';
@@ -2354,8 +2581,9 @@
         });
         html += '<div class="toc-group"><button type="button" class="toc-item' + (stateI5.activeTab === 'table' ? ' active' : '') + '" data-i5-toc-tab="table">' +
           '<span class="toc-badge">🧭</span><span>ตารางทักษา ๘ วันเกิด</span></button></div>';
-        document.getElementById('tocSidebar').innerHTML = html;
-        document.getElementById('tocDrawerBody').innerHTML = html;
+        const cardHtml = '<div class="toc-card">' + vNav + html + '</div>';
+        document.getElementById('tocSidebar').innerHTML = cardHtml;
+        document.getElementById('tocDrawerBody').innerHTML = cardHtml;
         return;
       }
       if (state.activeIsland === 4) {
@@ -2381,8 +2609,9 @@
         });
         html += '<div class="toc-group"><button type="button" class="toc-item' + (stateI4.activeTab === 'roleplay' ? ' active' : '') + '" data-i4-toc-tab="roleplay">' +
           '<span class="toc-badge">🎭</span><span>ห้องจำลองลูกค้า (๓ เคส)</span></button></div>';
-        document.getElementById('tocSidebar').innerHTML = html;
-        document.getElementById('tocDrawerBody').innerHTML = html;
+        const cardHtml = '<div class="toc-card">' + vNav + html + '</div>';
+        document.getElementById('tocSidebar').innerHTML = cardHtml;
+        document.getElementById('tocDrawerBody').innerHTML = cardHtml;
         return;
       }
       if (state.activeIsland === 3) {
@@ -2408,8 +2637,9 @@
         });
         html += '<div class="toc-group"><button type="button" class="toc-item' + (stateI3.activeTab === 'table' ? ' active' : '') + '" data-i3-toc-tab="table">' +
           '<span class="toc-badge">📊</span><span>ตารางผลรวม ๓–๒๑</span></button></div>';
-        document.getElementById('tocSidebar').innerHTML = html;
-        document.getElementById('tocDrawerBody').innerHTML = html;
+        const cardHtml = '<div class="toc-card">' + vNav + html + '</div>';
+        document.getElementById('tocSidebar').innerHTML = cardHtml;
+        document.getElementById('tocDrawerBody').innerHTML = cardHtml;
         return;
       }
       const done1 = ISLAND1_DATA.stars.filter(function(s) { return getStarQuestStatus(s).doneAll; }).length;
@@ -2419,11 +2649,7 @@
       const done = isI1 ? done1 : done2;
       const pct = Math.round((done / total) * 100);
 
-      let html = '<div class="toc-card">' +
-        '<div class="toc-island-tabs">' +
-          '<button type="button" class="toc-island-btn' + (isI1 ? ' active' : '') + '" data-switch-island="1">☀️ เกาะ ๑ (' + done1 + '/7)</button>' +
-          '<button type="button" class="toc-island-btn' + (!isI1 ? ' active' : '') + '" data-switch-island="2">🏠 เกาะ ๒ (' + done2 + '/8)</button>' +
-        '</div>' +
+      let html = '<div class="toc-card">' + vNav +
         '<div class="toc-head">' +
           '<h2 class="toc-title">' + (isI1 ? '🗺️ เส้นทางเกาะ ๑ (ดาว ๑–๗)' : '🗺️ เส้นทางเกาะ ๒ (๓๕ ภพ)') + '</h2>' +
           '<span class="toc-ratio">' + done + '/' + total + '</span>' +
@@ -2508,9 +2734,9 @@
         '<div class="toc-roadmap-list">' +
           '<div class="toc-roadmap-row live"><span>☀️ เกาะ ๑ · ดาว ๑–๗</span><span>เปิดแล้ว</span></div>' +
           '<div class="toc-roadmap-row live"><span>🏠 เกาะ ๒ · ๓๕ ภพ</span><span>เปิดแล้ว</span></div>' +
-          '<div class="toc-roadmap-row"><span>🔗 เกาะ ๓ · ผัง &amp; ฐาน ๔</span><span>เร็ว ๆ นี้</span></div>' +
-          '<div class="toc-roadmap-row"><span>⏳ เกาะ ๔ · ทักษา &amp; ยาม</span><span>เร็ว ๆ นี้</span></div>' +
-          '<div class="toc-roadmap-row"><span>🎙️ เกาะ ๕ · เล่าเรื่อง &amp; เคส</span><span>เร็ว ๆ นี้</span></div>' +
+          '<div class="toc-roadmap-row live"><span>🔗 เกาะ ๓ · กลไกผัง ๙ ฐาน</span><span>เปิดแล้ว</span></div>' +
+          '<div class="toc-roadmap-row live"><span>🎙️ เกาะ ๔ · เล่าเรื่อง &amp; เคส</span><span>เปิดแล้ว</span></div>' +
+          '<div class="toc-roadmap-row live"><span>⏳ เกาะ ๕ · ทักษา–ยาม–จร</span><span>เปิดแล้ว</span></div>' +
         '</div></div></div>';
 
       const sidebar = document.getElementById('tocSidebar');
@@ -2528,64 +2754,77 @@
       const b9Houses = HOUSES_35.filter(function(h) { return h.base === 'ฐาน ๙'; });
       const res = synthesizeCascade(cfg.star, cfg.h1, cfg.n1, cfg.h2, cfg.n2, cfg.h3, cfg.n3, cfg.h8, cfg.h9);
 
-      let html = '<div class="cascade-builder">';
-
-      // Step 0: Star picker + quick triple button
-      html += '<div class="cascade-row">' +
-        '<div class="cascade-row-head"><span class="cascade-step-tag">ขั้นที่ ๑ · เลือกดาวหลัก</span>' +
-        '<button type="button" class="cascade-chip" data-' + prefix + '-triple="1">⚡ ใช้เลขดาว ' + res.star.thaiNum + ' ทั้ง ๓ ฐาน (เลขตอง)</button></div>' +
-        '<div class="cascade-chips">';
-      ISLAND1_DATA.stars.forEach(function(s) {
-        html += '<button type="button" class="cascade-chip' + (s.id === cfg.star ? ' active' : '') + '" data-' + prefix + '-field="star" data-' + prefix + '-val="' + s.id + '">' + s.thaiNum + ' ' + esc(s.name.replace('ดาว', '')) + '</button>';
-      });
-      html += '</div></div>';
-
-      // Helper to render Base 1, 2, 3 rows (house + number 1-7)
-      function baseRow(stepLabel, hField, nField, houses, curH, curN) {
-        let r = '<div class="cascade-row">' +
-          '<div class="cascade-row-head"><span class="cascade-step-tag">' + stepLabel + '</span>' +
-          '<span class="cascade-num-label">เลือกภพและเลขดาวในฐานนี้ (๑–๗)</span></div>' +
-          '<div class="cascade-chips">';
-        houses.forEach(function(h) {
-          const catCls = h.cat === 'good' ? ' cat-good' : (h.cat === 'bad' ? ' cat-bad' : '');
-          r += '<button type="button" class="cascade-chip' + catCls + (h.id === curH ? ' active' : '') + '" data-' + prefix + '-field="' + hField + '" data-' + prefix + '-val="' + h.id + '">' + esc(h.name) + '</button>';
+      function houseOpts(list, cur) {
+        return list.map(function(h) {
+          const mark = h.cat === 'bad' ? ' ⚠️' : (h.cat === 'good' ? ' ✨' : '');
+          return '<option value="' + h.id + '"' + (h.id === cur ? ' selected' : '') + '>' + esc(h.name) + mark + ' (' + esc(h.kw.split(' · ')[0]) + ')</option>';
+        }).join('');
+      }
+      function numOpts(cur) {
+        let s = '';
+        ISLAND1_DATA.stars.forEach(function(st) {
+          s += '<option value="' + st.id + '"' + (st.id === Number(cur) ? ' selected' : '') + '>เลข ' + st.thaiNum + ' · ' + esc(st.name.replace('ดาว', '')) + '</option>';
         });
-        r += '</div><div class="cascade-num-row"><span class="cascade-num-label">เลขในฐานนี้:</span>';
-        for (let n = 1; n <= 7; n++) {
-          r += '<button type="button" class="cascade-num-btn' + (n === Number(curN) ? ' active' : '') + '" data-' + prefix + '-field="' + nField + '" data-' + prefix + '-val="' + n + '">' + n + '</button>';
-        }
-        r += '</div></div>';
-        return r;
+        return s;
       }
 
-      html += baseRow('ขั้นที่ ๒ · ฐาน ๑ (วัน · พื้นใจ)', 'h1', 'n1', b1Houses, cfg.h1, cfg.n1);
-      html += baseRow('ขั้นที่ ๓ · ฐาน ๒ (เดือน · เดินเรื่อง)', 'h2', 'n2', b2Houses, cfg.h2, cfg.n2);
-      html += baseRow('ขั้นที่ ๔ · ฐาน ๓ (ปี · ผลลัพธ์)', 'h3', 'n3', b3Houses, cfg.h3, cfg.n3);
-
-      // Auto Base 4 Sum banner
-      html += '<div class="cascade-sum-banner">' +
-        '<div><div class="cascade-step-tag" style="display:inline-block;margin-bottom:4px;">ขั้นที่ ๕ · ผลรวมฐาน ๔ (คำนวณอัตโนมัติ)</div>' +
-        '<div class="cascade-sum-eq">' + res.v1 + ' + ' + res.v2 + ' + ' + res.v3 + ' = ' + res.sumVal + ' · ' + esc(res.sumInfo.name) + '</div>' +
-        '<div style="font-size:var(--fs1);color:var(--artifact-text-muted);margin-top:2px;">' + esc(res.sumInfo.short) + '</div></div>' +
-        '<span class="b4-tag' + (res.sumInfo.group === 'power' ? ' power' : '') + '">' + (res.sumInfo.group === 'power' ? '๙ กำลังพระเคราะห์' : '๑๐ ผลรวมพิเศษ') + '</span>' +
+      let html = '<div style="margin-bottom:8px;font-size:var(--fs0);font-weight:var(--fw-bold);color:var(--artifact-text-muted);">⚡ ลองกดตัวอย่างจริง ๑ คลิก (หรือปรับแต่ละชั้นในผังเสาตั้งด้านล่างเองได้เลย):</div>';
+      html += '<div class="cas-preset-bar">' +
+        '<button type="button" class="cas-preset-btn" data-' + prefix + '-preset="work">💼 งานรุ่งแต่เหนื่อยเอง</button>' +
+        '<button type="button" class="cas-preset-btn" data-' + prefix + '-preset="money">💰 เงินคล่องแต่รั่วจุดลับ</button>' +
+        '<button type="button" class="cas-preset-btn" data-' + prefix + '-preset="love">💞 รักดีแต่ปรับตัวหนัก</button>' +
+        '<button type="button" class="cas-preset-btn" data-' + prefix + '-preset="triple4">⚡ เลขตอง ๔–๔–๔ (ราหู ๑๒)</button>' +
       '</div>';
 
-      // Base 8 & Base 9 rows
-      function b89Row(stepLabel, hField, houses, curH) {
-        let r = '<div class="cascade-row">' +
-          '<div class="cascade-row-head"><span class="cascade-step-tag">' + stepLabel + '</span>' +
-          '<span class="cascade-num-label">ขยายบริบท / ย้ำปลายทาง (ไม่บวกหรือหักคะแนนหลัก)</span></div>' +
-          '<div class="cascade-chips">';
-        houses.forEach(function(h) {
-          r += '<button type="button" class="cascade-chip' + (h.id === curH ? ' active' : '') + '" data-' + prefix + '-field="' + hField + '" data-' + prefix + '-val="' + h.id + '">' + esc(h.name) + '</button>';
-        });
-        r += '</div></div>';
-        return r;
-      }
+      html += '<div class="cas-col-wrap">' +
+        '<div class="cas-tier">' +
+          '<div class="cas-tier-lbl"><span class="cas-tier-name">☀️ ดาวเจ้าเรื่อง</span><span class="cas-tier-sub">ตัวเอกที่กำลังไล่สาย</span></div>' +
+          '<div class="cas-tier-controls">' +
+            '<select class="cas-select" data-' + prefix + '-sel="star">' + numOpts(cfg.star) + '</select>' +
+            '<button type="button" class="cas-preset-btn" data-' + prefix + '-triple="1">⚡ ตั้งเลขตอง ' + res.star.thaiNum + '–' + res.star.thaiNum + '–' + res.star.thaiNum + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cas-tier">' +
+          '<div class="cas-tier-lbl"><span class="cas-tier-name">ฐาน ๑ (วัน)</span><span class="cas-tier-sub">พื้นใจ · จุดตั้งต้น</span></div>' +
+          '<div class="cas-tier-controls">' +
+            '<select class="cas-select" data-' + prefix + '-sel="h1">' + houseOpts(b1Houses, cfg.h1) + '</select>' +
+            '<select class="cas-select" data-' + prefix + '-sel="n1">' + numOpts(cfg.n1) + '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cas-tier">' +
+          '<div class="cas-tier-lbl"><span class="cas-tier-name">ฐาน ๒ (เดือน)</span><span class="cas-tier-sub">การแสดงออก · เดินเรื่อง</span></div>' +
+          '<div class="cas-tier-controls">' +
+            '<select class="cas-select" data-' + prefix + '-sel="h2">' + houseOpts(b2Houses, cfg.h2) + '</select>' +
+            '<select class="cas-select" data-' + prefix + '-sel="n2">' + numOpts(cfg.n2) + '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cas-tier">' +
+          '<div class="cas-tier-lbl"><span class="cas-tier-name">ฐาน ๓ (ปี)</span><span class="cas-tier-sub">ผลลัพธ์ · อาชีพ</span></div>' +
+          '<div class="cas-tier-controls">' +
+            '<select class="cas-select" data-' + prefix + '-sel="h3">' + houseOpts(b3Houses, cfg.h3) + '</select>' +
+            '<select class="cas-select" data-' + prefix + '-sel="n3">' + numOpts(cfg.n3) + '</select>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cas-tier cas-tier-sum">' +
+          '<div class="cas-tier-lbl"><span class="cas-tier-name">ฐาน ๔ (ผลรวม)</span><span class="cas-tier-sub">คำนวณอัตโนมัติ</span></div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+            '<div><strong style="font-family:var(--font-mono);font-size:var(--fs2);">' + res.v1 + ' + ' + res.v2 + ' + ' + res.v3 + ' = ' + res.sumVal + '</strong> · <strong>' + esc(res.sumInfo.name) + '</strong><div style="font-size:var(--fs0);color:var(--artifact-text-muted);">' + esc(res.sumInfo.short) + '</div></div>' +
+            '<span class="b4-tag' + (res.sumInfo.group === 'power' ? ' power' : '') + '">' + (res.sumInfo.group === 'power' ? '๙ กำลังพระเคราะห์' : '๑๐ ผลรวมพิเศษ') + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cas-tier">' +
+          '<div class="cas-tier-lbl"><span class="cas-tier-name">ฐาน ๘ (ผู้รับผล)</span><span class="cas-tier-sub">ขยายบริบท</span></div>' +
+          '<div class="cas-tier-controls"><select class="cas-select" data-' + prefix + '-sel="h8">' + houseOpts(b8Houses, cfg.h8) + '</select></div>' +
+        '</div>' +
+        '<div class="cas-tier">' +
+          '<div class="cas-tier-lbl"><span class="cas-tier-name">ฐาน ๙ (ปลายทาง)</span><span class="cas-tier-sub">จุดย้ำลงท้าย</span></div>' +
+          '<div class="cas-tier-controls"><select class="cas-select" data-' + prefix + '-sel="h9">' + houseOpts(b9Houses, cfg.h9) + '</select></div>' +
+        '</div>' +
+      '</div>';
 
-      html += b89Row('ขั้นที่ ๖ · กระทบต่อฐาน ๘ (ขยายบริบท)', 'h8', b8Houses, cfg.h8);
-      html += b89Row('ขั้นที่ ๗ · กระทบต่อฐาน ๙ (ย้ำปลายทาง)', 'h9', b9Houses, cfg.h9);
-      html += '</div>';
+      html += '<div class="cas-plain-summary"><strong>✨ สรุปภาพรวมเสาตั้งนี้เป็นภาษาคน:</strong> ' +
+        'พลัง <strong>' + esc(res.star.name) + '</strong> ตั้งต้นที่ <strong>' + esc(res.h1.name) + '</strong> → เดินเรื่องผ่าน <strong>' + esc(res.h2.name) + '</strong> → ส่งผลที่ <strong>' + esc(res.h3.name) + '</strong> ' +
+        'โดยมีฐาน ๔ <strong>' + esc(res.sumInfo.name) + ' (' + res.sumVal + ')</strong> เป็นตัวตัดสินน้ำหนัก แล้วขยายบริบทไปที่ <strong>' + esc(res.h8.name) + '</strong> และลงปลายทางที่ <strong>' + esc(res.h9.name) + '</strong></div>';
 
       if (showRevealBtn) {
         html += '<div style="margin:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
@@ -2867,19 +3106,38 @@
           const cIdx = stateI4.labCase[1] || 0;
           const sc = lesson.studioCases[cIdx] || lesson.studioCases[0];
           const tone = stateI4.labTone || 'friendly';
-          html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);">เลือกเคสแล้วลองสลับดูครบทั้ง <strong>๓ น้ำเสียง</strong> เพื่อสังเกตว่าผังเดียวกันปรับภาษาให้เข้ากับลูกดวงได้อย่างไร (สำรวจแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
-          html += '<div class="cascade-chips" style="margin:8px 0;">';
+          const toneParts = Array.isArray(sc.tones[tone]) ? sc.tones[tone] : [sc.tones[tone]];
+          const partMeta = [
+            { cls: 'p1', tag: 'ท่อน ๑ · เปิดด้วยอาการจริงในชีวิต' },
+            { cls: 'p2', tag: 'ท่อน ๒ · เชื่อมเหตุจากผังแบบเข้าใจง่าย' },
+            { cls: 'p3', tag: 'ท่อน ๓ · คานสมดุลทั้งด้านแสงและด้านเงา' },
+            { cls: 'p4', tag: 'ท่อน ๔ · ปิดด้วยทางออกที่ทำได้จริง' }
+          ];
+          html += '<p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0 0 8px;">เลือกจาก <strong>๖ เคสจริงภาคสนาม</strong> แล้วลองสลับดูทั้ง <strong>๓ น้ำเสียง</strong> เพื่อเห็นโครงสร้าง ๔ ท่อนแบบชัดเจน (สำรวจแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<div class="studio-case-grid">';
           lesson.studioCases.forEach(function(item, i) {
-            html += '<button type="button" class="cascade-chip' + (i === cIdx ? ' active' : '') + '" data-i4-lcase="' + i + '">' + esc(item.title) + '</button>';
+            html += '<button type="button" class="studio-case-card' + (i === cIdx ? ' active' : '') + '" data-i4-lcase="' + i + '">' +
+              '<div class="studio-case-top"><span class="studio-domain-pill">' + (item.icon || '✨') + ' ' + esc(item.domain || ('เคส ' + (i + 1))) + '</span><span style="font-size:var(--fs0);color:var(--artifact-text-muted);">เคส ' + (i + 1) + '/6</span></div>' +
+              '<div class="studio-case-title">' + esc(item.title) + '</div>' +
+            '</button>';
           });
           html += '</div>';
-          html += '<div class="textbook-note" style="margin:8px 0;"><strong>ผังตัวอย่าง:</strong> ' + esc(sc.chart) + '</div>';
+          if (sc.steps && sc.steps.length) {
+            html += '<div class="studio-chain">' + sc.steps.map(function(st) { return '<span class="studio-chain-pill">' + esc(st) + '</span>'; }).join('<span class="studio-chain-arrow">→</span>') + '</div>';
+          } else {
+            html += '<div class="textbook-note" style="margin:8px 0;"><strong>ผังตัวอย่าง:</strong> ' + esc(sc.chart) + '</div>';
+          }
           html += '<div class="cascade-chips" style="margin:10px 0;">' +
             '<button type="button" class="cascade-chip' + (tone === 'friendly' ? ' active' : '') + '" data-i4-tone="friendly">🤝 เป็นกันเอง–เข้าใจง่าย</button>' +
             '<button type="button" class="cascade-chip' + (tone === 'pro' ? ' active' : '') + '" data-i4-tone="pro">🎯 มืออาชีพ–ตรงประเด็น</button>' +
             '<button type="button" class="cascade-chip' + (tone === 'warm' ? ' active' : '') + '" data-i4-tone="warm">🌿 อ่อนโยน–ให้กำลังใจ</button>' +
           '</div>';
-          html += '<div class="essence-card"><div class="essence-label">ตัวอย่างคำพยากรณ์ ๔ ท่อน</div><p>' + esc(sc.tones[tone]) + '</p></div>';
+          html += '<div class="studio-parts-grid">' +
+            toneParts.map(function(txt, pi) {
+              const pm = partMeta[pi] || { cls: 'p1', tag: 'ท่อน ' + (pi + 1) };
+              return '<div class="studio-part-card ' + pm.cls + '"><div class="studio-part-tag">' + pm.tag + '</div><p class="studio-part-text">' + esc(txt) + '</p></div>';
+            }).join('') +
+          '</div>';
         } else if (lesson.id === 2 && lesson.remedyCases) {
           html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);">แตะเปิดอย่างน้อย <strong>๒ เคส</strong> เพื่อเทียบคำพูดแบบขู่ (ห้ามใช้) กับแนวทางแก้ ๓ มิติแบบมืออาชีพ (เปิดแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
           lesson.remedyCases.forEach(function(rc) {
@@ -3481,7 +3739,7 @@
         const pCmp = pb.compareCases.filter(function(x) { return match(x.topic + ' ' + x.flat + ' ' + x.pro); });
         totalMatches += pPipes.length + pSent.length + pConf.length + pCmp.length;
         if (pPipes.length || pSent.length || pConf.length || pCmp.length) {
-          html += '<h2 class="hb-sec-title">🎯 หมวด ๗ · ' + esc(pb.title) + '</h2>';
+          html += '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><h2 class="hb-sec-title" style="margin:0;">🎯 หมวด ๗ · ' + esc(pb.title) + '</h2><button type="button" class="btn-primary" data-open-lab-mode="playbook">🎯 เปิดสนามฝึก Playbook แบบ Interactive →</button></div>';
           if (pPipes.length) {
             html += '<div class="hb-matrix-group"><h3 class="hb-matrix-group-title">๑. ลำดับการอ่านดวงจริง ๖ ขั้นตอน (Reading Pipeline · รวมเตรียมเนื้อแล้วปรุงรส)</h3><div class="hb-grid">';
             pPipes.forEach(function(item) {
@@ -3588,6 +3846,25 @@
     /* =========================================================================
        EVENT DELEGATION
        ========================================================================= */
+    
+    document.addEventListener('change', function(e) {
+      const t = e.target;
+      if (!t || !t.getAttribute) return;
+      const labField = t.getAttribute('data-labc-sel');
+      if (labField) {
+        state.labCascade[labField] = (labField === 'star' || labField === 'n1' || labField === 'n2' || labField === 'n3') ? Number(t.value) : t.value;
+        renderChartLab();
+        return;
+      }
+      const i3Field = t.getAttribute('data-i3c-sel');
+      if (i3Field) {
+        const lesson = getI3LessonById(stateI3.activeTab);
+        const cfg = getI3CascadeCfg(lesson);
+        cfg[i3Field] = (i3Field === 'star' || i3Field === 'n1' || i3Field === 'n2' || i3Field === 'n3') ? Number(t.value) : t.value;
+        renderAll();
+      }
+    });
+
     document.addEventListener('click', function(e) {
       const swIslandBtn = e.target.closest('[data-switch-island]');
       if (swIslandBtn) {
@@ -3875,6 +4152,39 @@
         return;
       }
 
+      
+      const pbDrillBtn = e.target.closest('[data-pb-drill]');
+      if (pbDrillBtn) {
+        state.pbDrill = pbDrillBtn.getAttribute('data-pb-drill');
+        state.pbCaseIdx = 0;
+        renderChartLab();
+        return;
+      }
+      const pbCaseBtn = e.target.closest('[data-pb-case]');
+      if (pbCaseBtn) {
+        state.pbCaseIdx = Number(pbCaseBtn.getAttribute('data-pb-case'));
+        renderChartLab();
+        return;
+      }
+      const pbPickBtn = e.target.closest('[data-pb-pick]');
+      if (pbPickBtn) {
+        state.pbPick[pbPickBtn.getAttribute('data-pb-pick')] = Number(pbPickBtn.getAttribute('data-pb-idx'));
+        renderChartLab();
+        return;
+      }
+      const pbOpen2Btn = e.target.closest('[data-pb-open2]');
+      if (pbOpen2Btn) {
+        state.pbPass2Open[pbOpen2Btn.getAttribute('data-pb-open2')] = true;
+        renderChartLab();
+        return;
+      }
+      const pbIceBtn = e.target.closest('[data-pb-ice]');
+      if (pbIceBtn) {
+        state.pbIceAge = pbIceBtn.getAttribute('data-pb-ice');
+        renderChartLab();
+        return;
+      }
+
       const openLabMode = e.target.closest('[data-open-lab-mode]');
       if (openLabMode) {
         state.labMode = openLabMode.getAttribute('data-open-lab-mode');
@@ -3914,6 +4224,30 @@
         renderAll();
         return;
       }
+      
+      const casPreset = e.target.closest('[data-i3c-preset], [data-labc-preset]');
+      if (casPreset) {
+        const isLab = Boolean(casPreset.getAttribute('data-labc-preset'));
+        const pKey = casPreset.getAttribute('data-labc-preset') || casPreset.getAttribute('data-i3c-preset');
+        const presets = {
+          work:    { star: 1, h1: 'd1', n1: 1, h2: 'm5', n2: 5, h3: 'y3', n3: 7, h8: 'b8-2', h9: 'b9-2' },
+          money:   { star: 6, h1: 'd3', n1: 6, h2: 'm2', n2: 4, h3: 'y5', n3: 2, h8: 'b8-5', h9: 'b9-4' },
+          love:    { star: 2, h1: 'd2', n1: 2, h2: 'm7', n2: 6, h3: 'y1', n3: 5, h8: 'b8-7', h9: 'b9-7' },
+          triple4: { star: 4, h1: 'd3', n1: 4, h2: 'm3', n2: 4, h3: 'y5', n3: 4, h8: 'b8-5', h9: 'b9-2' }
+        };
+        const p = presets[pKey];
+        if (p) {
+          if (isLab) { Object.assign(state.labCascade, p); renderChartLab(); }
+          else {
+            const lesson = getI3LessonById(stateI3.activeTab);
+            const cfg = getI3CascadeCfg(lesson);
+            Object.assign(cfg, p);
+            renderAll();
+          }
+        }
+        return;
+      }
+
       const i3cBtn = e.target.closest('[data-i3c-field]');
       if (i3cBtn) {
         const lesson = getI3LessonById(stateI3.activeTab);
@@ -4234,6 +4568,31 @@
         renderCheatSheet();
       }
     });
+
+    
+    const updateAppBtn = document.getElementById('updateAppBtn');
+    if (updateAppBtn) {
+      updateAppBtn.addEventListener('click', function() {
+        updateAppBtn.textContent = '⏳';
+        updateAppBtn.disabled = true;
+        var tasks = [];
+        // Clear ONLY Service Worker caches (NEVER touch localStorage learning progress!)
+        if (window.caches && caches.keys) {
+          tasks.push(caches.keys().then(function(keys) {
+            return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+          }).catch(function() {}));
+        }
+        if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+          tasks.push(navigator.serviceWorker.getRegistrations().then(function(regs) {
+            return Promise.all(regs.map(function(r) { return r.unregister(); }));
+          }).catch(function() {}));
+        }
+        Promise.all(tasks).finally(function() {
+          var base = window.location.href.split('?')[0].split('#')[0];
+          window.location.replace(base + '?updated=' + Date.now());
+        });
+      });
+    }
 
     document.getElementById('themeToggle').addEventListener('click', function() {
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');

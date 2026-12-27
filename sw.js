@@ -1,4 +1,4 @@
-const CACHE_NAME = 'satta7-learn-v5.1.0';
+const CACHE_NAME = 'satta7-learn-v5.3.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   './island4.js',
   './island5.js',
   './handbook.js',
+  './playbook_lab.js',
   './manifest.webmanifest',
   './icon.svg'
 ];
