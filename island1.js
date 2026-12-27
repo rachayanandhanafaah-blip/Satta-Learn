@@ -710,7 +710,16 @@
         ];
       }
 
-      // Use curated rich override for Base 1-3 if available in the star's signature column
+      // Use full 147-pair curated Base 1-3 matrix first (every Star x House is house-specific)
+      const mtx = global.SATTA7_STAR_HOUSE_MATRIX && global.SATTA7_STAR_HOUSE_MATRIX[star.id] && global.SATTA7_STAR_HOUSE_MATRIX[star.id][house.id];
+      if (mtx && mtx.length === 3) {
+        return [
+          { tag: '☀️ ด้านแสง (' + house.name + ' = ' + house.kw + ')', cls: 'pos', text: mtx[0] },
+          { tag: '🌑 ด้านเงาที่ต้องระวัง (' + house.name + ')', cls: 'neg', text: mtx[1] },
+          { tag: '💼 มุมชีวิตจริง & คำแนะนำ (' + house.name + ')', cls: '', text: mtx[2] }
+        ];
+      }
+      // Fallback to star.mixer override if present
       if (star.mixer && star.mixer[house.id]) {
         return star.mixer[house.id];
       }

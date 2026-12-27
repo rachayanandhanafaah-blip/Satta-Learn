@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Satta7 Learn — เรียนเลข ๗ ตัว ๙ ฐาน (เกาะ ๑ &amp; เกาะ ๒)</title>
+  <title>Satta7 Learn — เรียนเลข ๗ ตัว ๙ ฐาน (ครบ ๕ เกาะ · โหมดเรียนรู้ &amp; ตำรา)</title>
   <meta name="description" content="Satta7 Learn — เว็บแอปเรียนรู้พยากรณ์เลข ๗ ตัว ๙ ฐาน ทักษา และยามอัฐกาล แบบเข้าใจแก่น">
   <meta name="theme-color" content="#8c4a27" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#181614" media="(prefers-color-scheme: dark)">
@@ -146,7 +146,7 @@
     .star-pill .pill-num { font-family: var(--font-mono); font-size: var(--fs1); font-weight: var(--fw-bold); }
     .star-pill .pill-done { font-size: var(--fs0); font-weight: var(--fw-bold); color: var(--artifact-pos); }
     .star-pill .pill-prog { font-family: var(--font-mono); font-size: var(--fs0); font-weight: var(--fw-semi); color: var(--artifact-note); background: var(--artifact-note-bg); padding: 1px 6px; border-radius: var(--radius-pill); }
-    .star-pill .pill-zero { font-family: var(--font-mono); font-size: var(--fs0); font-weight: var(--fw-reg); color: var(--artifact-text-subtle); }
+    .star-pill .pill-zero { font-family: var(--font-mono); font-size: var(--fs0); font-weight: var(--fw-regular); color: var(--artifact-text-muted); }
     .star-pill.active .pill-done, .star-pill.active .pill-prog, .star-pill.active .pill-zero { color: var(--artifact-on-brand); background: rgba(255,255,255,0.18); }
 
     /* SHELL 1: LEARN VIEW (max-width 680px) */
@@ -393,11 +393,11 @@
     .toc-item.active .toc-node { background: var(--artifact-brand); border-color: var(--artifact-brand); color: var(--artifact-on-brand); }
     .toc-item.done .toc-node { background: var(--artifact-pos); border-color: var(--artifact-pos); color: var(--artifact-on-brand); }
     .toc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .toc-badge { font-family: var(--font-mono); font-size: var(--fs0); font-weight: var(--fw-semi); color: var(--artifact-text-subtle); flex-shrink: 0; }
+    .toc-badge { font-family: var(--font-mono); font-size: var(--fs0); font-weight: var(--fw-semi); color: var(--artifact-text-muted); flex-shrink: 0; }
     .toc-badge.prog { color: var(--artifact-note); }
     .toc-badge.done { color: var(--artifact-pos); font-weight: var(--fw-bold); }
     .toc-sublist { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 6px 20px; padding-left: 10px; border-left: 2px solid var(--artifact-border); }
-    .toc-subitem { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 32px; padding: 4px 8px; border-radius: var(--radius-sm); background: transparent; color: var(--artifact-text-muted); font-size: var(--fs0); font-weight: var(--fw-reg); text-align: left; transition: all 0.15s ease; }
+    .toc-subitem { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 32px; padding: 4px 8px; border-radius: var(--radius-sm); background: transparent; color: var(--artifact-text-muted); font-size: var(--fs0); font-weight: var(--fw-regular); text-align: left; transition: all 0.15s ease; }
     .toc-subitem:hover { background: var(--artifact-bg-soft); color: var(--artifact-text); }
     .toc-subitem.active { background: var(--artifact-bg-soft); color: var(--artifact-brand); font-weight: var(--fw-semi); }
     .toc-substat { font-family: var(--font-mono); font-size: var(--fs0); color: var(--artifact-note); }
@@ -494,7 +494,7 @@
     .sheet-tab-btn.active { background: var(--artifact-brand); border-color: var(--artifact-brand); color: var(--artifact-on-brand); }
     .toc-roadmap { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--artifact-border); }
     .toc-roadmap-title { font-size: var(--fs0); font-weight: var(--fw-bold); color: var(--artifact-text-muted); margin-bottom: 6px; }
-    .toc-roadmap-list { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs0); color: var(--artifact-text-subtle); }
+    .toc-roadmap-list { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs0); color: var(--artifact-text-muted); }
     .toc-roadmap-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .toc-roadmap-row.live { color: var(--artifact-pos); font-weight: var(--fw-semi); }
     @media screen and (max-width: 640px) {
@@ -505,126 +505,183 @@
     /* === Island 3 & 6-Step Cascade UI === */
     .cascade-builder { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
     .cascade-row {
-      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--r-md);
+      background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border); border-radius: var(--radius-md);
       padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
     }
     .cascade-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .cascade-step-tag {
-      font-size: var(--fs1); font-weight: 700; color: var(--accent);
-      background: var(--accent-soft); padding: 2px 10px; border-radius: 999px;
+      font-size: var(--fs1); font-weight: 700; color: var(--artifact-accent);
+      background: var(--artifact-accent-bg); padding: 2px 10px; border-radius: 999px;
     }
     .cascade-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .cascade-chip {
-      border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
-      font-size: var(--fs1); font-weight: 600; padding: 5px 10px; border-radius: var(--r-sm);
+      border: 1px solid var(--artifact-border); background: var(--artifact-surface); color: var(--artifact-text);
+      font-size: var(--fs1); font-weight: 600; padding: 5px 10px; border-radius: var(--radius-sm);
       cursor: pointer; transition: background .15s, border-color .15s;
     }
-    .cascade-chip:hover { border-color: var(--accent); }
-    .cascade-chip.active { background: var(--accent); color: var(--bg-card); border-color: var(--accent); }
-    .cascade-chip.cat-bad.active { background: var(--bad-text); border-color: var(--bad-text); color: var(--bg-card); }
-    .cascade-chip.cat-good.active { background: var(--good-text); border-color: var(--good-text); color: var(--bg-card); }
+    .cascade-chip:hover { border-color: var(--artifact-accent); }
+    .cascade-chip.active { background: var(--artifact-brand); color: var(--artifact-on-brand); border-color: var(--artifact-brand); }
+    .cascade-chip.cat-bad.active { background: var(--artifact-neg); border-color: var(--artifact-neg); color: var(--artifact-surface); }
+    .cascade-chip.cat-good.active { background: var(--artifact-pos); border-color: var(--artifact-pos); color: var(--artifact-surface); }
     .cascade-num-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
-    .cascade-num-label { font-size: var(--fs0); color: var(--text-muted); font-weight: 600; }
+    .cascade-num-label { font-size: var(--fs0); color: var(--artifact-text-muted); font-weight: 600; }
     .cascade-num-btn {
-      min-width: 30px; height: 30px; border-radius: var(--r-sm); border: 1px solid var(--border);
-      background: var(--bg-card); color: var(--text); font-family: var(--font-mono);
+      min-width: 30px; height: 30px; border-radius: var(--radius-sm); border: 1px solid var(--artifact-border);
+      background: var(--artifact-surface); color: var(--artifact-text); font-family: var(--font-mono);
       font-size: var(--fs1); font-weight: 700; cursor: pointer;
     }
-    .cascade-num-btn.active { background: var(--accent); color: var(--bg-card); border-color: var(--accent); }
+    .cascade-num-btn.active { background: var(--artifact-brand); color: var(--artifact-on-brand); border-color: var(--artifact-brand); }
     .cascade-sum-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      background: var(--tip-bg); border: 1px solid var(--tip-border); border-radius: var(--r-md);
+      background: var(--artifact-note-bg); border: 1px solid var(--artifact-note-border); border-radius: var(--radius-md);
       padding: 12px 16px;
     }
-    .cascade-sum-eq { font-family: var(--font-mono); font-size: var(--fs3); font-weight: 700; color: var(--text); }
+    .cascade-sum-eq { font-family: var(--font-mono); font-size: var(--fs3); font-weight: 700; color: var(--artifact-text); }
     .cascade-flow { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
     .cascade-step-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
-      border-radius: var(--r-md); padding: 12px 14px;
+      background: var(--artifact-surface); border: 1px solid var(--artifact-border); border-left: 4px solid var(--artifact-accent);
+      border-radius: var(--radius-md); padding: 12px 14px;
     }
-    .cascade-step-card.cat-good { border-left-color: var(--good-text); }
-    .cascade-step-card.cat-bad { border-left-color: var(--bad-text); }
-    .cascade-step-card.cat-b89 { border-left-color: var(--tip-text); }
-    .cascade-arrow { text-align: center; font-size: var(--fs1); font-weight: 700; color: var(--text-muted); line-height: 1; }
+    .cascade-step-card.cat-good { border-left-color: var(--artifact-pos); }
+    .cascade-step-card.cat-bad { border-left-color: var(--artifact-neg); }
+    .cascade-step-card.cat-b89 { border-left-color: var(--artifact-note); }
+    .cascade-arrow { text-align: center; font-size: var(--fs1); font-weight: 700; color: var(--artifact-text-muted); line-height: 1; }
     .cascade-step-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
     .cascade-step-num {
       font-family: var(--font-mono); font-size: var(--fs0); font-weight: 700;
-      padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); color: var(--text);
+      padding: 2px 8px; border-radius: 999px; background: var(--artifact-bg-soft); color: var(--artifact-text);
     }
-    .cascade-step-title { font-size: var(--fs2); font-weight: 700; color: var(--text); }
-    .cascade-step-text { font-size: var(--fs2); color: var(--text-soft); margin: 0; line-height: 1.7; }
+    .cascade-step-title { font-size: var(--fs2); font-weight: 700; color: var(--artifact-text); }
+    .cascade-step-text { font-size: var(--fs2); color: var(--artifact-text-muted); margin: 0; line-height: 1.7; }
     .cascade-rules-box {
-      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--r-md);
+      background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border); border-radius: var(--radius-md);
       padding: 12px 14px; margin-top: 12px;
     }
-    .cascade-rules-box ul { margin: 6px 0 0 18px; padding: 0; font-size: var(--fs1); color: var(--text-soft); line-height: 1.65; }
+    .cascade-rules-box ul { margin: 6px 0 0 18px; padding: 0; font-size: var(--fs1); color: var(--artifact-text-muted); line-height: 1.65; }
     .b4-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
     .b4-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md);
+      background: var(--artifact-surface); border: 1px solid var(--artifact-border); border-radius: var(--radius-md);
       padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;
     }
     .b4-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .b4-num-badge {
       font-family: var(--font-mono); font-size: var(--fs3); font-weight: 700;
-      color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: var(--r-sm);
+      color: var(--artifact-accent); background: var(--artifact-accent-bg); padding: 2px 10px; border-radius: var(--radius-sm);
     }
-    .b4-tag { font-size: var(--fs0); font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); color: var(--text-muted); }
-    .b4-tag.power { background: var(--good-bg); color: var(--good-text); }
+    .b4-tag { font-size: var(--fs0); font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--artifact-bg-soft); color: var(--artifact-text-muted); }
+    .b4-tag.power { background: var(--artifact-pos-bg); color: var(--artifact-pos); }
 
 
     /* === Mode Switcher & Handbook Reference Shell (1080px) === */
     .mode-switcher {
       display: inline-flex; align-items: center; gap: 2px; padding: 3px;
-      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 999px;
+      background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border); border-radius: 999px;
     }
     .mode-sw-btn {
-      border: 0; background: transparent; color: var(--text-muted); font-family: inherit;
+      border: 0; background: transparent; color: var(--artifact-text-muted); font-family: inherit;
       font-size: var(--fs1); font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer;
     }
-    .mode-sw-btn.active { background: var(--accent); color: var(--bg-card); font-weight: 700; }
+    .mode-sw-btn.active { background: var(--artifact-accent); color: var(--artifact-surface); font-weight: 700; }
     .handbook-shell { max-width: 1080px; margin: 0 auto; padding: 20px 16px 64px; }
     .hidden { display: none !important; }
     .hb-hero {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-lg);
+      background: var(--artifact-surface); border: 1px solid var(--artifact-border); border-radius: var(--radius-lg);
       padding: 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px;
     }
     .hb-hero-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .hb-title { font-size: var(--fs5); font-weight: 700; margin: 0; line-height: 1.35; color: var(--text); }
-    .hb-sub { font-size: var(--fs2); color: var(--text-soft); margin: 4px 0 0; }
+    .hb-title { font-size: var(--fs5); font-weight: 700; margin: 0; line-height: 1.35; color: var(--artifact-text); }
+    .hb-sub { font-size: var(--fs2); color: var(--artifact-text-muted); margin: 4px 0 0; }
     .hb-search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .hb-search {
-      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: var(--r-md);
-      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text);
+      flex: 1; min-width: 220px; padding: 10px 14px; border-radius: var(--radius-md);
+      border: 1px solid var(--artifact-border); background: var(--artifact-bg-soft); color: var(--artifact-text);
       font-family: inherit; font-size: var(--fs2);
     }
-    .hb-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .hb-search:focus { outline: 2px solid var(--artifact-accent); outline-offset: 1px; }
     .hb-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .hb-tab-btn {
-      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-soft);
+      border: 1px solid var(--artifact-border); background: var(--artifact-bg-soft); color: var(--artifact-text-muted);
       font-family: inherit; font-size: var(--fs1); font-weight: 600; padding: 6px 12px;
       border-radius: 999px; cursor: pointer;
     }
-    .hb-tab-btn.active { background: var(--accent); color: var(--bg-card); border-color: var(--accent); font-weight: 700; }
+    .hb-tab-btn.active { background: var(--artifact-accent); color: var(--artifact-surface); border-color: var(--artifact-accent); font-weight: 700; }
     .hb-sec-title {
-      font-size: var(--fs4); font-weight: 700; color: var(--text); margin: 24px 0 12px;
-      padding-bottom: 6px; border-bottom: 1px solid var(--border); line-height: 1.35;
+      font-size: var(--fs4); font-weight: 700; color: var(--artifact-text); margin: 24px 0 12px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--artifact-border); line-height: 1.35;
     }
     .hb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
     .hb-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md);
+      background: var(--artifact-surface); border: 1px solid var(--artifact-border); border-radius: var(--radius-md);
       padding: 16px; display: flex; flex-direction: column; gap: 8px;
     }
     .hb-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .hb-card-title { font-size: var(--fs3); font-weight: 700; color: var(--text); margin: 0; line-height: 1.35; }
-    .hb-kv-list { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs1); color: var(--text-soft); line-height: 1.65; }
-    .hb-kv-box { padding: 8px 10px; border-radius: var(--r-sm); background: var(--bg-subtle); border: 1px solid var(--border); }
-    .hb-kv-box.good { background: var(--good-bg); border-color: var(--good-border); color: var(--text); }
-    .hb-kv-box.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--text); }
-    .hb-kv-box.tip { background: var(--tip-bg); border-color: var(--tip-border); color: var(--text); }
+    .hb-card-title { font-size: var(--fs3); font-weight: 700; color: var(--artifact-text); margin: 0; line-height: 1.35; }
+    .hb-kv-list { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs1); color: var(--artifact-text-muted); line-height: 1.65; }
+    .hb-kv-box { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border); }
+    .hb-kv-box.good { background: var(--artifact-pos-bg); border-color: var(--artifact-pos-border); color: var(--artifact-text); }
+    .hb-kv-box.bad { background: var(--artifact-neg-bg); border-color: var(--artifact-neg-border); color: var(--artifact-text); }
+    .hb-kv-box.tip { background: var(--artifact-note-bg); border-color: var(--artifact-note-border); color: var(--artifact-text); }
     .hb-matrix-group { margin-top: 16px; }
-    .hb-matrix-group-title { font-size: var(--fs3); font-weight: 700; color: var(--accent); margin: 0 0 8px; }
-    .hb-empty { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: var(--fs2); background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md); }
+    .hb-matrix-group-title { font-size: var(--fs3); font-weight: 700; color: var(--artifact-accent); margin: 0 0 8px; }
+    .hb-empty { text-align: center; padding: 32px 16px; color: var(--artifact-text-muted); font-size: var(--fs2); background: var(--artifact-surface); border: 1px solid var(--artifact-border); border-radius: var(--radius-md); }
 
+
+    /* === Shared Lesson Primitives for Islands 3–5 (Canonical Design System) === */
+    .lesson-card {
+      background: var(--artifact-surface); border: 1px solid var(--artifact-border);
+      border-radius: var(--radius-lg); padding: 22px 20px; box-shadow: var(--artifact-shadow);
+    }
+    .lesson-head { margin-bottom: 14px; }
+    .star-badge {
+      display: inline-block; font-size: var(--fs0); font-weight: var(--fw-bold);
+      color: var(--artifact-accent); background: var(--artifact-accent-bg);
+      padding: 3px 10px; border-radius: var(--radius-pill); margin-bottom: 6px;
+    }
+    .lesson-tagline { font-size: var(--fs2); color: var(--artifact-text-muted); margin: 4px 0 0; line-height: var(--lh-body); }
+    .essence-card {
+      background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border);
+      border-left: 4px solid var(--artifact-brand); border-radius: var(--radius-md);
+      padding: 14px 16px; margin-bottom: 14px;
+    }
+    .essence-card p { margin: 4px 0 0; font-size: var(--fs2); color: var(--artifact-text); line-height: var(--lh-body); }
+    .compare-stack { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+    .compare-card {
+      background: var(--artifact-surface); border: 1px solid var(--artifact-border);
+      border-radius: var(--radius-md); padding: 12px 14px;
+    }
+    .compare-card-title { font-size: var(--fs2); font-weight: var(--fw-bold); color: var(--artifact-text); margin-bottom: 4px; }
+    .compare-card p { margin: 0; font-size: var(--fs1); color: var(--artifact-text-muted); line-height: var(--lh-body); }
+    .field-tip {
+      background: var(--artifact-note-bg); border: 1px solid var(--artifact-note-border);
+      color: var(--artifact-note); border-radius: var(--radius-md);
+      padding: 12px 14px; font-size: var(--fs1); line-height: var(--lh-body); margin-bottom: 10px;
+    }
+    .textbook-note {
+      background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border);
+      color: var(--artifact-text-muted); border-radius: var(--radius-md);
+      padding: 12px 14px; font-size: var(--fs1); line-height: var(--lh-body); margin-bottom: 12px;
+    }
+    .quiz-box {
+      background: var(--artifact-bg-soft); border: 1px solid var(--artifact-border);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px;
+    }
+    .quiz-q { font-size: var(--fs2); font-weight: var(--fw-bold); color: var(--artifact-text); margin: 0 0 12px; line-height: var(--lh-body); }
+    .quiz-choices { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-feedback {
+      margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-md);
+      font-size: var(--fs1); line-height: var(--lh-body); border: 1px solid var(--artifact-border);
+      background: var(--artifact-surface); color: var(--artifact-text);
+    }
+    .quiz-feedback.pos { background: var(--artifact-pos-bg); border-color: var(--artifact-pos-border); color: var(--artifact-pos); }
+    .quiz-feedback.neg { background: var(--artifact-neg-bg); border-color: var(--artifact-neg-border); color: var(--artifact-neg); }
+    .remedy-title { font-size: var(--fs1); font-weight: var(--fw-bold); color: var(--artifact-text); margin-bottom: 4px; }
+    .toc-section-label { font-size: var(--fs0); font-weight: var(--fw-bold); color: var(--artifact-text-muted); margin-bottom: 8px; }
+    .ver-pill {
+      font-family: var(--font-mono); font-size: var(--fs0); font-weight: var(--fw-semi);
+      color: var(--artifact-text-muted); background: var(--artifact-bg-soft);
+      border: 1px solid var(--artifact-border); border-radius: var(--radius-pill);
+      padding: 2px 8px;
+    }
   </style>
 </head>
 <body>
@@ -729,6 +786,7 @@
   </div>
 
 
+  <script src="./star_house_matrix.js"></script>
   <script src="./island1.js"></script>
   <script src="./island2.js"></script>
   <script src="./island3.js"></script>
@@ -2096,13 +2154,13 @@
           if (q && hay.indexOf(q) === -1) return;
           if (!unlocked) {
             html += '<div class="b4-card" style="opacity:.65;"><div class="b4-card-head"><span class="b4-num-badge">' + item.thaiNum + '</span><span class="b4-tag">🔒 ล็อก</span></div>' +
-              '<strong>' + esc(item.name) + '</strong><p style="font-size:var(--fs1);color:var(--text-muted);margin:0;">เรียนจบเกาะ ๓ บทที่ ' + (item.group === 'power' ? '๒' : '๓') + ' เพื่อปลดล็อก หรือกด “ดูทั้งหมดล่วงหน้า”</p></div>';
+              '<strong>' + esc(item.name) + '</strong><p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0;">เรียนจบเกาะ ๓ บทที่ ' + (item.group === 'power' ? '๒' : '๓') + ' เพื่อปลดล็อก หรือกด “ดูทั้งหมดล่วงหน้า”</p></div>';
           } else {
             html += '<div class="b4-card"><div class="b4-card-head"><span class="b4-num-badge">' + item.thaiNum + '</span>' +
               '<span class="b4-tag' + (item.group === 'power' ? ' power' : '') + '">' + (item.group === 'power' ? 'กำลังพระเคราะห์' : 'ผลรวมพิเศษ') + '</span></div>' +
-              '<strong>' + esc(item.name) + '</strong><p style="font-size:var(--fs1);color:var(--text-soft);margin:0;">' + esc(item.short) + '</p>' +
-              '<p style="font-size:var(--fs0);color:var(--good-text);margin:0;">☀️ ' + esc(item.light) + '</p>' +
-              '<p style="font-size:var(--fs0);color:var(--bad-text);margin:0;">🌑 ' + esc(item.shadow) + '</p></div>';
+              '<strong>' + esc(item.name) + '</strong><p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0;">' + esc(item.short) + '</p>' +
+              '<p style="font-size:var(--fs0);color:var(--artifact-pos);margin:0;">☀️ ' + esc(item.light) + '</p>' +
+              '<p style="font-size:var(--fs0);color:var(--artifact-neg);margin:0;">🌑 ' + esc(item.shadow) + '</p></div>';
           }
         });
         html += '</div>';
@@ -2130,8 +2188,8 @@
           html += '<div class="hb-empty">🔒 เรียนจบอย่างน้อย ๑ บทใน ⏳ เกาะ ๕ เพื่อปลดล็อกชีทสรุปทักษา–ยาม–ดวงจร หรือกด “ดูทั้งหมดล่วงหน้า” ด้านบน</div>';
         } else if (td) {
           html += '<div class="hb-grid">' +
-            '<div class="hb-card"><h3 class="hb-card-title">🧭 กฎวงทักษา ๘ ภูมิ</h3><p style="font-size:var(--fs1);color:var(--text-soft);margin:0;">' + esc(td.ringRule) + '</p></div>' +
-            '<div class="hb-card"><h3 class="hb-card-title">⏰ ยามอัฐกาล</h3><p style="font-size:var(--fs1);color:var(--text-soft);margin:0;">' + esc(td.yamRule) + '</p></div>' +
+            '<div class="hb-card"><h3 class="hb-card-title">🧭 กฎวงทักษา ๘ ภูมิ</h3><p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0;">' + esc(td.ringRule) + '</p></div>' +
+            '<div class="hb-card"><h3 class="hb-card-title">⏰ ยามอัฐกาล</h3><p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0;">' + esc(td.yamRule) + '</p></div>' +
             '<div class="hb-card"><h3 class="hb-card-title">🔄 สูตรประกบดวงจร ๔ กรณี</h3><div class="hb-kv-list">' +
               td.fourCases.map(function(c){return '<div class="hb-kv-box"><strong>'+esc(c.pair)+':</strong> '+esc(c.read)+'</div>';}).join('') + '</div></div>' +
           '</div>';
@@ -2508,7 +2566,7 @@
       html += '<div class="cascade-sum-banner">' +
         '<div><div class="cascade-step-tag" style="display:inline-block;margin-bottom:4px;">ขั้นที่ ๕ · ผลรวมฐาน ๔ (คำนวณอัตโนมัติ)</div>' +
         '<div class="cascade-sum-eq">' + res.v1 + ' + ' + res.v2 + ' + ' + res.v3 + ' = ' + res.sumVal + ' · ' + esc(res.sumInfo.name) + '</div>' +
-        '<div style="font-size:var(--fs1);color:var(--text-soft);margin-top:2px;">' + esc(res.sumInfo.short) + '</div></div>' +
+        '<div style="font-size:var(--fs1);color:var(--artifact-text-muted);margin-top:2px;">' + esc(res.sumInfo.short) + '</div></div>' +
         '<span class="b4-tag' + (res.sumInfo.group === 'power' ? ' power' : '') + '">' + (res.sumInfo.group === 'power' ? '๙ กำลังพระเคราะห์' : '๑๐ ผลรวมพิเศษ') + '</span>' +
       '</div>';
 
@@ -2532,7 +2590,7 @@
       if (showRevealBtn) {
         html += '<div style="margin:12px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
           '<button type="button" class="btn-primary" data-i3-reveal="1">' + (isRevealed ? '✓ บันทึกชุดนี้แล้ว · ดูเส้นทาง ๖ ขั้นด้านล่าง' : '✨ เผยเส้นทางกระทบ ๖ ขั้นตามลำดับ') + '</button>' +
-          '<span style="font-size:var(--fs1);color:var(--text-muted);">ทดลองแล้ว ' + revealedCount + '/' + needCount + ' ชุด</span>' +
+          '<span style="font-size:var(--fs1);color:var(--artifact-text-muted);">ทดลองแล้ว ' + revealedCount + '/' + needCount + ' ชุด</span>' +
         '</div>';
       }
 
@@ -2589,7 +2647,7 @@
         { n: 3, label: '๓. ไล่กระทบ ๖ ขั้น' },
         { n: 4, label: '๔. เล่าเรื่อง & A/B' }
       ];
-      html += '<div class="beat-tabs" role="tablist">';
+      html += '<div class="beat-stepper" role="tablist">';
       beats.forEach(function(b) {
         html += '<button type="button" role="tab" aria-selected="' + (beat === b.n) + '" class="beat-tab' + (beat === b.n ? ' active' : '') + '" data-i3-beat="' + b.n + '">' + b.label + '</button>';
       });
@@ -2643,7 +2701,7 @@
         const sig = [cfg.star, cfg.h1, cfg.n1, cfg.h2, cfg.n2, cfg.h3, cfg.n3, cfg.h8, cfg.h9].join('|');
         const revList = Array.isArray(stateI3.cascadeRevealed[lesson.id]) ? stateI3.cascadeRevealed[lesson.id] : [];
         const isRev = revList.indexOf(sig) !== -1;
-        html += '<p style="font-size:var(--fs2);color:var(--text-soft);margin-bottom:8px;">เลือกดาว + ภพและเลขฐาน ๑–๓ → ดูผลรวมฐาน ๔ อัตโนมัติ → ไล่ต่อฐาน ๘ และฐาน ๙ แล้วกดเผยเส้นทางอย่างน้อย <strong>' + q.needCascades + ' ชุดที่ต่างกัน</strong> เพื่อผ่านจังหวะนี้</p>';
+        html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);margin-bottom:8px;">เลือกดาว + ภพและเลขฐาน ๑–๓ → ดูผลรวมฐาน ๔ อัตโนมัติ → ไล่ต่อฐาน ๘ และฐาน ๙ แล้วกดเผยเส้นทางอย่างน้อย <strong>' + q.needCascades + ' ชุดที่ต่างกัน</strong> เพื่อผ่านจังหวะนี้</p>';
         html += renderCascadeWidget(cfg, 'i3c', true, isRev, q.seenCount, q.needCascades);
         let rightNav = '<button type="button" class="btn-primary" disabled>ทดลองให้ครบ ' + q.needCascades + ' ชุดก่อนไปต่อ (' + q.seenCount + '/' + q.needCascades + ')</button>';
         if (q.q2) rightNav = '<button type="button" class="btn-primary" data-i3-beat="4">ไปจังหวะ ๔ · เล่าเรื่อง &amp; โจทย์ A/B →</button>';
@@ -2720,9 +2778,9 @@
           '<div class="b4-card-head"><span class="b4-num-badge">' + item.thaiNum + '</span>' +
           '<span class="b4-tag' + (item.group === 'power' ? ' power' : '') + '">' + (item.group === 'power' ? 'กำลังพระเคราะห์' : 'ผลรวมพิเศษ') + '</span></div>' +
           '<strong style="font-size:var(--fs2);">' + esc(item.name) + '</strong>' +
-          '<p style="font-size:var(--fs1);color:var(--text-soft);margin:0;">' + esc(item.short) + '</p>' +
-          '<p style="font-size:var(--fs0);color:var(--good-text);margin:0;">☀️ ' + esc(item.light) + '</p>' +
-          '<p style="font-size:var(--fs0);color:var(--bad-text);margin:0;">🌑 ' + esc(item.shadow) + '</p>' +
+          '<p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0;">' + esc(item.short) + '</p>' +
+          '<p style="font-size:var(--fs0);color:var(--artifact-pos);margin:0;">☀️ ' + esc(item.light) + '</p>' +
+          '<p style="font-size:var(--fs0);color:var(--artifact-neg);margin:0;">🌑 ' + esc(item.shadow) + '</p>' +
           '<button type="button" class="btn-secondary" style="margin-top:4px;font-size:var(--fs0);padding:6px 10px;" data-open-cascade-sum="' + item.sum + '">🌊 ทดลองผลรวม ' + item.thaiNum + ' ในผัง</button>' +
         '</div>';
       });
@@ -2754,7 +2812,7 @@
         { n: 3, label: '๓. ห้องฝึกภาคสนาม' },
         { n: 4, label: '๔. โจทย์ A/B & สรุป' }
       ];
-      html += '<div class="beat-tabs" role="tablist">';
+      html += '<div class="beat-stepper" role="tablist">';
       beats.forEach(function(b) {
         html += '<button type="button" role="tab" aria-selected="' + (beat === b.n) + '" class="beat-tab' + (beat === b.n ? ' active' : '') + '" data-i4-beat="' + b.n + '">' + b.label + '</button>';
       });
@@ -2809,7 +2867,7 @@
           const cIdx = stateI4.labCase[1] || 0;
           const sc = lesson.studioCases[cIdx] || lesson.studioCases[0];
           const tone = stateI4.labTone || 'friendly';
-          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">เลือกเคสแล้วลองสลับดูครบทั้ง <strong>๓ น้ำเสียง</strong> เพื่อสังเกตว่าผังเดียวกันปรับภาษาให้เข้ากับลูกดวงได้อย่างไร (สำรวจแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);">เลือกเคสแล้วลองสลับดูครบทั้ง <strong>๓ น้ำเสียง</strong> เพื่อสังเกตว่าผังเดียวกันปรับภาษาให้เข้ากับลูกดวงได้อย่างไร (สำรวจแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
           html += '<div class="cascade-chips" style="margin:8px 0;">';
           lesson.studioCases.forEach(function(item, i) {
             html += '<button type="button" class="cascade-chip' + (i === cIdx ? ' active' : '') + '" data-i4-lcase="' + i + '">' + esc(item.title) + '</button>';
@@ -2823,7 +2881,7 @@
           '</div>';
           html += '<div class="essence-card"><div class="essence-label">ตัวอย่างคำพยากรณ์ ๔ ท่อน</div><p>' + esc(sc.tones[tone]) + '</p></div>';
         } else if (lesson.id === 2 && lesson.remedyCases) {
-          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">แตะเปิดอย่างน้อย <strong>๒ เคส</strong> เพื่อเทียบคำพูดแบบขู่ (ห้ามใช้) กับแนวทางแก้ ๓ มิติแบบมืออาชีพ (เปิดแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);">แตะเปิดอย่างน้อย <strong>๒ เคส</strong> เพื่อเทียบคำพูดแบบขู่ (ห้ามใช้) กับแนวทางแก้ ๓ มิติแบบมืออาชีพ (เปิดแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
           lesson.remedyCases.forEach(function(rc) {
             const isOpen = seenArr.indexOf(rc.id) !== -1;
             html += '<div class="hb-card" style="margin-top:10px;">' +
@@ -2840,7 +2898,7 @@
             html += '</div>';
           });
         } else if (lesson.id === 3 && lesson.reframePairs) {
-          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">แตะอย่างน้อย <strong>๒ ประโยค</strong> เพื่อฝึกเกลาภาษาอันตรายให้เป็นภาษาปลอดภัยและสร้างพลัง (ฝึกแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);">แตะอย่างน้อย <strong>๒ ประโยค</strong> เพื่อฝึกเกลาภาษาอันตรายให้เป็นภาษาปลอดภัยและสร้างพลัง (ฝึกแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
           lesson.reframePairs.forEach(function(rp, idx) {
             const key = 'rf' + idx;
             const isOpen = seenArr.indexOf(key) !== -1;
@@ -2853,7 +2911,7 @@
             html += '</div>';
           });
         } else if (lesson.id === 4 && lesson.blindCases) {
-          html += '<p style="font-size:var(--fs2);color:var(--text-soft);"><strong>โหมดผังเปล่า (Blind Mode):</strong> อ่านโครงผังแล้วเรียบเรียงคำพยากรณ์ ๔ ท่อนในใจก่อน แล้วค่อยกดเปิดเฉลยครบทั้ง <strong>๒ ผัง</strong> เพื่อตรวจแววตัวเอง! (ตรวจแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);"><strong>โหมดผังเปล่า (Blind Mode):</strong> อ่านโครงผังแล้วเรียบเรียงคำพยากรณ์ ๔ ท่อนในใจก่อน แล้วค่อยกดเปิดเฉลยครบทั้ง <strong>๒ ผัง</strong> เพื่อตรวจแววตัวเอง! (ตรวจแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
           lesson.blindCases.forEach(function(bc) {
             const isOpen = seenArr.indexOf(bc.id) !== -1;
             html += '<div class="hb-card" style="margin-top:12px;">' +
@@ -2965,7 +3023,7 @@
 
       html += '<div class="essence-card"><div class="essence-label">👤 ' + esc(rp.client) + '</div>' +
         '<p style="font-weight:600;margin-bottom:8px;">' + esc(rp.question) + '</p>' +
-        '<div style="font-size:var(--fs1);color:var(--text-soft);"><strong>ผังที่เห็นตรงหน้า:</strong> ' + esc(rp.chart) + '</div></div>';
+        '<div style="font-size:var(--fs1);color:var(--artifact-text-muted);"><strong>ผังที่เห็นตรงหน้า:</strong> ' + esc(rp.chart) + '</div></div>';
 
       rp.rounds.forEach(function(rd, ri) {
         const key = rp.id + '-' + ri;
@@ -3076,7 +3134,7 @@
         { n: 3, label: '๓. เครื่องมือทดลอง' },
         { n: 4, label: '๔. โจทย์ A/B & สรุป' }
       ];
-      html += '<div class="beat-tabs" role="tablist">';
+      html += '<div class="beat-stepper" role="tablist">';
       beats.forEach(function(b) {
         html += '<button type="button" role="tab" aria-selected="' + (beat === b.n) + '" class="beat-tab' + (beat === b.n ? ' active' : '') + '" data-i5-beat="' + b.n + '">' + b.label + '</button>';
       });
@@ -3127,7 +3185,7 @@
         html += '<div class="stage-nav"><button type="button" class="btn-secondary" data-i5-beat="1">← จังหวะ ๑</button>' + rightNav + '</div>';
       } else if (beat === 3) {
         if (lesson.id <= 3) {
-          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">ลองกดสลับเลือกวันเกิด อายุ หรือวันยามอย่างน้อย <strong>๒ ค่า</strong> เพื่อสังเกตการเปลี่ยนของ ศรี · เดช · มนตรี · กาลกิณี (ทดลองแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);">ลองกดสลับเลือกวันเกิด อายุ หรือวันยามอย่างน้อย <strong>๒ ค่า</strong> เพื่อสังเกตการเปลี่ยนของ ศรี · เดช · มนตรี · กาลกิณี (ทดลองแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
           html += renderTaksaLabWidget(stateI5.birthDay, stateI5.age, stateI5.yamDay, 'i5t');
         } else {
           const combos = {
@@ -3137,7 +3195,7 @@
             'bad-bad': { title: 'พื้นดวงมีจุดเสีย + จรเตือน', text: 'จังหวะคุมความเสี่ยงเต็มที่ — ชะลอการลงทุนเกินตัว ตรวจเอกสาร ๒ ชั้น ดูแลสุขภาพ และเตรียมแผนสำรองล่วงหน้า' }
           };
           const cur = combos[stateI5.simNatal + '-' + stateI5.simTransit] || combos['good-good'];
-          html += '<p style="font-size:var(--fs2);color:var(--text-soft);">ลองสลับเทียบ <strong>พื้นดวง × ดวงจร</strong> อย่างน้อย ๒ คู่ เพื่อฝึกจับสูตร ๔ กรณี (ทดลองแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
+          html += '<p style="font-size:var(--fs2);color:var(--artifact-text-muted);">ลองสลับเทียบ <strong>พื้นดวง × ดวงจร</strong> อย่างน้อย ๒ คู่ เพื่อฝึกจับสูตร ๔ กรณี (ทดลองแล้ว ' + q.seenCount + '/' + q.needLab + ')</p>';
           html += '<div class="cascade-row"><div class="cascade-row-head"><span class="cascade-step-tag">๑. สภาพพื้นดวงเดิม (ฐาน ๑–๙)</span></div><div class="cascade-chips">' +
             '<button type="button" class="cascade-chip' + (stateI5.simNatal === 'good' ? ' active' : '') + '" data-i5-simn="good">☀️ พื้นดวงดี/แข็งแรง</button>' +
             '<button type="button" class="cascade-chip' + (stateI5.simNatal === 'bad' ? ' active' : '') + '" data-i5-simn="bad">🌑 พื้นดวงมีจุดเสีย/เปราะบาง</button>' +
@@ -3249,6 +3307,7 @@
           '<button type="button" class="hb-tab-btn' + (sec === 'matrix' ? ' active' : '') + '" data-hb-sec="matrix">🔎 ตาราง ดาว × ๓๕ ภพ</button>' +
           '<button type="button" class="hb-tab-btn' + (sec === 'story' ? ' active' : '') + '" data-hb-sec="story">🎙️ เล่าเรื่อง ๔ ท่อน &amp; จรรยาบรรณ</button>' +
           '<button type="button" class="hb-tab-btn' + (sec === 'taksa' ? ' active' : '') + '" data-hb-sec="taksa">⏳ ทักษา · ยามอัฐกาล &amp; ดวงจร</button>' +
+          '<button type="button" class="hb-tab-btn' + (sec === 'playbook' ? ' active' : '') + '" data-hb-sec="playbook">🎯 กระบวนท่าภาคสนาม (Playbook)</button>' +
         '</div>' +
       '</div>';
 
@@ -3266,7 +3325,7 @@
           secHtml += '<div class="hb-card">' +
             '<div class="hb-card-head"><h3 class="hb-card-title">' + s.thaiNum + ' · ' + esc(s.name) + '</h3>' +
             '<span class="b4-tag">กำลัง ' + s.power + ' · ' + esc(s.direction) + '</span></div>' +
-            '<div style="font-size:var(--fs1);color:var(--accent);font-weight:600;">' + esc(s.tagline) + '</div>' +
+            '<div style="font-size:var(--fs1);color:var(--artifact-accent);font-weight:600;">' + esc(s.tagline) + '</div>' +
             '<div class="hb-kv-list">' +
               '<div class="hb-kv-box good"><strong>☀️ ตอนได้ภพดี/ฐานหนุน:</strong> ' + esc(deep.whenGood || s.light.join(' · ')) + '</div>' +
               '<div class="hb-kv-box bad"><strong>🌑 ตอนชน ๔ ภพเสีย:</strong> ' + esc(deep.whenBad || s.shadow.join(' · ')) + '</div>' +
@@ -3302,7 +3361,7 @@
         ((HANDBOOK_DATA.houseDeep && HANDBOOK_DATA.houseDeep.coreRules) || []).forEach(function(r) {
           if (!match(r.title + ' ' + r.text)) return;
           totalMatches++;
-          rulesHtml += '<div class="hb-card"><h3 class="hb-card-title">⚖️ ' + esc(r.title) + '</h3><p style="font-size:var(--fs1);color:var(--text-soft);margin:0;line-height:1.7;">' + esc(r.text) + '</p></div>';
+          rulesHtml += '<div class="hb-card"><h3 class="hb-card-title">⚖️ ' + esc(r.title) + '</h3><p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0;line-height:1.7;">' + esc(r.text) + '</p></div>';
         });
 
         let grpHtml = '';
@@ -3316,7 +3375,7 @@
           totalMatches++;
           grpHtml += '<div class="hb-card">' +
             '<div class="hb-card-head"><h3 class="hb-card-title">กลุ่ม ' + g.thaiNum + ' · ' + esc(g.shortName) + '</h3><span class="b4-tag">' + g.houseIds.length + ' ภพ</span></div>' +
-            '<p style="font-size:var(--fs1);color:var(--text-soft);margin:0;line-height:1.65;">' + esc(g.essence) + '</p>' +
+            '<p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0;line-height:1.65;">' + esc(g.essence) + '</p>' +
             '<div class="hb-kv-list">' +
               g.houseIds.map(function(hid) {
                 const h = getHouseById(hid);
@@ -3343,7 +3402,7 @@
           if (!match(p.step + ' ' + p.title + ' ' + p.detail)) return;
           totalMatches++;
           pbHtml += '<div class="hb-card"><div class="hb-card-head"><span class="b4-num-badge">ขั้น ' + esc(p.step) + '</span><h3 class="hb-card-title">' + esc(p.title) + '</h3></div>' +
-            '<p style="font-size:var(--fs1);color:var(--text-soft);margin:0;line-height:1.65;">' + esc(p.detail) + '</p></div>';
+            '<p style="font-size:var(--fs1);color:var(--artifact-text-muted);margin:0;line-height:1.65;">' + esc(p.detail) + '</p></div>';
         });
 
         let sumHtml = '';
@@ -3411,6 +3470,53 @@
             html += '<div class="hb-matrix-group"><h3 class="hb-matrix-group-title">' + esc(bg.label) + '</h3><div class="hb-grid">' + cards + '</div></div>';
           }
         });
+      }
+
+      // SECTION 7: PREDICTION PLAYBOOK (KB_04)
+      if ((sec === 'all' || sec === 'playbook') && HANDBOOK_DATA && HANDBOOK_DATA.playbook) {
+        const pb = HANDBOOK_DATA.playbook;
+        const pPipes = pb.pipeline6.filter(function(x) { return match(x.step + ' ' + x.detail); });
+        const pSent = pb.sentence4.filter(function(x) { return match(x.group + ' ' + x.houses + ' ' + x.role); });
+        const pConf = pb.conflicts.filter(function(x) { return match(x.case + ' ' + x.rule + ' ' + x.read); });
+        const pCmp = pb.compareCases.filter(function(x) { return match(x.topic + ' ' + x.flat + ' ' + x.pro); });
+        totalMatches += pPipes.length + pSent.length + pConf.length + pCmp.length;
+        if (pPipes.length || pSent.length || pConf.length || pCmp.length) {
+          html += '<h2 class="hb-sec-title">🎯 หมวด ๗ · ' + esc(pb.title) + '</h2>';
+          if (pPipes.length) {
+            html += '<div class="hb-matrix-group"><h3 class="hb-matrix-group-title">๑. ลำดับการอ่านดวงจริง ๖ ขั้นตอน (Reading Pipeline · รวมเตรียมเนื้อแล้วปรุงรส)</h3><div class="hb-grid">';
+            pPipes.forEach(function(item) {
+              html += '<div class="hb-card"><h3 class="hb-card-title">' + esc(item.step) + '</h3><div class="hb-kv-list"><div class="hb-kv-box">' + esc(item.detail) + '</div></div></div>';
+            });
+            html += '</div></div>';
+          }
+          if (pSent.length) {
+            html += '<div class="hb-matrix-group"><h3 class="hb-matrix-group-title">๒. โครงสร้าง “ประธาน–กิริยา–กรรม” (๔ หมวดภพ)</h3><div class="hb-grid">';
+            pSent.forEach(function(item) {
+              html += '<div class="hb-card"><h3 class="hb-card-title">' + esc(item.group) + '</h3><div class="hb-kv-list">' +
+                '<div class="hb-kv-box"><strong>ภพ:</strong> ' + esc(item.houses) + '</div>' +
+                '<div class="hb-kv-box tip"><strong>บทบาท:</strong> ' + esc(item.role) + '</div></div></div>';
+            });
+            html += '</div></div>';
+          }
+          if (pConf.length) {
+            html += '<div class="hb-matrix-group"><h3 class="hb-matrix-group-title">๓. ตารางตัดสินเร็วเมื่อสัญญาณขัดกัน (Conflict Decision Matrix)</h3><div class="hb-grid">';
+            pConf.forEach(function(item) {
+              html += '<div class="hb-card"><h3 class="hb-card-title">' + esc(item.rule) + '</h3><div class="hb-kv-list">' +
+                '<div class="hb-kv-box"><strong>กรณี:</strong> ' + esc(item.case) + '</div>' +
+                '<div class="hb-kv-box good"><strong>แนวคำพยากรณ์:</strong> ' + esc(item.read) + '</div></div></div>';
+            });
+            html += '</div></div>';
+          }
+          if (pCmp.length) {
+            html += '<div class="hb-matrix-group"><h3 class="hb-matrix-group-title">๔. เทียบเคียง “ทายแบบทื่อ ๆ” vs “ทายแบบผูกเรื่อง (หมอภาคสนาม)”</h3><div class="hb-grid">';
+            pCmp.forEach(function(item) {
+              html += '<div class="hb-card"><h3 class="hb-card-title">' + esc(item.topic) + '</h3><div class="hb-kv-list">' +
+                '<div class="hb-kv-box bad"><strong>❌ ทายแบบทื่อ ๆ:</strong> ' + esc(item.flat) + '</div>' +
+                '<div class="hb-kv-box good"><strong>✓ ทายแบบผูกเรื่อง:</strong> ' + esc(item.pro) + '</div></div></div>';
+            });
+            html += '</div></div>';
+          }
+        }
       }
 
       if (q && totalMatches === 0) {
@@ -4191,7 +4297,11 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('./sw.js').catch(function() {});
+        navigator.serviceWorker.register('./sw.js').then(function(reg) { reg.update().catch(function(){}); }).catch(function() {});
+      var _swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function() {
+        if (_swReloaded) return; _swReloaded = true; window.location.reload();
+      });
       });
     }
   </script>
